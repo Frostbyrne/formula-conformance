@@ -258,7 +258,9 @@ L += ["", "## (b) Rows where the exact basis and Excel legitimately differ (judg
       "* Found while triaging POI, excelize and ClosedXML (v1.1.0): the OpenFormula VARA/VARPA expected values match no engine;",
       "  PERMUT(2,2) = 4, NOMINAL(1%,2) and a GAMMADIST density (0.000296) look wrong; the ASC(\"\u30a2\u30a4\u30a6\") spec example disagrees with",
       "  every engine that implements ASC; 23 OpenFormula rows that give #NAME? use a space before '(' or '.' as the array separator.",
-      "* Found while triaging Univer (v1.3.0): `BINOM.DIST.RANGE(8,0.2,3,7)` expects 0.20307698 (exact sum 0.20307968, transposed digits) and",
-      "  `GAMMADIST(9,4,3,FALSE())` expects 0.390661 (density 0.0746806); every engine that implements them returns the exact values.", ""]
+      "* Found while triaging Univer (v1.3.0), corrected in the oracle in v1.3.1: the spec printed `BINOM.DIST.RANGE(8,0.2,3,7)` = 0.20307698",
+      "  (exact sum 79328/390625 = 0.20307968, transposed digits) and `GAMMADIST(9,4,3,FALSE())` = 0.390661 (the density is 0.0746806026).",
+      "  Both rows (of.stats.0593, of.stats.0697) now carry the exact values (`ERRATA` in `oracle/gen_openformula.py`, spec tolerance and",
+      "  citation kept, spec value recorded in the row note); every engine that implements them returns the exact values and now passes.", ""]
 open(os.path.join(FD, "CLASSIFICATION.md"), "w").write("\n".join(L) + "\n")
 print("wrote", len(ENG), "engine files and CLASSIFICATION.md;", cnt)

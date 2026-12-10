@@ -12,12 +12,12 @@ Each cell is PASS / judged ('claimed' = judged with the basis order of the engin
 
 | run | order | stats | financial | rounding | date | text | numeric | all |
 |---|---|---|---|---|---|---|---|---|
-| univer-1.6.3 | claimed (excel) | 550/793 (69%) | 327/439 (74%) | 125/164 (76%) | 475/506 (94%) | 209/248 (84%) | 3/6 (50%) | 1689/2156 (78%) |
-| univer-1.6.3 | exact-first (own) | 550/793 (69%) | 327/439 (74%) | 114/164 (70%) | 469/506 (93%) | 203/247 (82%) | 4/7 (57%) | 1667/2156 (77%) |
-| 1.7.0-alpha.1 pre-release (not registered; same harness, `--root`) | claimed (excel) | | | | | | | 1851/2156 (86%) |
+| univer-1.6.3 | claimed (excel) | 552/793 (70%) | 327/439 (74%) | 125/164 (76%) | 475/506 (94%) | 209/248 (84%) | 3/6 (50%) | 1691/2156 (78%) |
+| univer-1.6.3 | exact-first (own) | 552/793 (70%) | 327/439 (74%) | 114/164 (70%) | 469/506 (93%) | 203/247 (82%) | 4/7 (57%) | 1669/2156 (77%) |
+| 1.7.0-alpha.1 pre-release (not registered; same harness, `--root`; v1.3.0 oracle) | claimed (excel) | | | | | | | 1851/2156 (86%) |
 
-Non-PASS counts (1.6.3): WRONG_VALUE 251, WRONG_ERROR 93, CONTESTED 75, UNSUPPORTED 46, DIALECT_DIFF 2, ERROR 0.  Of the 344 WRONG rows
-145 are on the exact or excel-documented basis and 199 on the OpenFormula basis (mostly OpenFormula-only call forms and ODF semantics, see (b)).
+Non-PASS counts (1.6.3): WRONG_VALUE 249, WRONG_ERROR 93, CONTESTED 75, UNSUPPORTED 46, DIALECT_DIFF 2, ERROR 0.  Of the 342 WRONG rows
+145 are on the exact or excel-documented basis and 197 on the OpenFormula basis (mostly OpenFormula-only call forms and ODF semantics, see (b)).
 
 ### The unified engine on dev (1.7.0-alpha.1)
 
@@ -25,7 +25,8 @@ On 2026-12-01 PR [#8470](https://github.com/dream-num/univer/pull/8470) ("unify 
 moved the previously closed-source Univer Pro formula implementations into the open-source `@univerjs/engine-formula` on `dev`.
 Release 1.6.3 (npm 2026-12-05) does not contain it; pre-release 1.7.0-alpha.1 (npm 2026-12-10, dev c88aaec0f) does.  The whole suite was
 re-run on 1.7.0-alpha.1 with the same harness (`main.js --root`, install in the git-ignored `harness/js-univer/.dev-check/`):
-1,851 PASS instead of 1,689; 170 rows WRONG_VALUE -> PASS and 11 WRONG_ERROR -> PASS, 21 rows PASS -> non-PASS
+1,851 PASS instead of 1,689 (both judged against the v1.3.0 oracle; with the v1.3.1 correction of
+of.stats.0593/of.stats.0697, which 1.6.3 answers exactly, 1.6.3 has 1,691); 170 rows WRONG_VALUE -> PASS and 11 WRONG_ERROR -> PASS, 21 rows PASS -> non-PASS
 (`findings/verification/univer.dev-1.7.0-alpha.1.txt`).  Every reproducer below was also run on a fresh 1.7.0-alpha.1 install
 (`findings/repro/univer/dev/UV-n.out.txt`): UV-3 .. UV-10 are fixed there, **UV-1 and UV-2 are not**.  Several fix PRs from outside
 contributors were closed on 2026-12-10 with "this is already fixed on `dev` now that we've open-sourced the Univer Pro formula engine"
@@ -423,8 +424,9 @@ case; SKEWP (OpenFormula name of SKEW.P) is also unknown.  Univer 1.6.3 implemen
   1E-9, RATE.  All of these pass on 1.7.0-alpha.1 except RATE.
 * CONTESTED cases answered: 75; candidates matched: exact 21, decimal 15, utf16 13, openformula 2, excel-documented 1, none 23.
   DIALECT_DIFF cases: 2.
-* Oracle issues found here (listed in CLASSIFICATION.md): `BINOM.DIST.RANGE(8,0.2,3,7)` expects 0.20307698 (exact 0.20307968) and
-  `GAMMADIST(9,4,3,FALSE())` expects 0.390661 (density 0.0746806); also the known OpenFormula VARA/VARPA/PERMUT/NOMINAL/GAMMADIST(0.5,..)
+* Oracle issues found here (listed in CLASSIFICATION.md): the spec values for `BINOM.DIST.RANGE(8,0.2,3,7)` (0.20307698; exact 0.20307968)
+  and `GAMMADIST(9,4,3,FALSE())` (0.390661; density 0.0746806) were wrong; corrected in the oracle in v1.3.1, where Univer passes both
+  rows (the counts above use the corrected oracle).  Also the known OpenFormula VARA/VARPA/PERMUT/NOMINAL/GAMMADIST(0.5,..)
   values and the MAXA/MINA/QUARTILE/WORKDAY spec typos.
 
 ## Contribution / AI policy

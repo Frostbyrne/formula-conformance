@@ -38,6 +38,36 @@ MATH_KEEP = {"ERF": "stats", "ERFC": "stats", "GAMMALN": "stats"}
 # test cases in the text chapter that are really "conversion" (VALUE) live in 6.13/6.20
 EXTRA = {"VALUE": "text", "N": None}
 
+# Spec test values that are provably wrong and are CORRECTED (not merely contested): the expected value is
+# replaced by an exact recomputation; tolerance and citation stay those of the spec row and the note records
+# the printed spec value.  Keyed by (function, spec formula); the printed value is asserted so a change in the
+# parsed source fails loudly.  Corrected in v1.3.1 (found while triaging Univer, v1.3.0).
+def _binom_range_8_02_3_7():
+    from fractions import Fraction
+    from math import comb
+    p = Fraction(1, 5)
+    return float(sum(comb(8, k) * p ** k * (1 - p) ** (8 - k) for k in range(3, 8)))   # 79328/390625
+
+
+def _gamma_pdf_9_4_3():
+    import mpmath as mp
+    with mp.workdps(50):
+        x, a, sc = mp.mpf(9), mp.mpf(4), mp.mpf(3)
+        return float(x ** (a - 1) * mp.exp(-x / sc) / (sc ** a * mp.gamma(a)))     # 9^3 e^-3 / (3^4 3!)
+
+
+ERRATA = {
+    ("BINOM.DIST.RANGE", "=BINOM.DIST.RANGE(8;0.2;3;7)"): (
+        0.20307698, _binom_range_8_02_3_7,
+        "v1.3.1 oracle correction: spec prints 0.20307698 (transposed digits); exact sum_{k=3..7} C(8,k) 0.2^k 0.8^(8-k) "
+        "= 79328/390625 = 0.20307968"),
+    ("GAMMADIST", "=GAMMADIST(9;4;3;FALSE())"): (
+        0.390661, _gamma_pdf_9_4_3,
+        "v1.3.1 oracle correction: spec prints 0.390661, which is not the density; with cumulative FALSE the value is "
+        "9^3 e^-3 / (3^4 3!) = 0.07468060255179591 (mpmath, 50 digits)"),
+}
+
+
 EPOCH = dt.date(1899, 12, 30)
 
 
@@ -403,6 +433,7 @@ def main():
     cur_fn = None
     want_table = False
     seen_tables = 0
+    errata_applied = []
     for ev in events:
         if ev[0] == "h":
             if ev[1] == 3:
@@ -495,11 +526,19 @@ def main():
                                         " or 1e-7 rel" if tinfo["eps"] else ""))
                 if exp["t"] == "e" and exp["v"] == "Error":
                     notes.append("spec requires *an* Error; any error type passes")
+                fix = ERRATA.get((cur_fn, formula_of))
+                if fix:
+                    printed, recompute, why = fix
+                    assert exp == {"t": "n", "v": printed}, (cur_fn, formula_of, exp)
+                    exp = num(recompute())
+                    notes.append(why)
+                    errata_applied.append(formula_of)
                 note = "; ".join(notes) or None
                 row = w.add(fam, cur_fn, fx, exp, basis="openformula",
                             citation=f"ODF 1.2 Part 2 §{sec} {cur_fn} (OS numbering); values from {DOC}",
                             tol=tol, cells=cells, note=note)
                 row["formula_of"] = formula_of
+    assert sorted(errata_applied) == sorted(f for _, f in ERRATA), ("errata not applied", errata_applied)
     merged = merge_duplicates(w)
     n = w.save()
     print(json.dumps({"written": n, "duplicate_groups_merged": merged, "tables_seen": seen_tables, "skipped": skipped,

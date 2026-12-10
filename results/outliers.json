@@ -5231,25 +5231,6 @@
 },
 {
 "engine": "fast-formula-parser-1.0.19",
-"id": "of.stats.0593",
-"basis": "openformula",
-"function": "BINOM.DIST.RANGE",
-"formula": "=BINOM.DIST.RANGE(8,0.2,3,7)",
-"cells": {},
-"status": "WRONG_VALUE",
-"expected": {
-"t": "n",
-"v": 0.20307698
-},
-"got": {
-"t": "n",
-"v": 0.20307968000000007
-},
-"rel_err": 1.3295450819081712e-05,
-"others_matching_expected": []
-},
-{
-"engine": "fast-formula-parser-1.0.19",
 "id": "of.stats.0683",
 "basis": "openformula",
 "function": "FISHER",
@@ -15396,25 +15377,6 @@
 },
 {
 "engine": "formulajs-4.6.1",
-"id": "of.stats.0593",
-"basis": "openformula",
-"function": "BINOM.DIST.RANGE",
-"formula": "=BINOM.DIST.RANGE(8,0.2,3,7)",
-"cells": {},
-"status": "WRONG_VALUE",
-"expected": {
-"t": "n",
-"v": 0.20307698
-},
-"got": {
-"t": "n",
-"v": 0.20307968000000007
-},
-"rel_err": 1.3295450819081712e-05,
-"others_matching_expected": []
-},
-{
-"engine": "formulajs-4.6.1",
 "id": "of.stats.0637",
 "basis": "openformula",
 "function": "CORREL",
@@ -15823,25 +15785,6 @@
 "v": 0.0017236267628605395
 },
 "rel_err": 4.823063388042363,
-"others_matching_expected": []
-},
-{
-"engine": "formulajs-4.6.1",
-"id": "of.stats.0697",
-"basis": "openformula",
-"function": "GAMMADIST",
-"formula": "=GAMMADIST(9,4,3,FALSE())",
-"cells": {},
-"status": "WRONG_VALUE",
-"expected": {
-"t": "n",
-"v": 0.390661
-},
-"got": {
-"t": "n",
-"v": 0.07468060255179597
-},
-"rel_err": 0.8088352752084391,
 "others_matching_expected": []
 },
 {
@@ -22874,25 +22817,6 @@
 },
 {
 "engine": "formulas-1.3.4",
-"id": "of.stats.0593",
-"basis": "openformula",
-"function": "BINOM.DIST.RANGE",
-"formula": "=BINOM.DIST.RANGE(8,0.2,3,7)",
-"cells": {},
-"status": "WRONG_VALUE",
-"expected": {
-"t": "n",
-"v": 0.20307698
-},
-"got": {
-"t": "n",
-"v": 0.2030796800000001
-},
-"rel_err": 1.3295450819218388e-05,
-"others_matching_expected": []
-},
-{
-"engine": "formulas-1.3.4",
 "id": "of.stats.0653",
 "basis": "openformula",
 "function": "EXPONDIST",
@@ -23274,25 +23198,6 @@
 "v": 0.0017236267628605384
 },
 "rel_err": 4.8230633880423595,
-"others_matching_expected": []
-},
-{
-"engine": "formulas-1.3.4",
-"id": "of.stats.0697",
-"basis": "openformula",
-"function": "GAMMADIST",
-"formula": "=GAMMADIST(9,4,3,FALSE())",
-"cells": {},
-"status": "WRONG_VALUE",
-"expected": {
-"t": "n",
-"v": 0.390661
-},
-"got": {
-"t": "n",
-"v": 0.07468060255179591
-},
-"rel_err": 0.8088352752084392,
 "others_matching_expected": []
 },
 {
@@ -31403,25 +31308,6 @@
 "v": 0.0017236267628605395
 },
 "rel_err": 4.823063388042363,
-"others_matching_expected": []
-},
-{
-"engine": "hyperformula-3.5.0-fullprec",
-"id": "of.stats.0697",
-"basis": "openformula",
-"function": "GAMMADIST",
-"formula": "=GAMMADIST(9,4,3,FALSE())",
-"cells": {},
-"status": "WRONG_VALUE",
-"expected": {
-"t": "n",
-"v": 0.390661
-},
-"got": {
-"t": "n",
-"v": 0.07468060255179597
-},
-"rel_err": 0.8088352752084391,
 "others_matching_expected": []
 },
 {
@@ -43870,25 +43756,6 @@
 },
 {
 "engine": "hyperformula-3.5.0",
-"id": "of.stats.0697",
-"basis": "openformula",
-"function": "GAMMADIST",
-"formula": "=GAMMADIST(9,4,3,FALSE())",
-"cells": {},
-"status": "WRONG_VALUE",
-"expected": {
-"t": "n",
-"v": 0.390661
-},
-"got": {
-"t": "n",
-"v": 0.074680602552
-},
-"rel_err": 0.8088352752079169,
-"others_matching_expected": []
-},
-{
-"engine": "hyperformula-3.5.0",
 "id": "of.stats.0698",
 "basis": "openformula",
 "function": "GAMMADIST",
@@ -49021,25 +48888,6 @@
 },
 {
 "engine": "ironcalc-0.9.1-py",
-"id": "of.stats.0593",
-"basis": "openformula",
-"function": "BINOM.DIST.RANGE",
-"formula": "=BINOM.DIST.RANGE(8,0.2,3,7)",
-"cells": {},
-"status": "WRONG_VALUE",
-"expected": {
-"t": "n",
-"v": 0.20307698
-},
-"got": {
-"t": "n",
-"v": 0.20307968000000343
-},
-"rel_err": 1.3295450835619405e-05,
-"others_matching_expected": []
-},
-{
-"engine": "ironcalc-0.9.1-py",
 "id": "of.stats.0653",
 "basis": "openformula",
 "function": "EXPONDIST",
@@ -49360,25 +49208,6 @@
 "v": 0.0017236267628605324
 },
 "rel_err": 4.823063388042339,
-"others_matching_expected": []
-},
-{
-"engine": "ironcalc-0.9.1-py",
-"id": "of.stats.0697",
-"basis": "openformula",
-"function": "GAMMADIST",
-"formula": "=GAMMADIST(9,4,3,FALSE())",
-"cells": {},
-"status": "WRONG_VALUE",
-"expected": {
-"t": "n",
-"v": 0.390661
-},
-"got": {
-"t": "n",
-"v": 0.07468060255179605
-},
-"rel_err": 0.8088352752084389,
 "others_matching_expected": []
 },
 {
@@ -54816,25 +54645,6 @@
 },
 {
 "engine": "ironcalc-0.9.1",
-"id": "of.stats.0593",
-"basis": "openformula",
-"function": "BINOM.DIST.RANGE",
-"formula": "=BINOM.DIST.RANGE(8,0.2,3,7)",
-"cells": {},
-"status": "WRONG_VALUE",
-"expected": {
-"t": "n",
-"v": 0.20307698
-},
-"got": {
-"t": "n",
-"v": 0.20307968000000343
-},
-"rel_err": 1.3295450835619405e-05,
-"others_matching_expected": []
-},
-{
-"engine": "ironcalc-0.9.1",
 "id": "of.stats.0653",
 "basis": "openformula",
 "function": "EXPONDIST",
@@ -55155,25 +54965,6 @@
 "v": 0.0017236267628605324
 },
 "rel_err": 4.823063388042339,
-"others_matching_expected": []
-},
-{
-"engine": "ironcalc-0.9.1",
-"id": "of.stats.0697",
-"basis": "openformula",
-"function": "GAMMADIST",
-"formula": "=GAMMADIST(9,4,3,FALSE())",
-"cells": {},
-"status": "WRONG_VALUE",
-"expected": {
-"t": "n",
-"v": 0.390661
-},
-"got": {
-"t": "n",
-"v": 0.07468060255179605
-},
-"rel_err": 0.8088352752084389,
 "others_matching_expected": []
 },
 {

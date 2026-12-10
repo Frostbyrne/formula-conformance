@@ -10,9 +10,9 @@ Each cell is PASS / judged, judged with the basis order of the engine's declared
 
 | run | order | stats | financial | rounding | date | text | numeric | all |
 |---|---|---|---|---|---|---|---|---|
-| excelize-2.11.1 | claimed (excel) | 532/793 (67%) | 282/439 (64%) | 121/164 (74%) | 475/506 (94%) | 182/248 (73%) | 2/6 (33%) | 1594/2156 (74%) |
+| excelize-2.11.1 | claimed (excel) | 534/793 (67%) | 282/439 (64%) | 121/164 (74%) | 475/506 (94%) | 182/248 (73%) | 2/6 (33%) | 1596/2156 (74%) |
 
-Status counts of the 562 non-PASS rows: WRONG_VALUE 245, WRONG_ERROR 159, CONTESTED 72, ERROR 61, UNSUPPORTED 23, DIALECT_DIFF 2.
+Status counts of the 560 non-PASS rows: WRONG_VALUE 243, WRONG_ERROR 159, CONTESTED 72, ERROR 61, UNSUPPORTED 23, DIALECT_DIFF 2.
 
 ## (a) Unsupported functions
 

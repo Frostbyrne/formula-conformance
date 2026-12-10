@@ -1040,10 +1040,10 @@
     "UNSUPPORTED": 1
    },
    "all": {
-    "PASS": 1594,
+    "PASS": 1596,
     "DIALECT_DIFF": 2,
     "CONTESTED": 72,
-    "WRONG_VALUE": 245,
+    "WRONG_VALUE": 243,
     "WRONG_ERROR": 159,
     "ERROR": 61,
     "UNSUPPORTED": 23
@@ -1077,8 +1077,8 @@
     "WRONG_ERROR": 14
    },
    "stats": {
-    "WRONG_VALUE": 120,
-    "PASS": 532,
+    "WRONG_VALUE": 118,
+    "PASS": 534,
     "WRONG_ERROR": 82,
     "ERROR": 53,
     "UNSUPPORTED": 6
@@ -1094,9 +1094,9 @@
     "UNSUPPORTED": 1
    },
    "all": {
-    "PASS": 1572,
+    "PASS": 1574,
     "CONTESTED": 92,
-    "WRONG_VALUE": 245,
+    "WRONG_VALUE": 243,
     "WRONG_ERROR": 157,
     "ERROR": 61,
     "DIALECT_DIFF": 6,
@@ -1124,8 +1124,8 @@
     "WRONG_ERROR": 14
    },
    "stats": {
-    "WRONG_VALUE": 120,
-    "PASS": 532,
+    "WRONG_VALUE": 118,
+    "PASS": 534,
     "WRONG_ERROR": 82,
     "ERROR": 53,
     "UNSUPPORTED": 6
@@ -1148,9 +1148,9 @@
     "UNSUPPORTED": 1
    },
    "all": {
-    "PASS": 1572,
+    "PASS": 1574,
     "CONTESTED": 92,
-    "WRONG_VALUE": 245,
+    "WRONG_VALUE": 243,
     "WRONG_ERROR": 157,
     "ERROR": 61,
     "DIALECT_DIFF": 6,
@@ -1178,8 +1178,8 @@
     "WRONG_ERROR": 14
    },
    "stats": {
-    "WRONG_VALUE": 120,
-    "PASS": 532,
+    "WRONG_VALUE": 118,
+    "PASS": 534,
     "WRONG_ERROR": 82,
     "ERROR": 53,
     "UNSUPPORTED": 6
@@ -1244,8 +1244,7 @@
     "WRONG_ERROR": 8
    },
    "BINOM.DIST.RANGE": {
-    "PASS": 3,
-    "WRONG_VALUE": 1
+    "PASS": 4
    },
    "BINOMDIST": {
     "PASS": 16,
@@ -1464,8 +1463,8 @@
    },
    "GAMMADIST": {
     "WRONG_ERROR": 5,
-    "PASS": 1,
-    "WRONG_VALUE": 2
+    "PASS": 2,
+    "WRONG_VALUE": 1
    },
    "GAMMAINV": {
     "WRONG_ERROR": 5
@@ -2027,8 +2026,8 @@
     "DIALECT_DIFF": 1
    },
    "all": {
-    "PASS": 987,
-    "WRONG_VALUE": 196,
+    "PASS": 988,
+    "WRONG_VALUE": 195,
     "CONTESTED": 75,
     "WRONG_ERROR": 38,
     "DIALECT_DIFF": 5,
@@ -2060,9 +2059,9 @@
     "WRONG_ERROR": 9
    },
    "stats": {
-    "WRONG_VALUE": 88,
+    "WRONG_VALUE": 87,
     "UNSUPPORTED": 416,
-    "PASS": 277,
+    "PASS": 278,
     "WRONG_ERROR": 10,
     "DIALECT_DIFF": 1,
     "CONTESTED": 1
@@ -2076,10 +2075,10 @@
     "WRONG_VALUE": 86
    },
    "all": {
-    "PASS": 971,
+    "PASS": 972,
     "CONTESTED": 95,
     "WRONG_ERROR": 36,
-    "WRONG_VALUE": 194,
+    "WRONG_VALUE": 193,
     "UNSUPPORTED": 856,
     "DIALECT_DIFF": 4
    },
@@ -2101,9 +2100,9 @@
     "WRONG_ERROR": 9
    },
    "stats": {
-    "WRONG_VALUE": 88,
+    "WRONG_VALUE": 87,
     "UNSUPPORTED": 416,
-    "PASS": 278,
+    "PASS": 279,
     "WRONG_ERROR": 10,
     "CONTESTED": 1
    },
@@ -2123,10 +2122,10 @@
     "WRONG_VALUE": 86
    },
    "all": {
-    "PASS": 970,
+    "PASS": 971,
     "CONTESTED": 95,
     "WRONG_ERROR": 36,
-    "WRONG_VALUE": 194,
+    "WRONG_VALUE": 193,
     "UNSUPPORTED": 856,
     "DIALECT_DIFF": 5
    },
@@ -2148,9 +2147,9 @@
     "WRONG_ERROR": 9
    },
    "stats": {
-    "WRONG_VALUE": 88,
+    "WRONG_VALUE": 87,
     "UNSUPPORTED": 416,
-    "PASS": 277,
+    "PASS": 278,
     "WRONG_ERROR": 10,
     "DIALECT_DIFF": 1,
     "CONTESTED": 1
@@ -2212,8 +2211,7 @@
     "WRONG_ERROR": 1
    },
    "BINOM.DIST.RANGE": {
-    "PASS": 3,
-    "WRONG_VALUE": 1
+    "PASS": 4
    },
    "BINOMDIST": {
     "UNSUPPORTED": 24
@@ -3060,10 +3058,10 @@
     "ERROR": 3
    },
    "all": {
-    "PASS": 1293,
+    "PASS": 1295,
     "DIALECT_DIFF": 4,
     "CONTESTED": 70,
-    "WRONG_VALUE": 344,
+    "WRONG_VALUE": 342,
     "WRONG_ERROR": 142,
     "UNSUPPORTED": 290,
     "ERROR": 13
@@ -3097,8 +3095,8 @@
     "WRONG_ERROR": 4
    },
    "stats": {
-    "WRONG_VALUE": 199,
-    "PASS": 409,
+    "WRONG_VALUE": 197,
+    "PASS": 411,
     "WRONG_ERROR": 84,
     "UNSUPPORTED": 93,
     "DIALECT_DIFF": 1,
@@ -3115,9 +3113,9 @@
     "ERROR": 3
    },
    "all": {
-    "PASS": 1281,
+    "PASS": 1283,
     "CONTESTED": 90,
-    "WRONG_VALUE": 343,
+    "WRONG_VALUE": 341,
     "WRONG_ERROR": 135,
     "DIALECT_DIFF": 4,
     "UNSUPPORTED": 290,
@@ -3143,8 +3141,8 @@
     "WRONG_ERROR": 4
    },
    "stats": {
-    "WRONG_VALUE": 199,
-    "PASS": 410,
+    "WRONG_VALUE": 197,
+    "PASS": 412,
     "WRONG_ERROR": 84,
     "UNSUPPORTED": 93,
     "CONTESTED": 1,
@@ -3168,9 +3166,9 @@
     "ERROR": 3
    },
    "all": {
-    "PASS": 1280,
+    "PASS": 1282,
     "CONTESTED": 90,
-    "WRONG_VALUE": 343,
+    "WRONG_VALUE": 341,
     "WRONG_ERROR": 135,
     "DIALECT_DIFF": 5,
     "UNSUPPORTED": 290,
@@ -3196,8 +3194,8 @@
     "WRONG_ERROR": 4
    },
    "stats": {
-    "WRONG_VALUE": 199,
-    "PASS": 409,
+    "WRONG_VALUE": 197,
+    "PASS": 411,
     "WRONG_ERROR": 84,
     "UNSUPPORTED": 93,
     "DIALECT_DIFF": 1,
@@ -3265,8 +3263,7 @@
     "WRONG_ERROR": 2
    },
    "BINOM.DIST.RANGE": {
-    "PASS": 3,
-    "WRONG_VALUE": 1
+    "PASS": 4
    },
    "BINOMDIST": {
     "PASS": 17,
@@ -3496,8 +3493,8 @@
    },
    "GAMMADIST": {
     "WRONG_ERROR": 5,
-    "PASS": 1,
-    "WRONG_VALUE": 2
+    "PASS": 2,
+    "WRONG_VALUE": 1
    },
    "GAMMAINV": {
     "WRONG_ERROR": 5
@@ -4099,10 +4096,10 @@
     "ERROR": 3
    },
    "all": {
-    "PASS": 1730,
+    "PASS": 1732,
     "CONTESTED": 70,
     "WRONG_ERROR": 102,
-    "WRONG_VALUE": 156,
+    "WRONG_VALUE": 154,
     "ERROR": 46,
     "DIALECT_DIFF": 5,
     "CRASH": 1,
@@ -4137,8 +4134,8 @@
     "WRONG_ERROR": 12
    },
    "stats": {
-    "PASS": 670,
-    "WRONG_VALUE": 24,
+    "PASS": 672,
+    "WRONG_VALUE": 22,
     "WRONG_ERROR": 44,
     "UNSUPPORTED": 44,
     "CONTESTED": 1,
@@ -4154,10 +4151,10 @@
     "ERROR": 3
    },
    "all": {
-    "PASS": 1720,
+    "PASS": 1722,
     "CONTESTED": 90,
     "WRONG_ERROR": 95,
-    "WRONG_VALUE": 155,
+    "WRONG_VALUE": 153,
     "ERROR": 46,
     "DIALECT_DIFF": 3,
     "CRASH": 1,
@@ -4182,8 +4179,8 @@
     "WRONG_ERROR": 12
    },
    "stats": {
-    "PASS": 670,
-    "WRONG_VALUE": 24,
+    "PASS": 672,
+    "WRONG_VALUE": 22,
     "WRONG_ERROR": 44,
     "UNSUPPORTED": 44,
     "CONTESTED": 1,
@@ -4207,10 +4204,10 @@
     "ERROR": 3
    },
    "all": {
-    "PASS": 1720,
+    "PASS": 1722,
     "CONTESTED": 90,
     "WRONG_ERROR": 95,
-    "WRONG_VALUE": 155,
+    "WRONG_VALUE": 153,
     "ERROR": 46,
     "DIALECT_DIFF": 3,
     "CRASH": 1,
@@ -4235,8 +4232,8 @@
     "WRONG_ERROR": 12
    },
    "stats": {
-    "PASS": 670,
-    "WRONG_VALUE": 24,
+    "PASS": 672,
+    "WRONG_VALUE": 22,
     "WRONG_ERROR": 44,
     "UNSUPPORTED": 44,
     "CONTESTED": 1,
@@ -4303,8 +4300,7 @@
     "PASS": 22
    },
    "BINOM.DIST.RANGE": {
-    "PASS": 3,
-    "WRONG_VALUE": 1
+    "PASS": 4
    },
    "BINOMDIST": {
     "PASS": 24
@@ -4512,8 +4508,8 @@
     "PASS": 1
    },
    "GAMMADIST": {
-    "PASS": 2,
-    "WRONG_VALUE": 4,
+    "PASS": 3,
+    "WRONG_VALUE": 3,
     "WRONG_ERROR": 2
    },
    "GAMMAINV": {
@@ -5064,11 +5060,11 @@
     "WRONG_VALUE": 16
    },
    "all": {
-    "PASS": 1420,
+    "PASS": 1421,
     "DIALECT_DIFF": 9,
     "CONTESTED": 75,
     "WRONG_ERROR": 152,
-    "WRONG_VALUE": 187,
+    "WRONG_VALUE": 186,
     "UNSUPPORTED": 313
    },
    "financial": {
@@ -5099,9 +5095,9 @@
     "WRONG_ERROR": 9
    },
    "stats": {
-    "WRONG_VALUE": 134,
+    "WRONG_VALUE": 133,
     "WRONG_ERROR": 90,
-    "PASS": 472,
+    "PASS": 473,
     "UNSUPPORTED": 95,
     "DIALECT_DIFF": 1,
     "CONTESTED": 1
@@ -5115,10 +5111,10 @@
     "WRONG_VALUE": 16
    },
    "all": {
-    "PASS": 1406,
+    "PASS": 1407,
     "CONTESTED": 95,
     "WRONG_ERROR": 152,
-    "WRONG_VALUE": 186,
+    "WRONG_VALUE": 185,
     "DIALECT_DIFF": 4,
     "UNSUPPORTED": 313
    },
@@ -5141,9 +5137,9 @@
     "WRONG_ERROR": 9
    },
    "stats": {
-    "WRONG_VALUE": 134,
+    "WRONG_VALUE": 133,
     "WRONG_ERROR": 90,
-    "PASS": 473,
+    "PASS": 474,
     "UNSUPPORTED": 95,
     "CONTESTED": 1
    },
@@ -5163,10 +5159,10 @@
     "WRONG_VALUE": 16
    },
    "all": {
-    "PASS": 1405,
+    "PASS": 1406,
     "CONTESTED": 95,
     "WRONG_ERROR": 152,
-    "WRONG_VALUE": 186,
+    "WRONG_VALUE": 185,
     "DIALECT_DIFF": 5,
     "UNSUPPORTED": 313
    },
@@ -5189,9 +5185,9 @@
     "WRONG_ERROR": 9
    },
    "stats": {
-    "WRONG_VALUE": 134,
+    "WRONG_VALUE": 133,
     "WRONG_ERROR": 90,
-    "PASS": 472,
+    "PASS": 473,
     "UNSUPPORTED": 95,
     "DIALECT_DIFF": 1,
     "CONTESTED": 1
@@ -5482,8 +5478,8 @@
    },
    "GAMMADIST": {
     "WRONG_ERROR": 5,
-    "PASS": 1,
-    "WRONG_VALUE": 2
+    "PASS": 2,
+    "WRONG_VALUE": 1
    },
    "GAMMAINV": {
     "WRONG_ERROR": 5
@@ -6051,11 +6047,11 @@
     "UNSUPPORTED": 22
    },
    "all": {
-    "PASS": 1087,
+    "PASS": 1088,
     "DIALECT_DIFF": 11,
     "CONTESTED": 75,
     "WRONG_ERROR": 221,
-    "WRONG_VALUE": 296,
+    "WRONG_VALUE": 295,
     "UNSUPPORTED": 466
    },
    "financial": {
@@ -6087,8 +6083,8 @@
    "stats": {
     "UNSUPPORTED": 226,
     "WRONG_ERROR": 140,
-    "WRONG_VALUE": 169,
-    "PASS": 253,
+    "WRONG_VALUE": 168,
+    "PASS": 254,
     "DIALECT_DIFF": 4,
     "CONTESTED": 1
    }
@@ -6103,10 +6099,10 @@
     "UNSUPPORTED": 22
    },
    "all": {
-    "PASS": 1070,
+    "PASS": 1071,
     "CONTESTED": 95,
     "WRONG_ERROR": 220,
-    "WRONG_VALUE": 299,
+    "WRONG_VALUE": 298,
     "DIALECT_DIFF": 6,
     "UNSUPPORTED": 466
    },
@@ -6133,8 +6129,8 @@
    "stats": {
     "UNSUPPORTED": 226,
     "WRONG_ERROR": 140,
-    "WRONG_VALUE": 169,
-    "PASS": 257,
+    "WRONG_VALUE": 168,
+    "PASS": 258,
     "CONTESTED": 1
    },
    "text": {
@@ -6155,10 +6151,10 @@
     "UNSUPPORTED": 22
    },
    "all": {
-    "PASS": 1066,
+    "PASS": 1067,
     "CONTESTED": 95,
     "WRONG_ERROR": 220,
-    "WRONG_VALUE": 299,
+    "WRONG_VALUE": 298,
     "DIALECT_DIFF": 10,
     "UNSUPPORTED": 466
    },
@@ -6185,8 +6181,8 @@
    "stats": {
     "UNSUPPORTED": 226,
     "WRONG_ERROR": 140,
-    "WRONG_VALUE": 169,
-    "PASS": 253,
+    "WRONG_VALUE": 168,
+    "PASS": 254,
     "DIALECT_DIFF": 4,
     "CONTESTED": 1
    },
@@ -6477,8 +6473,8 @@
    },
    "GAMMADIST": {
     "WRONG_ERROR": 5,
-    "PASS": 1,
-    "WRONG_VALUE": 2
+    "PASS": 2,
+    "WRONG_VALUE": 1
    },
    "GAMMAINV": {
     "WRONG_ERROR": 5
@@ -7068,10 +7064,10 @@
     "WRONG_ERROR": 3
    },
    "all": {
-    "PASS": 1759,
+    "PASS": 1761,
     "DIALECT_DIFF": 8,
     "CONTESTED": 75,
-    "WRONG_VALUE": 168,
+    "WRONG_VALUE": 166,
     "WRONG_ERROR": 100,
     "UNSUPPORTED": 46
    },
@@ -7101,8 +7097,8 @@
     "WRONG_ERROR": 12
    },
    "stats": {
-    "WRONG_VALUE": 97,
-    "PASS": 584,
+    "WRONG_VALUE": 95,
+    "PASS": 586,
     "DIALECT_DIFF": 2,
     "WRONG_ERROR": 65,
     "UNSUPPORTED": 44,
@@ -7117,9 +7113,9 @@
     "WRONG_ERROR": 3
    },
    "all": {
-    "PASS": 1744,
+    "PASS": 1746,
     "CONTESTED": 95,
-    "WRONG_VALUE": 167,
+    "WRONG_VALUE": 165,
     "WRONG_ERROR": 100,
     "DIALECT_DIFF": 4,
     "UNSUPPORTED": 46
@@ -7142,8 +7138,8 @@
     "WRONG_ERROR": 12
    },
    "stats": {
-    "WRONG_VALUE": 97,
-    "PASS": 586,
+    "WRONG_VALUE": 95,
+    "PASS": 588,
     "WRONG_ERROR": 65,
     "UNSUPPORTED": 44,
     "CONTESTED": 1
@@ -7164,9 +7160,9 @@
     "WRONG_ERROR": 3
    },
    "all": {
-    "PASS": 1742,
+    "PASS": 1744,
     "CONTESTED": 95,
-    "WRONG_VALUE": 167,
+    "WRONG_VALUE": 165,
     "WRONG_ERROR": 100,
     "DIALECT_DIFF": 6,
     "UNSUPPORTED": 46
@@ -7189,8 +7185,8 @@
     "WRONG_ERROR": 12
    },
    "stats": {
-    "WRONG_VALUE": 97,
-    "PASS": 584,
+    "WRONG_VALUE": 95,
+    "PASS": 586,
     "DIALECT_DIFF": 2,
     "WRONG_ERROR": 65,
     "UNSUPPORTED": 44,
@@ -7256,8 +7252,7 @@
     "PASS": 22
    },
    "BINOM.DIST.RANGE": {
-    "PASS": 3,
-    "WRONG_VALUE": 1
+    "PASS": 4
    },
    "BINOMDIST": {
     "PASS": 24
@@ -7471,8 +7466,8 @@
    },
    "GAMMADIST": {
     "WRONG_ERROR": 5,
-    "PASS": 1,
-    "WRONG_VALUE": 2
+    "PASS": 2,
+    "WRONG_VALUE": 1
    },
    "GAMMAINV": {
     "WRONG_ERROR": 5
@@ -8012,10 +8007,10 @@
     "WRONG_ERROR": 3
    },
    "all": {
-    "PASS": 1759,
+    "PASS": 1761,
     "DIALECT_DIFF": 8,
     "CONTESTED": 75,
-    "WRONG_VALUE": 168,
+    "WRONG_VALUE": 166,
     "WRONG_ERROR": 100,
     "UNSUPPORTED": 46
    },
@@ -8045,8 +8040,8 @@
     "WRONG_ERROR": 12
    },
    "stats": {
-    "WRONG_VALUE": 97,
-    "PASS": 584,
+    "WRONG_VALUE": 95,
+    "PASS": 586,
     "DIALECT_DIFF": 2,
     "WRONG_ERROR": 65,
     "UNSUPPORTED": 44,
@@ -8061,9 +8056,9 @@
     "WRONG_ERROR": 3
    },
    "all": {
-    "PASS": 1744,
+    "PASS": 1746,
     "CONTESTED": 95,
-    "WRONG_VALUE": 167,
+    "WRONG_VALUE": 165,
     "WRONG_ERROR": 100,
     "DIALECT_DIFF": 4,
     "UNSUPPORTED": 46
@@ -8086,8 +8081,8 @@
     "WRONG_ERROR": 12
    },
    "stats": {
-    "WRONG_VALUE": 97,
-    "PASS": 586,
+    "WRONG_VALUE": 95,
+    "PASS": 588,
     "WRONG_ERROR": 65,
     "UNSUPPORTED": 44,
     "CONTESTED": 1
@@ -8108,9 +8103,9 @@
     "WRONG_ERROR": 3
    },
    "all": {
-    "PASS": 1742,
+    "PASS": 1744,
     "CONTESTED": 95,
-    "WRONG_VALUE": 167,
+    "WRONG_VALUE": 165,
     "WRONG_ERROR": 100,
     "DIALECT_DIFF": 6,
     "UNSUPPORTED": 46
@@ -8133,8 +8128,8 @@
     "WRONG_ERROR": 12
    },
    "stats": {
-    "WRONG_VALUE": 97,
-    "PASS": 584,
+    "WRONG_VALUE": 95,
+    "PASS": 586,
     "DIALECT_DIFF": 2,
     "WRONG_ERROR": 65,
     "UNSUPPORTED": 44,
@@ -8200,8 +8195,7 @@
     "PASS": 22
    },
    "BINOM.DIST.RANGE": {
-    "PASS": 3,
-    "WRONG_VALUE": 1
+    "PASS": 4
    },
    "BINOMDIST": {
     "PASS": 24
@@ -8415,8 +8409,8 @@
    },
    "GAMMADIST": {
     "WRONG_ERROR": 5,
-    "PASS": 1,
-    "WRONG_VALUE": 2
+    "PASS": 2,
+    "WRONG_VALUE": 1
    },
    "GAMMAINV": {
     "WRONG_ERROR": 5
@@ -12832,9 +12826,9 @@
     "WRONG_ERROR": 6
    },
    "all": {
-    "PASS": 1689,
+    "PASS": 1691,
     "CONTESTED": 75,
-    "WRONG_VALUE": 251,
+    "WRONG_VALUE": 249,
     "WRONG_ERROR": 93,
     "DIALECT_DIFF": 2,
     "UNSUPPORTED": 46
@@ -12865,8 +12859,8 @@
     "WRONG_ERROR": 12
    },
    "stats": {
-    "WRONG_VALUE": 137,
-    "PASS": 550,
+    "WRONG_VALUE": 135,
+    "PASS": 552,
     "DIALECT_DIFF": 1,
     "WRONG_ERROR": 60,
     "UNSUPPORTED": 44,
@@ -12881,9 +12875,9 @@
     "WRONG_ERROR": 6
    },
    "all": {
-    "PASS": 1668,
+    "PASS": 1670,
     "CONTESTED": 95,
-    "WRONG_VALUE": 250,
+    "WRONG_VALUE": 248,
     "WRONG_ERROR": 93,
     "DIALECT_DIFF": 4,
     "UNSUPPORTED": 46
@@ -12906,8 +12900,8 @@
     "WRONG_ERROR": 12
    },
    "stats": {
-    "WRONG_VALUE": 137,
-    "PASS": 551,
+    "WRONG_VALUE": 135,
+    "PASS": 553,
     "WRONG_ERROR": 60,
     "UNSUPPORTED": 44,
     "CONTESTED": 1
@@ -12928,9 +12922,9 @@
     "WRONG_ERROR": 6
    },
    "all": {
-    "PASS": 1667,
+    "PASS": 1669,
     "CONTESTED": 95,
-    "WRONG_VALUE": 250,
+    "WRONG_VALUE": 248,
     "WRONG_ERROR": 93,
     "DIALECT_DIFF": 5,
     "UNSUPPORTED": 46
@@ -12953,8 +12947,8 @@
     "WRONG_ERROR": 12
    },
    "stats": {
-    "WRONG_VALUE": 137,
-    "PASS": 550,
+    "WRONG_VALUE": 135,
+    "PASS": 552,
     "DIALECT_DIFF": 1,
     "WRONG_ERROR": 60,
     "UNSUPPORTED": 44,
@@ -13021,8 +13015,7 @@
     "WRONG_VALUE": 2
    },
    "BINOM.DIST.RANGE": {
-    "PASS": 3,
-    "WRONG_VALUE": 1
+    "PASS": 4
    },
    "BINOMDIST": {
     "PASS": 22,
@@ -13243,8 +13236,8 @@
    },
    "GAMMADIST": {
     "WRONG_ERROR": 5,
-    "PASS": 1,
-    "WRONG_VALUE": 2
+    "PASS": 2,
+    "WRONG_VALUE": 1
    },
    "GAMMAINV": {
     "WRONG_ERROR": 5

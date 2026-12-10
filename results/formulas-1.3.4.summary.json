@@ -7,10 +7,10 @@
  "unique_formulas": 2156,
  "seconds": 13.6,
  "counts": {
-  "PASS": 1730,
+  "PASS": 1732,
   "CONTESTED": 70,
   "WRONG_ERROR": 102,
-  "WRONG_VALUE": 156,
+  "WRONG_VALUE": 154,
   "ERROR": 46,
   "DIALECT_DIFF": 5,
   "CRASH": 1,
@@ -53,8 +53,8 @@
    "WRONG_ERROR": 12
   },
   "stats": {
-   "PASS": 670,
-   "WRONG_VALUE": 24,
+   "PASS": 672,
+   "WRONG_VALUE": 22,
    "WRONG_ERROR": 44,
    "UNSUPPORTED": 44,
    "CONTESTED": 1,
@@ -78,11 +78,11 @@
    "ERROR": 1
   },
   "openformula": {
-   "PASS": 711,
+   "PASS": 713,
    "WRONG_ERROR": 83,
    "ERROR": 45,
    "CONTESTED": 16,
-   "WRONG_VALUE": 117,
+   "WRONG_VALUE": 115,
    "UNSUPPORTED": 46
   }
  },
@@ -282,12 +282,6 @@
   },
   {
    "family": "stats",
-   "function": "GAMMADIST",
-   "status": "WRONG_VALUE",
-   "n": 4
-  },
-  {
-   "family": "stats",
    "function": "ZTEST",
    "status": "WRONG_VALUE",
    "n": 4
@@ -332,6 +326,12 @@
    "family": "date",
    "function": "WORKDAY",
    "status": "WRONG_ERROR",
+   "n": 3
+  },
+  {
+   "family": "financial",
+   "function": "MDURATION",
+   "status": "WRONG_VALUE",
    "n": 3
   }
  ],

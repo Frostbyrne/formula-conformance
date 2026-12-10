@@ -10,8 +10,8 @@ Each cell is PASS / judged.  'claimed' = judged with the basis order of the engi
 
 | run | order | stats | financial | rounding | date | text | numeric | all |
 |---|---|---|---|---|---|---|---|---|
-| formulajs-4.6.1 | claimed (excel) | 409/793 (52%) | 180/439 (41%) | 131/164 (80%) | 403/506 (80%) | 167/248 (67%) | 3/6 (50%) | 1293/2156 (60%) |
-| formulajs-4.6.1 | exact-first | 409/793 (52%) | 180/439 (41%) | 120/164 (73%) | 399/506 (79%) | 168/247 (68%) | 4/7 (57%) | 1280/2156 (59%) |
+| formulajs-4.6.1 | claimed (excel) | 411/793 (52%) | 180/439 (41%) | 131/164 (80%) | 403/506 (80%) | 167/248 (67%) | 3/6 (50%) | 1295/2156 (60%) |
+| formulajs-4.6.1 | exact-first | 411/793 (52%) | 180/439 (41%) | 120/164 (73%) | 399/506 (79%) | 168/247 (68%) | 4/7 (57%) | 1282/2156 (59%) |
 
 ## (a) Unsupported functions
 

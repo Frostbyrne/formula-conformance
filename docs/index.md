@@ -1,6 +1,6 @@
 # formula-conformance
 
-**Spreadsheet formula engine conformance, v1.3.0 (2026-12-10).**  How closely do open-source
+**Spreadsheet formula engine conformance, v1.3.1 (2026-12-10).**  How closely do open-source
 spreadsheet engines reproduce spreadsheet semantics, and where they differ, is it a missing function,
 a deliberate dialect choice, a contested point of the specification, or a bug?
 
@@ -25,8 +25,8 @@ a deliberate dialect choice, a contested point of the specification, or a bug?
 | engine | stats | financial | rounding | date | text | all |
 |---|---|---|---|---|---|---|
 | IronCalc 0.9.1 | 74% | 81% | 77% | 96% | 83% | 82% |
-| formulas 1.3.4 | 84% | 64% | 74% | 93% | 75% | 80% |
-| Univer 1.6.3 | 69% | 74% | 76% | 94% | 84% | 78% |
+| formulas 1.3.4 | 85% | 64% | 74% | 93% | 75% | 80% |
+| Univer 1.6.3 | 70% | 74% | 76% | 94% | 84% | 78% |
 | excelize 2.11.1 | 67% | 64% | 74% | 94% | 73% | 74% |
 | HyperFormula 3.5.0 (full precision) | 60% | 43% | 74% | 89% | 75% | 66% |
 | Formula.js 4.6.1 | 52% | 41% | 80% | 80% | 67% | 60% |

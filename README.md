@@ -3,9 +3,9 @@
 Cross-engine conformance lab for spreadsheet formula evaluation: an oracle of 2,233 expected values
 with three separately-kept bases, a JSON-lines harness protocol, a driver that classifies every
 engine result, and verified reproducers for the defects found in thirteen open-source engines.
-LibreOffice is out of scope.  Version 1.3.0 (2026-12-10; 1.1.0 added Apache POI, excelize and ClosedXML; 1.2.0 added NPOI; 1.3.0 adds Univer).  Overview page: `docs/index.md`.
+LibreOffice is out of scope.  Version 1.3.1 (2026-12-10; 1.1.0 added Apache POI, excelize and ClosedXML; 1.2.0 added NPOI; 1.3.0 added Univer; 1.3.1 corrects two OpenFormula oracle values, of.stats.0593 and of.stats.0697, see `findings/CLASSIFICATION.md`).  Overview page: `docs/index.md`.
 
-## Results (v1.3.0)
+## Results (v1.3.1)
 
 Fifteen configurations of thirteen engines, each judged against the basis matching its declared dialect
 (PASS / judged; full matrix, per-status and per-family tables in `results/SUMMARY.md`; the same answers
@@ -14,8 +14,8 @@ re-judged under every basis order in `results/rescored.md`):
 | engine (latest release) | dialect | stats | financial | rounding | date | text | all |
 |---|---|---|---|---|---|---|---|
 | IronCalc 0.9.1 (Node and Python bindings, identical) | excel | 74% | 81% | 77% | 96% | 83% | **82%** |
-| formulas 1.3.4 | excel | 84% | 64% | 74% | 93% | 75% | **80%** |
-| Univer 1.6.3 (`@univerjs/engine-formula`, headless Node) | excel | 69% | 74% | 76% | 94% | 84% | **78%** |
+| formulas 1.3.4 | excel | 85% | 64% | 74% | 93% | 75% | **80%** |
+| Univer 1.6.3 (`@univerjs/engine-formula`, headless Node) | excel | 70% | 74% | 76% | 94% | 84% | **78%** |
 | excelize 2.11.1 (Go) | excel | 67% | 64% | 74% | 94% | 73% | **74%** |
 | HyperFormula 3.5.0, smartRounding off | excel | 60% | 43% | 74% | 89% | 75% | **66%** |
 | Formula.js 4.6.1 | excel | 52% | 41% | 80% | 80% | 67% | **60%** |
