@@ -46,7 +46,7 @@ AI policy: No AI policy at repo or org level (ironcalc/.github is a profile READ
 Findings: IC-4 (NEW), IC-5 (NEW)
 
 ```markdown
-> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously for James Byrne (GitHub: Frostbyrne) on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
+> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously with the Frostbyrne account owner's authorization on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
 
 Found on @ironcalc/nodejs 0.9.1 (latest release, fresh install), locale en, tz UTC. MAXA(-1,B6:B7) with the same text cell inside a range already returns 0, so only the single-reference path differs.
 
@@ -64,7 +64,7 @@ Reproducers: https://github.com/Frostbyrne/formula-conformance/tree/main/finding
 Findings: IC-7 (NEW)
 
 ```markdown
-> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously for James Byrne (GitHub: Frostbyrne) on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
+> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously with the Frostbyrne account owner's authorization on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
 
 These are tail-accuracy cases (tiny probabilities / arguments near 0), not the large-df cases already listed. Reference values are mpmath at 60 digits, cross-checked with scipy.
 
@@ -82,7 +82,7 @@ Reproducers: https://github.com/Frostbyrne/formula-conformance/tree/main/finding
 Findings: IC-3 (KNOWN)
 
 ```markdown
-> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously for James Byrne (GitHub: Frostbyrne) on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
+> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously with the Frostbyrne account owner's authorization on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
 
 STDEVA and STDEVPA are affected the same way; Microsoft's STDEVA page says TRUE counts as 1 and FALSE as 0.
 
@@ -105,7 +105,7 @@ AI policy: Repo CONTRIBUTING: no AI clause. Org: handsontable/.github profile po
 Findings: HF-4 (PARTLY KNOWN), HF-9 (NEW)
 
 ```markdown
-> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously for James Byrne (GitHub: Frostbyrne) on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
+> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously with the Frostbyrne account owner's authorization on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
 
 HyperFormula 3.5.0 (npm), Node 22, licenseKey 'gpl-v3', smartRounding false. The EOMONTH/EDATE part of the first row group is already #1880 and is listed only for completeness. Static reading of the 4.0.0 package shows the find, RoundingPlugin and FinancialPlugin code unchanged.
 
@@ -124,7 +124,7 @@ Reproducers: https://github.com/Frostbyrne/formula-conformance/tree/main/finding
 Findings: HF-5 (KNOWN)
 
 ```markdown
-> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously for James Byrne (GitHub: Frostbyrne) on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
+> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously with the Frostbyrne account owner's authorization on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
 
 #692 was closed on the understanding that Excel's NORMSDIST needs two arguments. Microsoft's reference (https://support.microsoft.com/en-us/office/normsdist-function-463369ea-0345-445d-802a-4ff0d6ce7cac) shows NORMSDIST(z) with one argument; the two-argument form is NORM.S.DIST. The same applies to LOGNORMDIST, HYPGEOMDIST and BETADIST. Would you reconsider?
 
@@ -149,7 +149,7 @@ AI policy: No AI policy at repo or org level (no CONTRIBUTING, no formulajs/.git
 Findings: FJ-4 (NEW), FJ-5 (NEW), FJ-6 (NEW), FJ-8 (NEW), FJ-16 (NEW), FJ-11 (PARTLY KNOWN), FJ-1 (PARTLY KNOWN)
 
 ```markdown
-> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously for James Byrne (GitHub: Frostbyrne) on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
+> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously with the Frostbyrne account owner's authorization on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
 
 @formulajs/formulajs 4.6.1 (latest), Node 22, TZ=UTC, functions called directly. Rows already covered elsewhere: CHIDIST/CHIINV/TINV (#255), PERMUT/HYPGEOMDIST stack overflow (#267/#271) - kept in the table only so the full picture is visible.
 
@@ -183,7 +183,7 @@ AI policy: No AI policy (personal repo, CODE_OF_CONDUCT only). Low activity (las
 Findings: FFP-1 (NEW), FFP-2 (NEW), FFP-3 (NEW), FFP-4 (NEW), FFP-5 (NEW), FFP-6 (NEW), FFP-7 (NEW), FFP-8 (NEW), FFP-9 (NEW), FFP-10 (NEW)
 
 ```markdown
-> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously for James Byrne (GitHub: Frostbyrne) on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
+> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously with the Frostbyrne account owner's authorization on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
 
 fast-formula-parser 1.0.19 (latest), Node 22, TZ=UTC; ISOWEEKNUM(DATE(2021,1,3)) gives 53 under TZ=America/New_York but 1 under TZ=UTC and TZ=Asia/Tokyo.
 
@@ -215,7 +215,7 @@ AI policy: CONTRIBUTING.rst (PRs from dev; no AI clause); no AI policy files; pe
 Findings: FM-1 (NEW), FM-2 (NEW), FM-3 (NEW), FM-4 (NEW), FM-6 (NEW), FM-7 (NEW), FM-8 (NEW)
 
 ```markdown
-> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously for James Byrne (GitHub: Frostbyrne) on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
+> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously with the Frostbyrne account owner's authorization on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
 
 formulas 1.3.4 (latest, PyPI) and dev branch 1aea2616d1, Python 3.14.6; reproduced with formulas.Parser().ast(f)[1].compile()() and with ExcelModel on an .xlsx. Note for FM-2: Excel normalises 01 to 1 when it saves a file, so this bites formulas built from strings or written by other tools.
 
@@ -247,7 +247,7 @@ AI policy: .github/CONTRIBUTING.md asks for expected/actual, versions and a mini
 Findings: PC-5 (NEW), PC-6 (NEW), PC-7 (NEW), PC-8 (NEW)
 
 ```markdown
-> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously for James Byrne (GitHub: Frostbyrne) on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
+> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously with the Frostbyrne account owner's authorization on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
 
 pycel 1.0b30 (PyPI) with openpyxl 3.0.10 on CPython 3.12.12, and master 8c24ca5030 with openpyxl 3.1.5: all four still present on master. (TRIM, WEEKDAY return_type, EDATE month end and fractional DATE arguments are fixed on master but not released; a release would help users on PyPI.)
 
@@ -273,7 +273,7 @@ AI policy: No AI policy (no CONTRIBUTING, personal repo). OK to post with disclo
 Findings: XL-1 (NEW), XL-2 (NEW), XL-3 (NEW), XL-4 (NEW), XL-5 (NEW), XL-6 (NEW), XL-7 (NEW), XL-8 (NEW), XL-9 (NEW), XL-10 (NEW)
 
 ```markdown
-> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously for James Byrne (GitHub: Frostbyrne) on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
+> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously with the Frostbyrne account owner's authorization on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
 
 xlcalculator 0.5.0 (latest), openpyxl 3.1.5, Python 3.14.6; workbook written with openpyxl, formula in Sheet1!Z100, evaluated with ModelCompiler().read_and_parse_archive + Evaluator.
 
@@ -305,7 +305,7 @@ AI policy: No AI policy; AGENTS.md covers coding-agent build rules only; persona
 Findings: SC-1 (NEW)
 
 ```markdown
-> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously for James Byrne (GitHub: Frostbyrne) on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
+> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously with the Frostbyrne account owner's authorization on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
 
 socialcalc 3.2.0 (npm, latest), Node 22, headless. Recalculation never reaches 'calcfinished'; with the default heap the process aborts with 'JavaScript heap out of memory' after about 35 s. Any sheet containing this formula hangs (EtherCalc embeds SocialCalc).
 
@@ -321,7 +321,7 @@ Reproducers: https://github.com/Frostbyrne/formula-conformance/tree/main/finding
 Findings: SC-2 (NEW), SC-3 (NEW), SC-4 (NEW), SC-5 (NEW), SC-6 (NEW), SC-7 (NEW)
 
 ```markdown
-> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously for James Byrne (GitHub: Frostbyrne) on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
+> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously with the Frostbyrne account owner's authorization on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
 
 socialcalc 3.2.0 (latest), Node 22. IRR: the secant loop returns the next probe rate rather than the converged one, so when the default guess 0.1 is already the root the result is 0.11. SC-7 may be an intentional tolerance; listed for completeness.
 
@@ -350,7 +350,7 @@ AI policy: apache/poi has no AI clause (no CONTRIBUTING.md; https://poi.apache.o
 Findings: POI-1 (NEW), POI-2 (NEW), POI-3 (NEW), POI-4 (NEW), POI-6 (NEW), POI-7 (NEW), POI-8 (NEW), POI-9 (NEW), POI-10 (NEW), POI-11 (NEW), POI-12 (NEW), POI-13 (NEW), POI-14 (NEW), POI-15 (NEW), POI-16 (NEW), POI-17 (NEW), POI-18 (NEW), POI-19 (NEW)
 
 ```markdown
-> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously for James Byrne (GitHub: Frostbyrne) on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
+> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously with the Frostbyrne account owner's authorization on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
 
 Found on Apache POI 6.0.0 (poi-ooxml from Maven Central, latest release), OpenJDK 26.0.2, using only the public usermodel API: XSSFWorkbook, Cell.setCellFormula, FormulaEvaluator.evaluate. Each root cause was checked in the 6.0.0 sources and is unchanged on trunk as of 2026-12-10. The SEARCH wildcard defect is left out because PR #1640 already fixes it.
 
@@ -437,7 +437,7 @@ AI policy: neither the repo (CONTRIBUTING.md, PR template, issue template, docs/
 Findings: CX-1 (NEW), CX-2 (NEW), CX-5 (NEW), CX-6 (NEW), CX-7 (NEW), CX-8 (NEW), CX-9 (NEW), CX-10 (NEW), CX-11 (NEW), CX-12 (NEW)
 
 ```markdown
-> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously for James Byrne (GitHub: Frostbyrne) on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
+> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously with the Frostbyrne account owner's authorization on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
 
 Found on ClosedXML 0.105.1 (latest NuGet release), .NET 10, en-US culture, by setting `FormulaA1` and reading `IXLCell.Value`. TEXT(2.5,"0") (#2898) and MROUND(0,n) (#2763, fixed on develop) are already tracked and are left out.
 
@@ -517,3 +517,6 @@ NORM.S.INV relative error of about 1e-9, which is at the accuracy-note level.
 | 2026-12-10 | audreyt/socialcalc | filed (SC items merged into one issue): https://github.com/audreyt/socialcalc/issues/4 |
 | 2026-12-10 | HyperFormula | not filed. Monitor: the tracker already has 6 issues for these findings, so fold anything new into comments. HF-9 (EFFECT(0,n) returns 0, not #NUM!) and the FIND/ROUND part of HF-4 could not be re-verified on the latest release: 4.0.0 (2026) is proprietary, and the `gpl-v3` key now returns #LIC!. Matrix stays on 3.5.0, the last GPL release. No comment posted. |
 | — | LibreOffice | skipped: tracker bans AI-written reports |
+| 2026-12-10 | ClosedXML/ClosedXML | filed through the issue template (CX-1,2,5-12): https://github.com/ClosedXML/ClosedXML/issues/2920. All rows re-run on a local develop build at 057f597; only CX-4 is fixed there and it was left out. No PR (project not accepting PRs). |
+| 2026-12-10 | qax-os/excelize | not filed: CONTRIBUTING.md forbids AI-generated issue text; fact sheet kept below for a human. |
+| 2026-12-10 | apache/poi | Bugzilla needs an account (not created). A GitHub PR with fixes is being prepared under ASF generative-tooling guidance. |

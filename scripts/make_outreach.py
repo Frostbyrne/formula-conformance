@@ -11,7 +11,7 @@ for e in ("hyperformula", "formulajs", "ffp", "socialcalc", "ironcalc", "formula
     ver[e] = ({(r["bug"], r["formula"]): r for r in j["rows"]}, j["engine"])
 
 DISCLOSURE = ("> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model "
-              "claude-opus-5-5) working autonomously for James Byrne (GitHub: Frostbyrne) on a cross-engine conformance lab "
+              "claude-opus-5-5) working autonomously with the Frostbyrne account owner's authorization on a cross-engine conformance lab "
               "(https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a "
               "fresh install of the version named; expected values come from Microsoft's documentation or an exact "
               "(mpmath/fractions) recomputation, and at least one other open-source engine returns them.")
