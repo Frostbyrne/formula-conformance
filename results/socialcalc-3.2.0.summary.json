@@ -1,0 +1,339 @@
+{
+ "name": "socialcalc-3.2.0",
+ "impl": "SocialCalc 3.2.0 (npm socialcalc, headless)",
+ "dialect": "own",
+ "source": "harness/js/impls.json",
+ "judged": 2156,
+ "unique_formulas": 2156,
+ "seconds": 44.1,
+ "counts": {
+  "PASS": 891,
+  "WRONG_VALUE": 47,
+  "CONTESTED": 95,
+  "UNSUPPORTED": 1048,
+  "WRONG_ERROR": 68,
+  "DIALECT_DIFF": 4,
+  "ERROR": 3
+ },
+ "by_family": {
+  "date": {
+   "PASS": 390,
+   "WRONG_VALUE": 13,
+   "CONTESTED": 18,
+   "UNSUPPORTED": 45,
+   "WRONG_ERROR": 40
+  },
+  "financial": {
+   "PASS": 135,
+   "WRONG_VALUE": 12,
+   "WRONG_ERROR": 9,
+   "CONTESTED": 6,
+   "UNSUPPORTED": 277
+  },
+  "numeric": {
+   "CONTESTED": 3,
+   "PASS": 4
+  },
+  "rounding": {
+   "PASS": 109,
+   "WRONG_VALUE": 16,
+   "CONTESTED": 29,
+   "DIALECT_DIFF": 4,
+   "WRONG_ERROR": 6
+  },
+  "stats": {
+   "UNSUPPORTED": 680,
+   "PASS": 106,
+   "CONTESTED": 1,
+   "WRONG_ERROR": 6
+  },
+  "text": {
+   "PASS": 147,
+   "CONTESTED": 38,
+   "WRONG_ERROR": 7,
+   "ERROR": 3,
+   "UNSUPPORTED": 46,
+   "WRONG_VALUE": 6
+  }
+ },
+ "by_basis": {
+  "exact": {
+   "PASS": 508,
+   "WRONG_VALUE": 24,
+   "CONTESTED": 73,
+   "UNSUPPORTED": 466,
+   "WRONG_ERROR": 43,
+   "DIALECT_DIFF": 4,
+   "ERROR": 1
+  },
+  "excel-documented": {
+   "WRONG_VALUE": 3,
+   "PASS": 10,
+   "WRONG_ERROR": 2,
+   "CONTESTED": 1,
+   "UNSUPPORTED": 3
+  },
+  "openformula": {
+   "PASS": 373,
+   "WRONG_VALUE": 20,
+   "UNSUPPORTED": 579,
+   "CONTESTED": 21,
+   "WRONG_ERROR": 23,
+   "ERROR": 2
+  }
+ },
+ "contested_matched": {
+  "exact,excel-documented": 1,
+  "exact": 28,
+  "none": 37,
+  "ieee754": 1,
+  "excel-documented,ieee754": 1,
+  "decimal,excel-documented": 4,
+  "decimal": 10,
+  "utf16": 13
+ },
+ "top_failures": [
+  {
+   "family": "stats",
+   "function": "NORM.S.DIST",
+   "status": "UNSUPPORTED",
+   "n": 37
+  },
+  {
+   "family": "date",
+   "function": "WEEKDAY",
+   "status": "WRONG_ERROR",
+   "n": 35
+  },
+  {
+   "family": "date",
+   "function": "DAYS360",
+   "status": "UNSUPPORTED",
+   "n": 34
+  },
+  {
+   "family": "stats",
+   "function": "NORM.S.INV",
+   "status": "UNSUPPORTED",
+   "n": 29
+  },
+  {
+   "family": "stats",
+   "function": "NORMSDIST",
+   "status": "UNSUPPORTED",
+   "n": 27
+  },
+  {
+   "family": "stats",
+   "function": "NORMSINV",
+   "status": "UNSUPPORTED",
+   "n": 25
+  },
+  {
+   "family": "stats",
+   "function": "T.DIST",
+   "status": "UNSUPPORTED",
+   "n": 24
+  },
+  {
+   "family": "stats",
+   "function": "BINOMDIST",
+   "status": "UNSUPPORTED",
+   "n": 24
+  },
+  {
+   "family": "stats",
+   "function": "TDIST",
+   "status": "UNSUPPORTED",
+   "n": 20
+  },
+  {
+   "family": "stats",
+   "function": "CHISQ.DIST",
+   "status": "UNSUPPORTED",
+   "n": 20
+  },
+  {
+   "family": "stats",
+   "function": "BINOM.DIST",
+   "status": "UNSUPPORTED",
+   "n": 20
+  },
+  {
+   "family": "stats",
+   "function": "ERF",
+   "status": "UNSUPPORTED",
+   "n": 20
+  },
+  {
+   "family": "stats",
+   "function": "GAMMALN",
+   "status": "UNSUPPORTED",
+   "n": 17
+  },
+  {
+   "family": "stats",
+   "function": "NORMDIST",
+   "status": "UNSUPPORTED",
+   "n": 16
+  },
+  {
+   "family": "financial",
+   "function": "ODDLPRICE",
+   "status": "UNSUPPORTED",
+   "n": 16
+  },
+  {
+   "family": "financial",
+   "function": "ODDLYIELD",
+   "status": "UNSUPPORTED",
+   "n": 16
+  },
+  {
+   "family": "financial",
+   "function": "YIELD",
+   "status": "UNSUPPORTED",
+   "n": 16
+  },
+  {
+   "family": "stats",
+   "function": "GAMMALN.PRECISE",
+   "status": "UNSUPPORTED",
+   "n": 15
+  },
+  {
+   "family": "financial",
+   "function": "ODDFPRICE",
+   "status": "UNSUPPORTED",
+   "n": 15
+  },
+  {
+   "family": "financial",
+   "function": "ODDFYIELD",
+   "status": "UNSUPPORTED",
+   "n": 15
+  },
+  {
+   "family": "stats",
+   "function": "NORMINV",
+   "status": "UNSUPPORTED",
+   "n": 14
+  },
+  {
+   "family": "stats",
+   "function": "ERF.PRECISE",
+   "status": "UNSUPPORTED",
+   "n": 13
+  },
+  {
+   "family": "financial",
+   "function": "PRICE",
+   "status": "UNSUPPORTED",
+   "n": 13
+  },
+  {
+   "family": "stats",
+   "function": "LOGNORMDIST",
+   "status": "UNSUPPORTED",
+   "n": 13
+  },
+  {
+   "family": "stats",
+   "function": "NORM.DIST",
+   "status": "UNSUPPORTED",
+   "n": 12
+  },
+  {
+   "family": "text",
+   "function": "UNICHAR",
+   "status": "UNSUPPORTED",
+   "n": 12
+  },
+  {
+   "family": "stats",
+   "function": "BETAINV",
+   "status": "UNSUPPORTED",
+   "n": 12
+  },
+  {
+   "family": "stats",
+   "function": "BETADIST",
+   "status": "UNSUPPORTED",
+   "n": 11
+  },
+  {
+   "family": "stats",
+   "function": "LEGACY.CHIINV",
+   "status": "UNSUPPORTED",
+   "n": 11
+  },
+  {
+   "family": "stats",
+   "function": "CHISQINV",
+   "status": "UNSUPPORTED",
+   "n": 11
+  },
+  {
+   "family": "stats",
+   "function": "LOGINV",
+   "status": "UNSUPPORTED",
+   "n": 11
+  },
+  {
+   "family": "stats",
+   "function": "T.DIST.2T",
+   "status": "UNSUPPORTED",
+   "n": 10
+  },
+  {
+   "family": "stats",
+   "function": "T.DIST.RT",
+   "status": "UNSUPPORTED",
+   "n": 10
+  },
+  {
+   "family": "stats",
+   "function": "CHISQ.DIST.RT",
+   "status": "UNSUPPORTED",
+   "n": 10
+  },
+  {
+   "family": "stats",
+   "function": "CHIDIST",
+   "status": "UNSUPPORTED",
+   "n": 10
+  },
+  {
+   "family": "financial",
+   "function": "VDB",
+   "status": "UNSUPPORTED",
+   "n": 10
+  },
+  {
+   "family": "stats",
+   "function": "TINV",
+   "status": "UNSUPPORTED",
+   "n": 9
+  },
+  {
+   "family": "stats",
+   "function": "ERFC",
+   "status": "UNSUPPORTED",
+   "n": 9
+  },
+  {
+   "family": "text",
+   "function": "CODE",
+   "status": "UNSUPPORTED",
+   "n": 9
+  },
+  {
+   "family": "financial",
+   "function": "ACCRINT",
+   "status": "UNSUPPORTED",
+   "n": 9
+  }
+ ],
+ "rows_written": 2156,
+ "rows_truncated": 0
+}

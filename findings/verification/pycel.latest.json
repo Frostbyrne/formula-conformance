@@ -1,0 +1,1911 @@
+{
+ "engine": "pycel 1.0b30 (Python 3.12.12)",
+ "rows": [
+  {
+   "bug": "IC-1",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=STDEV(1000000001,1000000002,1000000003)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function STDEV is not implemented. STDEV is in the \"Compatibility\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-1",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=VAR(100000001,100000002,100000003)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function VAR is not implemented. VAR is in the \"Compatibility\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-1",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=STDEV(10000000001,10000000002,10000000003,10000000004,10000000005,10000000006,10000000007,10000000008,10000000009,10000000010)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 3.0276503540974917
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function STDEV is not implemented. STDEV is in the \"Compatibility\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-2",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=TEXT(2.5,\"0\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "3"
+   },
+   "got": {
+    "t": "s",
+    "v": "2"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-2",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=TEXT(1234.5,\"#,##0\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "1,235"
+   },
+   "got": {
+    "t": "s",
+    "v": "1,234"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-2",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=TEXT(0.125,\"0.00\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "0.13"
+   },
+   "got": {
+    "t": "s",
+    "v": "0.12"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-3",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=STDEVA(TRUE,FALSE)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.7071067811865476
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function STDEVA is not implemented. STDEVA is in the \"Statistical\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-3",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=STDEVPA(TRUE,FALSE)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.5
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function STDEVPA is not implemented. STDEVPA is in the \"Statistical\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-4",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=MAXA(-1,B7)",
+   "cells": {
+    "B7": "Hello"
+   },
+   "expected": {
+    "t": "n",
+    "v": 0.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function MAXA is not implemented. MAXA is in the \"Statistical\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-4",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=MINA(1,B7)",
+   "cells": {
+    "B7": "Hello"
+   },
+   "expected": {
+    "t": "n",
+    "v": 0.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function MINA is not implemented. MINA is in the \"Statistical\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-5",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=T.TEST({1,2,4,8,16},{32,64,128,256,512,1024},1,1)",
+   "cells": null,
+   "expected": {
+    "t": "e",
+    "v": "#N/A"
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function T_TEST is not implemented. T_TEST is not a known Excel function"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-6",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=FV(1E-15,360,-100)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 36000.00000000646
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function FV is not implemented. FV is in the \"Financial\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-6",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=PMT(1E-15,360,100000)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": -277.7777777778279
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function PMT is not implemented. PMT is in the \"Financial\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-6",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=FV(1E-12,120,-1,0,0)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 120.00000000714
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function FV is not implemented. FV is in the \"Financial\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-7",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=T.INV.2T(1E-12,4)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1565.08351516786
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function T_INV_2T is not implemented. T_INV_2T is not a known Excel function"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-7",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=CHISQ.INV.RT(1E-10,3)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 49.542155927523666
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function CHISQ_INV_RT is not implemented. CHISQ_INV_RT is not a known Excel function"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-7",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=T.DIST(1E-8,4,TRUE)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.50000000375
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function T_DIST is not implemented. T_DIST is not a known Excel function"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-8",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=UNICHAR(55296)",
+   "cells": null,
+   "expected": {
+    "t": "e",
+    "v": "#N/A"
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function UNICHAR is not implemented. UNICHAR is in the \"Text\" group, and was introduced in Excel 2013"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-1",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=INT(-8.9)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": -9.0
+   },
+   "got": {
+    "t": "n",
+    "v": -9.0
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "HF-1",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=INT(-0.5)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": -1.0
+   },
+   "got": {
+    "t": "n",
+    "v": -1.0
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "HF-2",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=EDATE(DATE(2024,1,31),1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 45351.0
+   },
+   "got": {
+    "t": "n",
+    "v": 45353.0
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-2",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=EDATE(DATE(2024,3,31),-1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 45351.0
+   },
+   "got": {
+    "t": "n",
+    "v": 45353.0
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-3",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=ISOWEEKNUM(DATE(2024,12,30))",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function ISOWEEKNUM is not implemented. ISOWEEKNUM is in the \"Date and time\" group, and was introduced in Excel 2013"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-3",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=WEEKNUM(DATE(2024,12,30),21)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function WEEKNUM is not implemented. WEEKNUM is in the \"Date and time\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-4",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=FIND(\"b\",\"bbbb\",2.9)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 2.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "FormulaEvalError: Eval: Sheet1!Z100: find(\"b\", \"bbbb\", 2.9)"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-4",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=ROUND(1/3,2.9)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.33
+   },
+   "got": {
+    "t": "n",
+    "v": 0.33
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "HF-4",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=EOMONTH(DATE(2024,1,15),2.7)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 45382.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "FormulaEvalError: Eval: Sheet1!Z100: eomonth(date(2024, 1, 15), 2.7)"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-5",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=NORMSDIST(-0.5)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.3085375387259869
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function NORMSDIST is not implemented. NORMSDIST is in the \"Compatibility\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-5",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=LOGNORMDIST(1,1,4)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.4012936743170763
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function LOGNORMDIST is not implemented. LOGNORMDIST is in the \"Compatibility\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-5",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=HYPGEOMDIST(2,3,3,6)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.45
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function HYPGEOMDIST is not implemented. HYPGEOMDIST is in the \"Compatibility\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-5",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=BETADIST(0.5,3,4)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.65625
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function BETADIST is not implemented. BETADIST is in the \"Compatibility\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-6",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=SUBSTITUTE(\"abc\",\"\",\"x\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "abc"
+   },
+   "got": {
+    "t": "s",
+    "v": "xaxbxcx"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-7",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=TEXT(1234.567,\"#,##0.00\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "1,234.57"
+   },
+   "got": {
+    "t": "s",
+    "v": "1,234.57"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "HF-8",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=1E-10",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1e-10
+   },
+   "got": {
+    "t": "n",
+    "v": 1e-10
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "HF-8",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=NORM.S.INV(1E-3)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": -3.090232306167813
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function NORM_S_INV is not implemented. NORM_S_INV is not a known Excel function"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-9",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=EFFECT(0,12)",
+   "cells": null,
+   "expected": {
+    "t": "e",
+    "v": "#NUM!"
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function EFFECT is not implemented. EFFECT is in the \"Financial\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "JSTAT-1",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=NORM.S.INV(1e-20)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": -9.262340089798409
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function NORM_S_INV is not implemented. NORM_S_INV is not a known Excel function"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "JSTAT-1",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=ERF(1e-300)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1.1283791670955126e-300
+   },
+   "got": {
+    "t": "n",
+    "v": 1.1283791670955126e-300
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "JSTAT-1",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=CHISQ.DIST.RT(100,3)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1.554159431389605e-21
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function CHISQ_DIST_RT is not implemented. CHISQ_DIST_RT is not a known Excel function"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-1",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=NORMSDIST(-0.5)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.3085375387259869
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function NORMSDIST is not implemented. NORMSDIST is in the \"Compatibility\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-1",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=CHIDIST(0.5,1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.4795001221869535
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function CHIDIST is not implemented. CHIDIST is in the \"Compatibility\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-1",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=CHIINV(0.93,1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.007716715544951971
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function CHIINV is not implemented. CHIINV is in the \"Compatibility\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-1",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=TINV(0.546449,60)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.6065330758257551
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function TINV is not implemented. TINV is in the \"Compatibility\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-1",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=LOGNORMDIST(1,1,4)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.4012936743170763
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function LOGNORMDIST is not implemented. LOGNORMDIST is in the \"Compatibility\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-2",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=T.DIST(0.5,1,TRUE)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.6475836176504333
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function T_DIST is not implemented. T_DIST is not a known Excel function"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-2",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=T.DIST(0.5,1,FALSE)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.25464790894703254
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function T_DIST is not implemented. T_DIST is not a known Excel function"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-3",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=SUBSTITUTE(\"aaa\",\"a\",\"b\",2)",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "aba"
+   },
+   "got": {
+    "t": "s",
+    "v": "aba"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FJ-4",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=VALUE(\".5\")",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.5
+   },
+   "got": {
+    "t": "n",
+    "v": 0.5
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FJ-5",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=TEXT(42,\"000000\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "000042"
+   },
+   "got": {
+    "t": "s",
+    "v": "000042"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FJ-6",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=DATE(108,1,2)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 39449.0
+   },
+   "got": {
+    "t": "n",
+    "v": 39449.0
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FJ-7",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=MID(\"abc\",1,0)",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": ""
+   },
+   "got": {
+    "t": "s",
+    "v": ""
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FJ-8",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=UNICHAR(128512)",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "\ud83d\ude00"
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function UNICHAR is not implemented. UNICHAR is in the \"Text\" group, and was introduced in Excel 2013"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-9",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=NETWORKDAYS(DATE(2024,1,31),DATE(2024,1,1))",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": -23.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function NETWORKDAYS is not implemented. NETWORKDAYS is in the \"Date and time\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-10",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=PROPER(\"HELLO.THERE\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "Hello.There"
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function PROPER is not implemented. PROPER is in the \"Text\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-11",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=HYPGEOMDIST(4,3,3,6)",
+   "cells": null,
+   "expected": {
+    "t": "e",
+    "v": "#NUM!"
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function HYPGEOMDIST is not implemented. HYPGEOMDIST is in the \"Compatibility\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-11",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=PERMUT(-4,2)",
+   "cells": null,
+   "expected": {
+    "t": "e",
+    "v": "#NUM!"
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function PERMUT is not implemented. PERMUT is in the \"Statistical\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-11",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=REPT(\"X\",2.9)",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "XX"
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function REPT is not implemented. REPT is in the \"Text\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-12",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=MIRR({100,200,-50,300,-200},5%,6%)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.34282338784217675
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function MIRR is not implemented. MIRR is in the \"Financial\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-13",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=WEEKNUM(DATE(2012,3,9),11)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 11.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function WEEKNUM is not implemented. WEEKNUM is in the \"Date and time\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-14",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=YEARFRAC(DATE(2024,1,31),DATE(2024,2,29),4)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.08055555555555556
+   },
+   "got": {
+    "t": "n",
+    "v": 0.08055555555555556
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FJ-15",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=TBILLPRICE(DATE(1996,1,1),DATE(1996,2,1),5%)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 99.56944444444444
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function TBILLPRICE is not implemented. TBILLPRICE is in the \"Financial\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-16",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=FIND(\"a\",\"abc\",0)",
+   "cells": null,
+   "expected": {
+    "t": "e",
+    "v": "#VALUE!"
+   },
+   "got": {
+    "t": "e?",
+    "v": "#VALUE!"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FFP-1",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=TRUNC(0.45,2)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.45
+   },
+   "got": {
+    "t": "n",
+    "v": 0.45
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FFP-1",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=TRUNC(1.45,2)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1.45
+   },
+   "got": {
+    "t": "n",
+    "v": 1.45
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FFP-2",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=ROUNDUP(0.3,1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.3
+   },
+   "got": {
+    "t": "n",
+    "v": 0.3
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FFP-3",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=SEARCH(\"B\",\"abc\")",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 2.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function SEARCH is not implemented. SEARCH is in the \"Text\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FFP-4",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=EDATE(DATE(2024,1,31),1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 45351.0
+   },
+   "got": {
+    "t": "n",
+    "v": 45353.0
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FFP-5",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=ISOWEEKNUM(DATE(2021,1,3))",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 53.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function ISOWEEKNUM is not implemented. ISOWEEKNUM is in the \"Date and time\" group, and was introduced in Excel 2013"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FFP-6",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=REPT(\"X\",2.9)",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "XX"
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function REPT is not implemented. REPT is in the \"Text\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FFP-7",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=MID(\"abc\",1,0)",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": ""
+   },
+   "got": {
+    "t": "s",
+    "v": ""
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FFP-8",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=LEN(TRIM(\"H  I\"))",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 3.0
+   },
+   "got": {
+    "t": "n",
+    "v": 3.0
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FFP-9",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=WEEKNUM(DATE(2012,3,9),11)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 11.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function WEEKNUM is not implemented. WEEKNUM is in the \"Date and time\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FFP-10",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=UNICHAR(128512)",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "\ud83d\ude00"
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function UNICHAR is not implemented. UNICHAR is in the \"Text\" group, and was introduced in Excel 2013"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-1",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=MROUND(2.5,1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 3.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function MROUND is not implemented. MROUND is in the \"Math and trigonometry\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-1",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=MROUND(-2.5,-1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": -3.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function MROUND is not implemented. MROUND is in the \"Math and trigonometry\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-2",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=1+01",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 2.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "FormulaParserError: Failed to compile expression 1 + 01: leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers (excelformula.py, line 1)"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-2",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=DATE(2005,01,01)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 38353.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "FormulaParserError: Failed to compile expression date(2005, 01, 01): leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers (excelformula.py, line 1)"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-3",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=SEARCH(\"m?r\",\"Profit Margin\")",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 8.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function SEARCH is not implemented. SEARCH is in the \"Text\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-3",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=SEARCH(\"p*t\",\"Profit Margin\")",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function SEARCH is not implemented. SEARCH is in the \"Text\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-4",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=TEXT(2.5,\"0\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "3"
+   },
+   "got": {
+    "t": "s",
+    "v": "2"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-4",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=TEXT(1234.5,\"#,##0\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "1,235"
+   },
+   "got": {
+    "t": "s",
+    "v": "1,234"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-5",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=TRIM(\"a   b\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "a b"
+   },
+   "got": {
+    "t": "s",
+    "v": "a b"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FM-6",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=SUBSTITUTE(\"abc\",\"\",\"x\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "abc"
+   },
+   "got": {
+    "t": "s",
+    "v": "xaxbxcx"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-7",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=VALUE(\"$1,000\")",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1000.0
+   },
+   "got": {
+    "t": "e?",
+    "v": "#VALUE!"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-7",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=VALUE(\"50%\")",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.5
+   },
+   "got": {
+    "t": "e?",
+    "v": "#VALUE!"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-8",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=DATEVALUE(\"2023-02-29\")",
+   "cells": null,
+   "expected": {
+    "t": "e",
+    "v": "#VALUE!"
+   },
+   "got": {
+    "t": "e?",
+    "v": "#VALUE!"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FM-9",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=UNICHAR(55296)",
+   "cells": null,
+   "expected": {
+    "t": "e",
+    "v": "#N/A"
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function UNICHAR is not implemented. UNICHAR is in the \"Text\" group, and was introduced in Excel 2013"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-10",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=FV(1E-15,360,-100)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 36000.00000000646
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function FV is not implemented. FV is in the \"Financial\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-10",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=PMT(1E-15,360,100000)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": -277.7777777778279
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function PMT is not implemented. PMT is in the \"Financial\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "PC-1",
+   "own": true,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=TRIM(\" HI \")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "HI"
+   },
+   "got": {
+    "t": "s",
+    "v": " HI "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "PC-2",
+   "own": true,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=WEEKDAY(DATE(2008,2,14),2)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 4.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "FormulaEvalError: Eval: Sheet1!Z100: weekday(date(2008, 2, 14), 2)"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "PC-3",
+   "own": true,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=EDATE(DATE(2024,1,31),1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 45351.0
+   },
+   "got": {
+    "t": "n",
+    "v": 45353.0
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "PC-4",
+   "own": true,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=DATE(2024.9,1.9,1.9)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 45292.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "FormulaEvalError: Eval: Sheet1!Z100: date(2024.9, 1.9, 1.9)"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "PC-5",
+   "own": true,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=ERF(0,1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.8427007929497149
+   },
+   "got": {
+    "t": "raises",
+    "v": "FormulaEvalError: Eval: Sheet1!Z100: erf(0, 1)"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "PC-6",
+   "own": true,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=TEXT(2.5,\"0\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "3"
+   },
+   "got": {
+    "t": "s",
+    "v": "2"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "PC-6",
+   "own": true,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=TEXT(1234.5,\"#,##0\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "1,235"
+   },
+   "got": {
+    "t": "s",
+    "v": "1,234"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "PC-7",
+   "own": true,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=ISERROR(\"#DIV/0!\")",
+   "cells": null,
+   "expected": {
+    "t": "b",
+    "v": false
+   },
+   "got": {
+    "t": "b",
+    "v": true
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "PC-8",
+   "own": true,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=1E+308*10",
+   "cells": null,
+   "expected": {
+    "t": "e",
+    "v": "#NUM!"
+   },
+   "got": {
+    "t": "n",
+    "v": "int with 310 digits"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "XL-1",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=PMT(0.08/12,10,10000,0,1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": -1030.1643271779658
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function PMT is not implemented. PMT is in the \"Financial\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "XL-2",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=REPLACE(\"123456789\",5,0,\"Q\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "1234Q56789"
+   },
+   "got": {
+    "t": "s",
+    "v": "1234Q56789"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "XL-3",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=DATE(9999,12,31)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 2958465.0
+   },
+   "got": {
+    "t": "n",
+    "v": 2958465.0
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "XL-4",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=RIGHT(\"Hello\",0)",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": ""
+   },
+   "got": {
+    "t": "s",
+    "v": ""
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "XL-5",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=FIND(\"a\",\"abc\",0)",
+   "cells": null,
+   "expected": {
+    "t": "e",
+    "v": "#VALUE!"
+   },
+   "got": {
+    "t": "e?",
+    "v": "#VALUE!"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "XL-6",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=SUM(C1:C3)",
+   "cells": {
+    "C1": 1.5,
+    "C3": true
+   },
+   "expected": {
+    "t": "n",
+    "v": 1.5
+   },
+   "got": {
+    "t": "n",
+    "v": 1.5
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "XL-7",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=XIRR(A1:A2,B1:B2)",
+   "cells": {
+    "A1": -1000,
+    "A2": 1,
+    "B1": 43831,
+    "B2": 47484
+   },
+   "expected": {
+    "t": "n",
+    "v": -0.49852836498042696
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function XIRR is not implemented. XIRR is in the \"Financial\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "XL-8",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=MAX(NA())",
+   "cells": null,
+   "expected": {
+    "t": "e",
+    "v": "#N/A"
+   },
+   "got": {
+    "t": "e?",
+    "v": "#N/A"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "XL-8",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=NPV(-1,1,2)",
+   "cells": null,
+   "expected": {
+    "t": "e",
+    "v": "Error"
+   },
+   "got": {
+    "t": "raises",
+    "v": "FormulaEvalError: Eval: Sheet1!Z100: npv(-1, 1, 2)"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "XL-9",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=WEEKDAY(DATE(1900,1,1))",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1.0
+   },
+   "got": {
+    "t": "n",
+    "v": 1.0
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "XL-10",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=LEN(TRIM(\"H  I\"))",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 3.0
+   },
+   "got": {
+    "t": "n",
+    "v": 3.0
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "SC-1",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=SUBSTITUTE(\"abc\",\"\",\"x\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "abc"
+   },
+   "got": {
+    "t": "s",
+    "v": "xaxbxcx"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "SC-2",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=IRR(A1:A5)",
+   "cells": {
+    "A1": -1000,
+    "A2": 100,
+    "A3": 100,
+    "A4": 100,
+    "A5": 1100
+   },
+   "expected": {
+    "t": "n",
+    "v": 0.1
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function IRR is not implemented. IRR is in the \"Financial\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "SC-3",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=ROUND(-2.5,0)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": -3.0
+   },
+   "got": {
+    "t": "n",
+    "v": -3.0
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "SC-3",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=ROUND(-1.25,1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": -1.3
+   },
+   "got": {
+    "t": "n",
+    "v": -1.3
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "SC-4",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=DATE(2024,25,1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 46023.0
+   },
+   "got": {
+    "t": "n",
+    "v": 46023.0
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "SC-5",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=RIGHT(\"Hello\",0)",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": ""
+   },
+   "got": {
+    "t": "s",
+    "v": ""
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "SC-6",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=PROPER(\"HELLO THERE\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "Hello There"
+   },
+   "got": {
+    "t": "raises",
+    "v": "UnknownFunction: Function PROPER is not implemented. PROPER is in the \"Text\" group"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "SC-7",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=ROUNDUP(4.0000000001,0)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 5.0
+   },
+   "got": {
+    "t": "n",
+    "v": 5.0
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "SC-7",
+   "own": false,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=ROUNDDOWN(1.9999999999,0)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1.0
+   },
+   "got": {
+    "t": "n",
+    "v": 1.0
+   },
+   "matches_expected": true
+  }
+ ]
+}

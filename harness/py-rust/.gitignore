@@ -1,0 +1,5 @@
+.venv/
+.venv-pycel/
+.pythons/
+.uvcache/
+__pycache__/

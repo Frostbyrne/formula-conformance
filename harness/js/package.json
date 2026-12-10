@@ -1,0 +1,12 @@
+{
+  "name": "formula-conformance-js-harness",
+  "private": true,
+  "description": "JSON-lines harnesses for JS spreadsheet formula engines",
+  "dependencies": {
+    "hyperformula": "3.5.0",
+    "@formulajs/formulajs": "4.6.1",
+    "fast-formula-parser": "1.0.19",
+    "socialcalc": "3.2.0",
+    "@ironcalc/nodejs": "0.9.1"
+  }
+}

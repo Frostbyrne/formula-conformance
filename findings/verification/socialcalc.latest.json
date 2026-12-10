@@ -1,0 +1,1826 @@
+{
+ "engine": "socialcalc@3.2.0",
+ "node": "v22.23.4",
+ "tz_default": "UTC",
+ "rows": [
+  {
+   "bug": "IC-1",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=STDEV(1000000001,1000000002,1000000003)",
+   "expected": {
+    "t": "n",
+    "v": 1
+   },
+   "got": {
+    "t": "n",
+    "v": 1
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "IC-1",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=VAR(100000001,100000002,100000003)",
+   "expected": {
+    "t": "n",
+    "v": 1
+   },
+   "got": {
+    "t": "n",
+    "v": 1
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "IC-1",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=STDEV(10000000001,10000000002,10000000003,10000000004,10000000005,10000000006,10000000007,10000000008,10000000009,10000000010)",
+   "expected": {
+    "t": "n",
+    "v": 3.0276503540974917
+   },
+   "got": {
+    "t": "n",
+    "v": 3.0276503540974917
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "IC-2",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=TEXT(2.5,\"0\")",
+   "expected": {
+    "t": "s",
+    "v": "3"
+   },
+   "got": {
+    "t": "s",
+    "v": "3"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "IC-2",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=TEXT(1234.5,\"#,##0\")",
+   "expected": {
+    "t": "s",
+    "v": "1,235"
+   },
+   "got": {
+    "t": "s",
+    "v": "1,235"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "IC-2",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=TEXT(0.125,\"0.00\")",
+   "expected": {
+    "t": "s",
+    "v": "0.13"
+   },
+   "got": {
+    "t": "s",
+    "v": "0.13"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "IC-3",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=STDEVA(TRUE,FALSE)",
+   "expected": {
+    "t": "n",
+    "v": 0.7071067811865476
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function STDEVA. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-3",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=STDEVPA(TRUE,FALSE)",
+   "expected": {
+    "t": "n",
+    "v": 0.5
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function STDEVPA. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-4",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=MAXA(-1,B7)",
+   "cells": {
+    "B7": "Hello"
+   },
+   "expected": {
+    "t": "n",
+    "v": 0
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function MAXA. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-4",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=MINA(1,B7)",
+   "cells": {
+    "B7": "Hello"
+   },
+   "expected": {
+    "t": "n",
+    "v": 0
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function MINA. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-5",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=T.TEST({1,2,4,8,16},{32,64,128,256,512,1024},1,1)",
+   "expected": {
+    "t": "e",
+    "v": "#N/A"
+   },
+   "got": {
+    "t": "e",
+    "v": "#VALUE!"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-6",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=FV(1E-15,360,-100)",
+   "expected": {
+    "t": "n",
+    "v": 36000.00000000646
+   },
+   "got": {
+    "t": "n",
+    "v": 39968.028886505635
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-6",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=PMT(1E-15,360,100000)",
+   "expected": {
+    "t": "n",
+    "v": -277.7777777778279
+   },
+   "got": {
+    "t": "n",
+    "v": -250.19997929846093
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-6",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=FV(1E-12,120,-1,0,0)",
+   "expected": {
+    "t": "n",
+    "v": 120.00000000714
+   },
+   "got": {
+    "t": "n",
+    "v": 120.01066806988092
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-7",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=T.INV.2T(1E-12,4)",
+   "expected": {
+    "t": "n",
+    "v": 1565.08351516786
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function T.INV.2T. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-7",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=CHISQ.INV.RT(1E-10,3)",
+   "expected": {
+    "t": "n",
+    "v": 49.542155927523666
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function CHISQ.INV.RT. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-7",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=T.DIST(1E-8,4,TRUE)",
+   "expected": {
+    "t": "n",
+    "v": 0.50000000375
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function T.DIST. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-8",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=UNICHAR(55296)",
+   "expected": {
+    "t": "e",
+    "v": "#N/A"
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function UNICHAR. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-1",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=INT(-8.9)",
+   "expected": {
+    "t": "n",
+    "v": -9
+   },
+   "got": {
+    "t": "n",
+    "v": -9
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "HF-1",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=INT(-0.5)",
+   "expected": {
+    "t": "n",
+    "v": -1
+   },
+   "got": {
+    "t": "n",
+    "v": -1
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "HF-2",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=EDATE(DATE(2024,1,31),1)",
+   "expected": {
+    "t": "n",
+    "v": 45351
+   },
+   "got": {
+    "t": "n",
+    "v": 45351
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "HF-2",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=EDATE(DATE(2024,3,31),-1)",
+   "expected": {
+    "t": "n",
+    "v": 45351
+   },
+   "got": {
+    "t": "n",
+    "v": 45351
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "HF-3",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=ISOWEEKNUM(DATE(2024,12,30))",
+   "expected": {
+    "t": "n",
+    "v": 1
+   },
+   "got": {
+    "t": "n",
+    "v": 1
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "HF-3",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=WEEKNUM(DATE(2024,12,30),21)",
+   "expected": {
+    "t": "n",
+    "v": 1
+   },
+   "got": {
+    "t": "n",
+    "v": 1
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "HF-4",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=FIND(\"b\",\"bbbb\",2.9)",
+   "expected": {
+    "t": "n",
+    "v": 2
+   },
+   "got": {
+    "t": "n",
+    "v": 2
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "HF-4",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=ROUND(1/3,2.9)",
+   "expected": {
+    "t": "n",
+    "v": 0.33
+   },
+   "got": {
+    "t": "n",
+    "v": 0.33
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "HF-4",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=EOMONTH(DATE(2024,1,15),2.7)",
+   "expected": {
+    "t": "n",
+    "v": 45382
+   },
+   "got": {
+    "t": "n",
+    "v": 45382
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "HF-5",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=NORMSDIST(-0.5)",
+   "expected": {
+    "t": "n",
+    "v": 0.3085375387259869
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function NORMSDIST. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-5",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=LOGNORMDIST(1,1,4)",
+   "expected": {
+    "t": "n",
+    "v": 0.4012936743170763
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function LOGNORMDIST. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-5",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=HYPGEOMDIST(2,3,3,6)",
+   "expected": {
+    "t": "n",
+    "v": 0.45
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function HYPGEOMDIST. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-5",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=BETADIST(0.5,3,4)",
+   "expected": {
+    "t": "n",
+    "v": 0.65625
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function BETADIST. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-6",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=SUBSTITUTE(\"abc\",\"\",\"x\")",
+   "expected": {
+    "t": "s",
+    "v": "abc"
+   },
+   "got": {
+    "t": "crash",
+    "v": "exit null signal SIGABRT:  8: 0x1cfcc61  [/home/frost/.local/share/paseo-node/bin/node]"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-7",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=TEXT(1234.567,\"#,##0.00\")",
+   "expected": {
+    "t": "s",
+    "v": "1,234.57"
+   },
+   "got": {
+    "t": "s",
+    "v": "1,234.57"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "HF-8",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=1E-10",
+   "expected": {
+    "t": "n",
+    "v": 1e-10
+   },
+   "got": {
+    "t": "n",
+    "v": 1e-10
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "HF-8",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=NORM.S.INV(1E-3)",
+   "expected": {
+    "t": "n",
+    "v": -3.090232306167813
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function NORM.S.INV. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-9",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=EFFECT(0,12)",
+   "expected": {
+    "t": "e",
+    "v": "#NUM!"
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function EFFECT. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "JSTAT-1",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=NORM.S.INV(1e-20)",
+   "js": "F.NORM.S.INV(1e-20)",
+   "expected": {
+    "t": "n",
+    "v": -9.262340089798409
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function NORM.S.INV. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "JSTAT-1",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=ERF(1e-300)",
+   "js": "F.ERF(1e-300)",
+   "expected": {
+    "t": "n",
+    "v": 1.1283791670955126e-300
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function ERF. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "JSTAT-1",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=CHISQ.DIST.RT(100,3)",
+   "js": "F.CHISQ.DIST.RT(100,3)",
+   "expected": {
+    "t": "n",
+    "v": 1.554159431389605e-21
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function CHISQ.DIST.RT. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-1",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=NORMSDIST(-0.5)",
+   "js": "F.NORMSDIST(-0.5)",
+   "expected": {
+    "t": "n",
+    "v": 0.3085375387259869
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function NORMSDIST. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-1",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=CHIDIST(0.5,1)",
+   "js": "F.CHIDIST(0.5,1)",
+   "expected": {
+    "t": "n",
+    "v": 0.4795001221869535
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function CHIDIST. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-1",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=CHIINV(0.93,1)",
+   "js": "F.CHIINV(0.93,1)",
+   "expected": {
+    "t": "n",
+    "v": 0.007716715544951971
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function CHIINV. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-1",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=TINV(0.546449,60)",
+   "js": "F.TINV(0.546449,60)",
+   "expected": {
+    "t": "n",
+    "v": 0.6065330758257551
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function TINV. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-1",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=LOGNORMDIST(1,1,4)",
+   "js": "F.LOGNORMDIST(1,1,4)",
+   "expected": {
+    "t": "n",
+    "v": 0.4012936743170763
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function LOGNORMDIST. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-2",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=T.DIST(0.5,1,TRUE)",
+   "js": "F.T.DIST(0.5,1,true)",
+   "expected": {
+    "t": "n",
+    "v": 0.6475836176504333
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function T.DIST. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-2",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=T.DIST(0.5,1,FALSE)",
+   "js": "F.T.DIST(0.5,1,false)",
+   "expected": {
+    "t": "n",
+    "v": 0.25464790894703254
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function T.DIST. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-3",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=SUBSTITUTE(\"aaa\",\"a\",\"b\",2)",
+   "js": "F.SUBSTITUTE('aaa','a','b',2)",
+   "expected": {
+    "t": "s",
+    "v": "aba"
+   },
+   "got": {
+    "t": "s",
+    "v": "aba"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FJ-4",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=VALUE(\".5\")",
+   "js": "F.VALUE('.5')",
+   "expected": {
+    "t": "n",
+    "v": 0.5
+   },
+   "got": {
+    "t": "n",
+    "v": 0.5
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FJ-5",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=TEXT(42,\"000000\")",
+   "js": "F.TEXT(42,'000000')",
+   "expected": {
+    "t": "s",
+    "v": "000042"
+   },
+   "got": {
+    "t": "s",
+    "v": "000042"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FJ-6",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=DATE(108,1,2)",
+   "js": "F.DATE(108,1,2)",
+   "expected": {
+    "t": "n",
+    "v": 39449
+   },
+   "got": {
+    "t": "n",
+    "v": -654512
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-7",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=MID(\"abc\",1,0)",
+   "js": "F.MID('abc',1,0)",
+   "expected": {
+    "t": "s",
+    "v": ""
+   },
+   "got": {
+    "t": "e",
+    "v": "#VALUE!"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-8",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=UNICHAR(128512)",
+   "js": "F.UNICHAR(128512)",
+   "expected": {
+    "t": "s",
+    "v": "😀"
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function UNICHAR. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-9",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=NETWORKDAYS(DATE(2024,1,31),DATE(2024,1,1))",
+   "js": "F.NETWORKDAYS(new Date(Date.UTC(2024,0,31)), new Date(Date.UTC(2024,0,1)))",
+   "expected": {
+    "t": "n",
+    "v": -23
+   },
+   "got": {
+    "t": "n",
+    "v": -23
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FJ-10",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=PROPER(\"HELLO.THERE\")",
+   "js": "F.PROPER('HELLO.THERE')",
+   "expected": {
+    "t": "s",
+    "v": "Hello.There"
+   },
+   "got": {
+    "t": "s",
+    "v": "HELLO.THERE"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-11",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=HYPGEOMDIST(4,3,3,6)",
+   "js": "F.HYPGEOMDIST(4,3,3,6)",
+   "expected": {
+    "t": "e",
+    "v": "#NUM!"
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function HYPGEOMDIST. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-11",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=PERMUT(-4,2)",
+   "js": "F.PERMUT(-4,2)",
+   "expected": {
+    "t": "e",
+    "v": "#NUM!"
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function PERMUT. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-11",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=REPT(\"X\",2.9)",
+   "js": "F.REPT('X',2.9)",
+   "expected": {
+    "t": "s",
+    "v": "XX"
+   },
+   "got": {
+    "t": "s",
+    "v": "XXX"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-12",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=MIRR({100,200,-50,300,-200},5%,6%)",
+   "js": "F.MIRR([100,200,-50,300,-200],0.05,0.06)",
+   "expected": {
+    "t": "n",
+    "v": 0.34282338784217675
+   },
+   "got": {
+    "t": "e",
+    "v": "#VALUE!"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-13",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=WEEKNUM(DATE(2012,3,9),11)",
+   "js": "F.WEEKNUM(new Date(Date.UTC(2012,2,9)),11)",
+   "expected": {
+    "t": "n",
+    "v": 11
+   },
+   "got": {
+    "t": "n",
+    "v": 11
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FJ-14",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=YEARFRAC(DATE(2024,1,31),DATE(2024,2,29),4)",
+   "js": "F.YEARFRAC(new Date(Date.UTC(2024,0,31)), new Date(Date.UTC(2024,1,29)),4)",
+   "expected": {
+    "t": "n",
+    "v": 0.08055555555555556
+   },
+   "got": {
+    "t": "n",
+    "v": 0.08055555555555556
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FJ-15",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=TBILLPRICE(DATE(1996,1,1),DATE(1996,2,1),5%)",
+   "js": "F.TBILLPRICE(new Date(Date.UTC(1996,0,1)), new Date(Date.UTC(1996,1,1)),0.05)",
+   "expected": {
+    "t": "n",
+    "v": 99.56944444444444
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function TBILLPRICE. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-16",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=FIND(\"a\",\"abc\",0)",
+   "js": "F.FIND('a','abc',0)",
+   "expected": {
+    "t": "e",
+    "v": "#VALUE!"
+   },
+   "got": {
+    "t": "e",
+    "v": "#VALUE!"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FFP-1",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=TRUNC(0.45,2)",
+   "expected": {
+    "t": "n",
+    "v": 0.45
+   },
+   "got": {
+    "t": "n",
+    "v": 0.45
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FFP-1",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=TRUNC(1.45,2)",
+   "expected": {
+    "t": "n",
+    "v": 1.45
+   },
+   "got": {
+    "t": "n",
+    "v": 1.45
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FFP-2",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=ROUNDUP(0.3,1)",
+   "expected": {
+    "t": "n",
+    "v": 0.3
+   },
+   "got": {
+    "t": "n",
+    "v": 0.3
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FFP-3",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=SEARCH(\"B\",\"abc\")",
+   "expected": {
+    "t": "n",
+    "v": 2
+   },
+   "got": {
+    "t": "n",
+    "v": 2
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FFP-4",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=EDATE(DATE(2024,1,31),1)",
+   "expected": {
+    "t": "n",
+    "v": 45351
+   },
+   "got": {
+    "t": "n",
+    "v": 45351
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FFP-5",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=ISOWEEKNUM(DATE(2021,1,3))",
+   "expected": {
+    "t": "n",
+    "v": 53
+   },
+   "got": {
+    "t": "n",
+    "v": 53
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FFP-6",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=REPT(\"X\",2.9)",
+   "expected": {
+    "t": "s",
+    "v": "XX"
+   },
+   "got": {
+    "t": "s",
+    "v": "XXX"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FFP-7",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=MID(\"abc\",1,0)",
+   "expected": {
+    "t": "s",
+    "v": ""
+   },
+   "got": {
+    "t": "e",
+    "v": "#VALUE!"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FFP-8",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=LEN(TRIM(\"H  I\"))",
+   "expected": {
+    "t": "n",
+    "v": 3
+   },
+   "got": {
+    "t": "n",
+    "v": 3
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FFP-9",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=WEEKNUM(DATE(2012,3,9),11)",
+   "expected": {
+    "t": "n",
+    "v": 11
+   },
+   "got": {
+    "t": "n",
+    "v": 11
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FFP-10",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=UNICHAR(128512)",
+   "expected": {
+    "t": "s",
+    "v": "😀"
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function UNICHAR. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-1",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=MROUND(2.5,1)",
+   "expected": {
+    "t": "n",
+    "v": 3
+   },
+   "got": {
+    "t": "n",
+    "v": 3
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FM-1",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=MROUND(-2.5,-1)",
+   "expected": {
+    "t": "n",
+    "v": -3
+   },
+   "got": {
+    "t": "n",
+    "v": -3
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FM-2",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=1+01",
+   "expected": {
+    "t": "n",
+    "v": 2
+   },
+   "got": {
+    "t": "n",
+    "v": 2
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FM-2",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=DATE(2005,01,01)",
+   "expected": {
+    "t": "n",
+    "v": 38353
+   },
+   "got": {
+    "t": "n",
+    "v": 38353
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FM-3",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=SEARCH(\"m?r\",\"Profit Margin\")",
+   "expected": {
+    "t": "n",
+    "v": 8
+   },
+   "got": {
+    "t": "e",
+    "v": "#VALUE!"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-3",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=SEARCH(\"p*t\",\"Profit Margin\")",
+   "expected": {
+    "t": "n",
+    "v": 1
+   },
+   "got": {
+    "t": "e",
+    "v": "#VALUE!"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-4",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=TEXT(2.5,\"0\")",
+   "expected": {
+    "t": "s",
+    "v": "3"
+   },
+   "got": {
+    "t": "s",
+    "v": "3"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FM-4",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=TEXT(1234.5,\"#,##0\")",
+   "expected": {
+    "t": "s",
+    "v": "1,235"
+   },
+   "got": {
+    "t": "s",
+    "v": "1,235"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FM-5",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=TRIM(\"a   b\")",
+   "expected": {
+    "t": "s",
+    "v": "a b"
+   },
+   "got": {
+    "t": "s",
+    "v": "a b"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FM-6",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=SUBSTITUTE(\"abc\",\"\",\"x\")",
+   "expected": {
+    "t": "s",
+    "v": "abc"
+   },
+   "got": {
+    "t": "crash",
+    "v": "exit null signal SIGABRT:  8: 0x1cfcc61  [/home/frost/.local/share/paseo-node/bin/node]"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-7",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=VALUE(\"$1,000\")",
+   "expected": {
+    "t": "n",
+    "v": 1000
+   },
+   "got": {
+    "t": "n",
+    "v": 1000
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FM-7",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=VALUE(\"50%\")",
+   "expected": {
+    "t": "n",
+    "v": 0.5
+   },
+   "got": {
+    "t": "n",
+    "v": 0.5
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FM-8",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=DATEVALUE(\"2023-02-29\")",
+   "expected": {
+    "t": "e",
+    "v": "#VALUE!"
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function DATEVALUE. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-9",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=UNICHAR(55296)",
+   "expected": {
+    "t": "e",
+    "v": "#N/A"
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function UNICHAR. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-10",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=FV(1E-15,360,-100)",
+   "expected": {
+    "t": "n",
+    "v": 36000.00000000646
+   },
+   "got": {
+    "t": "n",
+    "v": 39968.028886505635
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-10",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=PMT(1E-15,360,100000)",
+   "expected": {
+    "t": "n",
+    "v": -277.7777777778279
+   },
+   "got": {
+    "t": "n",
+    "v": -250.19997929846093
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "PC-1",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=TRIM(\" HI \")",
+   "expected": {
+    "t": "s",
+    "v": "HI"
+   },
+   "got": {
+    "t": "s",
+    "v": "HI"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "PC-2",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=WEEKDAY(DATE(2008,2,14),2)",
+   "expected": {
+    "t": "n",
+    "v": 4
+   },
+   "got": {
+    "t": "n",
+    "v": 4
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "PC-3",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=EDATE(DATE(2024,1,31),1)",
+   "expected": {
+    "t": "n",
+    "v": 45351
+   },
+   "got": {
+    "t": "n",
+    "v": 45351
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "PC-4",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=DATE(2024.9,1.9,1.9)",
+   "expected": {
+    "t": "n",
+    "v": 45292
+   },
+   "got": {
+    "t": "n",
+    "v": 45292
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "PC-5",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=ERF(0,1)",
+   "expected": {
+    "t": "n",
+    "v": 0.8427007929497149
+   },
+   "got": {
+    "t": "e",
+    "v": "Unknown function ERF. "
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "PC-6",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=TEXT(2.5,\"0\")",
+   "expected": {
+    "t": "s",
+    "v": "3"
+   },
+   "got": {
+    "t": "s",
+    "v": "3"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "PC-6",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=TEXT(1234.5,\"#,##0\")",
+   "expected": {
+    "t": "s",
+    "v": "1,235"
+   },
+   "got": {
+    "t": "s",
+    "v": "1,235"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "PC-7",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=ISERROR(\"#DIV/0!\")",
+   "expected": {
+    "t": "b",
+    "v": false
+   },
+   "got": {
+    "t": "n",
+    "v": 0
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "PC-8",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=1E+308*10",
+   "expected": {
+    "t": "e",
+    "v": "#NUM!"
+   },
+   "got": {
+    "t": "e",
+    "v": "#NUM!"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "XL-1",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=PMT(0.08/12,10,10000,0,1)",
+   "expected": {
+    "t": "n",
+    "v": -1030.1643271779658
+   },
+   "got": {
+    "t": "n",
+    "v": -1030.1643271779772
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "XL-2",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=REPLACE(\"123456789\",5,0,\"Q\")",
+   "expected": {
+    "t": "s",
+    "v": "1234Q56789"
+   },
+   "got": {
+    "t": "s",
+    "v": "1234Q56789"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "XL-3",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=DATE(9999,12,31)",
+   "expected": {
+    "t": "n",
+    "v": 2958465
+   },
+   "got": {
+    "t": "n",
+    "v": 2958465
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "XL-4",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=RIGHT(\"Hello\",0)",
+   "expected": {
+    "t": "s",
+    "v": ""
+   },
+   "got": {
+    "t": "s",
+    "v": "Hello"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "XL-5",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=FIND(\"a\",\"abc\",0)",
+   "expected": {
+    "t": "e",
+    "v": "#VALUE!"
+   },
+   "got": {
+    "t": "e",
+    "v": "#VALUE!"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "XL-6",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=SUM(C1:C3)",
+   "cells": {
+    "C1": 1.5,
+    "C3": true
+   },
+   "expected": {
+    "t": "n",
+    "v": 1.5
+   },
+   "got": {
+    "t": "n",
+    "v": 2.5
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "XL-7",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=XIRR(A1:A2,B1:B2)",
+   "cells": {
+    "A1": -1000,
+    "A2": 1,
+    "B1": 43831,
+    "B2": 47484
+   },
+   "expected": {
+    "t": "n",
+    "v": -0.49852836498042696
+   },
+   "got": {
+    "t": "n",
+    "v": -0.498528364980427
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "XL-8",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=MAX(NA())",
+   "expected": {
+    "t": "e",
+    "v": "#N/A"
+   },
+   "got": {
+    "t": "e",
+    "v": "#N/A"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "XL-8",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=NPV(-1,1,2)",
+   "expected": {
+    "t": "e",
+    "v": "Error"
+   },
+   "got": {
+    "t": "e",
+    "v": "#DIV/0!"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "XL-9",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=WEEKDAY(DATE(1900,1,1))",
+   "expected": {
+    "t": "n",
+    "v": 1
+   },
+   "got": {
+    "t": "n",
+    "v": 2
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "XL-10",
+   "own": false,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=LEN(TRIM(\"H  I\"))",
+   "expected": {
+    "t": "n",
+    "v": 3
+   },
+   "got": {
+    "t": "n",
+    "v": 3
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "SC-1",
+   "own": true,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=SUBSTITUTE(\"abc\",\"\",\"x\")",
+   "expected": {
+    "t": "s",
+    "v": "abc"
+   },
+   "got": {
+    "t": "crash",
+    "v": "exit null signal SIGABRT:  8: 0x1cfcc61  [/home/frost/.local/share/paseo-node/bin/node]"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "SC-2",
+   "own": true,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=IRR(A1:A5)",
+   "cells": {
+    "A1": -1000,
+    "A2": 100,
+    "A3": 100,
+    "A4": 100,
+    "A5": 1100
+   },
+   "expected": {
+    "t": "n",
+    "v": 0.1
+   },
+   "got": {
+    "t": "n",
+    "v": 0.11000000000000001
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "SC-3",
+   "own": true,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=ROUND(-2.5,0)",
+   "expected": {
+    "t": "n",
+    "v": -3
+   },
+   "got": {
+    "t": "n",
+    "v": -2
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "SC-3",
+   "own": true,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=ROUND(-1.25,1)",
+   "expected": {
+    "t": "n",
+    "v": -1.3
+   },
+   "got": {
+    "t": "n",
+    "v": -1.2
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "SC-4",
+   "own": true,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=DATE(2024,25,1)",
+   "expected": {
+    "t": "n",
+    "v": 46023
+   },
+   "got": {
+    "t": "n",
+    "v": 46025
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "SC-5",
+   "own": true,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=RIGHT(\"Hello\",0)",
+   "expected": {
+    "t": "s",
+    "v": ""
+   },
+   "got": {
+    "t": "s",
+    "v": "Hello"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "SC-6",
+   "own": true,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=PROPER(\"HELLO THERE\")",
+   "expected": {
+    "t": "s",
+    "v": "Hello There"
+   },
+   "got": {
+    "t": "s",
+    "v": "HELLO THERE"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "SC-7",
+   "own": true,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=ROUNDUP(4.0000000001,0)",
+   "expected": {
+    "t": "n",
+    "v": 5
+   },
+   "got": {
+    "t": "n",
+    "v": 4
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "SC-7",
+   "own": true,
+   "engine": "socialcalc@3.2.0",
+   "formula": "=ROUNDDOWN(1.9999999999,0)",
+   "expected": {
+    "t": "n",
+    "v": 1
+   },
+   "got": {
+    "t": "n",
+    "v": 2
+   },
+   "matches_expected": false
+  }
+ ]
+}

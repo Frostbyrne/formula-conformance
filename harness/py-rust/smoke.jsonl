@@ -1,0 +1,2 @@
+{"op":"info"}
+{"op":"eval","cases":[{"formula":"=ROUND(2.675,2)"},{"formula":"=DATE(1900,2,29)"},{"formula":"=NORM.S.INV(1E-10)"},{"formula":"=IRR({-100,230,-132})"},{"formula":"=IRR(A1:A3)","cells":{"A1":-100,"A2":230,"A3":-132}},{"formula":"=LEN(\"😀\")"},{"formula":"=UPPER(\"ß\")"},{"formula":"=XIRR(A1:A3,B1:B3)","cells":{"A1":-10000,"A2":2750,"A3":4250,"B1":39448,"B2":39508,"B3":39751}},{"formula":"=1/0"},{"formula":"=FOOBAR(1)"},{"formula":"=A1","cells":{"A1":"=x"}},{"formula":"=SUM(A1:A3)","cells":{"A1":1.5,"A3":true}}]}

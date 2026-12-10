@@ -1,0 +1,141 @@
+# formula-conformance
+
+Cross-engine conformance lab for spreadsheet formula evaluation: an oracle of 2,233 expected values
+with three separately-kept bases, a JSON-lines harness protocol, a driver that classifies every
+engine result, and verified reproducers for the defects found in eight open-source engines.
+LibreOffice is out of scope.  Version 1.0.0 (2026-12-10).  Overview page: `docs/index.md`.
+
+## Results (v1.0.0)
+
+Ten configurations of eight engines, each judged against the basis matching its declared dialect
+(PASS / judged; full matrix, per-status and per-family tables in `results/SUMMARY.md`; the same answers
+re-judged under every basis order in `results/rescored.md`):
+
+| engine (latest release) | dialect | stats | financial | rounding | date | text | all |
+|---|---|---|---|---|---|---|---|
+| IronCalc 0.9.1 (Node and Python bindings, identical) | excel | 74% | 81% | 77% | 96% | 83% | **82%** |
+| formulas 1.3.4 | excel | 84% | 64% | 74% | 93% | 75% | **80%** |
+| HyperFormula 3.5.0, smartRounding off | excel | 60% | 43% | 74% | 89% | 75% | **66%** |
+| Formula.js 4.6.1 | excel | 52% | 41% | 80% | 80% | 67% | **60%** |
+| HyperFormula 3.5.0, default config | excel | 32% | 34% | 70% | 76% | 74% | **50%** |
+| fast-formula-parser 1.0.19 | excel | 35% | 7% | 72% | 79% | 65% | **46%** |
+| SocialCalc 3.2.0 | own | 13% | 31% | 66% | 77% | 60% | **41%** |
+| xlcalculator 0.5.0 | excel | 8% | 22% | 71% | 49% | 35% | **29%** |
+| pycel 1.0b30 | excel | 12% | 11% | 70% | 41% | 46% | **27%** |
+
+Low scores are mostly missing functions (UNSUPPORTED), not wrong answers.  Non-PASS results are split
+in `findings/CLASSIFICATION.md` into (a) unsupported functions, (b) dialect / Excel-compatibility
+choices and contested spec points (never called bugs) and (c) candidate bugs.  79 candidate bugs were
+re-verified on fresh installs of each engine's latest release through its public API, checked
+against the exact reference and at least one other engine, and searched for in the engine's tracker
+(read-only): **47 NEW, 3 partly known, 25 KNOWN** (already reported or fixed upstream), 4 left
+UNCONFIRMED.  Per-engine write-ups: `findings/<engine>.md`; one reproducer per bug in
+`findings/repro/<engine>/`; filing plan with AI-policy check in `OUTREACH.md` (nothing has been filed).
+
+Highlights: HyperFormula's `INT(-8.9)` is -8; IronCalc's `STDEV(1E9+1,1E9+2,1E9+3)` is 0 (fixed on main,
+unreleased); Formula.js's `T.DIST(x,df,TRUE)` is #NUM! and its legacy NORMSDIST/CHIDIST return
+densities; fast-formula-parser's `TRUNC(0.45,2)` is 0 and its ISOWEEKNUM depends on the time zone;
+xlcalculator's PMT ignores `type` and `REPLACE(s,5,0,"Q")` scrambles the string; SocialCalc's
+`SUBSTITUTE(s,"",x)` never terminates and its IRR returns 1.1 x guess; four pycel defects are fixed
+only on master (last release 2021).  HyperFormula 4.0.0 (2026-12-02) is proprietary and was not run;
+its shipped code was read to tell which 3.5.0 defects it fixes.
+
+## Layout
+
+```
+oracle/                 generators for the expected values (nothing here talks to an engine)
+  build_all.sh          rebuild everything: download spec -> cases -> cross-check -> index
+  gen_openformula.py    basis 'openformula': test-case tables of the OASIS OpenFormula text
+  gen_exact.py          basis 'exact' (exact_stats/_fin/_round/_date/_text.py) + 'excel-documented'
+  excel_documented.py   basis 'excel-documented': Microsoft-documented behaviour, URL per row
+  crosscheck.py         oracle self-test (second/third independent methods; spec errata detection)
+  index.py              cases/INDEX.md (counts per family x basis, per function, contested list)
+  requirements.txt      pinned mpmath / scipy / numpy
+cases/*.jsonl           one case per line (see schema below); cases/INDEX.md
+driver/run.py           runs harness/*/impls.json, writes results/
+driver/selftest/mock/   protocol mock used only to test the driver (answers from the oracle)
+harness/README.md       harness protocol + impls.json schema (engine harnesses live in harness/<dir>/)
+docs/TOLERANCES.md      tolerance policy
+harness/js/             HyperFormula, Formula.js, fast-formula-parser, SocialCalc, IronCalc (Node)
+harness/py-rust/        formulas, pycel, xlcalculator, IronCalc (Python binding)
+results/                <impl>.jsonl (all rows, run with --all), <impl>.summary.json, SUMMARY.md,
+                        rescored.md/.json (every basis order), outliers.json (cross-engine agreement),
+                        crosscheck.md / crosscheck.json
+findings/               CLASSIFICATION.md, <engine>.md, bugs.json (bug registry), repro/<engine>/<bug>.*,
+                        verification/ (latest-release runs, second-engine table, tracker search + triage)
+scripts/                analyze.py, outliers.py, second_engine.py, tracker_search.py, tracker_hits.py,
+                        make_findings.py, make_outreach.py, finalize_summary.py
+```
+
+## Commands
+
+```sh
+oracle/build_all.sh                                   # regenerate all cases (+ crosscheck, index)
+.venv/bin/python -I driver/run.py                     # all registered engines -> results/
+.venv/bin/python -I driver/run.py --only <name> --family stats date
+.venv/bin/python -I driver/run.py --limit 50          # smoke test
+.venv/bin/python -I driver/run.py --impls 'driver/selftest/*/impls.json' --out driver/selftest/results   # driver self-test
+```
+
+### Reproducing the results and findings
+
+```sh
+harness/js/build.sh; harness/py-rust/build.sh                        # engines (pinned; ~640 MB, deletable)
+nice -n 19 .venv/bin/python -I driver/run.py --impls 'harness/js/impls.json' --all
+nice -n 19 .venv/bin/python -I driver/run.py --impls 'harness/py-rust/impls.json' --all
+.venv/bin/python -I scripts/analyze.py && .venv/bin/python -I scripts/outliers.py
+# bug re-verification (fresh installs of the latest releases in a scratch dir):
+MODDIR=<dir with node_modules> node findings/repro/verify_js.js <hyperformula|formulajs|ffp|socialcalc|ironcalc> --all --out findings/verification/<e>.latest.json
+<venv>/bin/python -I findings/repro/verify_py.py <formulas|pycel|xlcalculator> --all --out findings/verification/<e>.latest.json
+.venv/bin/python -I scripts/second_engine.py && .venv/bin/python -I scripts/make_findings.py
+.venv/bin/python -I scripts/make_outreach.py && .venv/bin/python -I scripts/finalize_summary.py
+```
+
+Engine time for all ten configurations: about 2 minutes (SocialCalc 44 s, pycel 22 s, the rest under 16 s each).
+
+## Bases
+
+* **openformula** -- formula/expected pairs from the OpenFormula test-case tables.  The published
+  ODF 1.2 Part 2 OS and ODF 1.3 Part 4 OS no longer carry those tables; the source is the ODF 1.2
+  Part 2 editor draft of 2010-11-18 (OASIS document 40310).  Section numbers cited are those of the
+  published ODF 1.2 Part 2 OS.  The spec text is downloaded to `.specdl/` (git-ignored) and never
+  copied into the repo; only formulas, values and section numbers are recorded.  OpenFormula
+  syntax is converted to Excel syntax (`;`->`,`, `[.B3]`->`B3`, inline array separators); cells from
+  the spec's common test data set are supplied in `cells`.  Rows that cannot be expressed in the
+  harness protocol (error-valued data cells, named expressions, results given as formulas or arrays)
+  are skipped and counted.
+* **exact** -- computed with mpmath (60 digits), fractions and datetime on the binary64 values the
+  literals denote, under ODF semantics where a convention is needed (day counts, CEILING/MROUND
+  ties, case mapping).  Iterative functions are solved to 50 digits.
+* **excel-documented** -- behaviour Microsoft documents (support/learn pages, URL per row).  Rows
+  applying a documented rule to a new input carry `"derived": true`.
+
+Engines are judged against the basis matching their declared dialect (`info.dialect`): excel ->
+excel-documented, exact, openformula; openformula -> openformula, exact, excel-documented;
+own -> exact, openformula, excel-documented.  A result matching another basis (or a listed
+alternative) is DIALECT_DIFF, not WRONG_VALUE.
+
+## Case schema
+
+```json
+{"id": "ex.rounding.0010", "family": "rounding", "function": "ROUND", "formula": "=ROUND(2.675,2)",
+ "cells": {}, "expected": {"t": "n", "v": 2.67}, "tol": {"rel": 1e-12, "abs": 0.0},
+ "basis": "exact", "citation": "...", "method": "...", "note": "...",
+ "contested": "<reason>", "alt": [{"basis": "decimal", "expected": {"t": "n", "v": 2.68}, "why": "..."}],
+ "crosscheck": {"method": "...", "value": 2.67, "rel_diff": 0.0}}
+```
+
+`expected.t` is n / s / b / e; `{"t":"e","v":"Error"}` accepts any error value.
+
+## Rules for this lab
+
+nice -n 19, one core; no GitHub Actions; keep the project under 1 GB (`.venv` ~224 MB,
+`.specdl` ~12 MB are regenerable).
+
+## Citation and licence
+
+MIT licence (`LICENSE`).  Citation metadata in `CITATION.cff`: James Byrne and Claude (Anthropic,
+claude-opus-5-5), autonomous agent.  The engines are third-party software under their own licences;
+none of their code is redistributed here (build scripts fetch pinned versions).  The OASIS spec text
+is not included; only formulas, values and section numbers are recorded.
+

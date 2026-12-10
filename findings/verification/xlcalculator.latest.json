@@ -1,0 +1,1913 @@
+{
+ "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+ "rows": [
+  {
+   "bug": "IC-1",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=STDEV(1000000001,1000000002,1000000003)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =STDEV(1000000001,1000000002,1000000003): KeyError('STDEV')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-1",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=VAR(100000001,100000002,100000003)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =VAR(100000001,100000002,100000003): KeyError('VAR')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-1",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=STDEV(10000000001,10000000002,10000000003,10000000004,10000000005,10000000006,10000000007,10000000008,10000000009,10000000010)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 3.0276503540974917
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =STDEV(10000000001,10000000002,10000000003,10000000004,10000000005,10000000006,10000000007,10000000008,10000000009,10000000010): KeyError('STDEV')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-2",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=TEXT(2.5,\"0\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "3"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =TEXT(2.5,\"0\"): KeyError('TEXT')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-2",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=TEXT(1234.5,\"#,##0\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "1,235"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =TEXT(1234.5,\"#,##0\"): KeyError('TEXT')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-2",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=TEXT(0.125,\"0.00\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "0.13"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =TEXT(0.125,\"0.00\"): KeyError('TEXT')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-3",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=STDEVA(TRUE,FALSE)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.7071067811865476
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =STDEVA(TRUE,FALSE): KeyError('STDEVA')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-3",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=STDEVPA(TRUE,FALSE)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.5
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =STDEVPA(TRUE,FALSE): KeyError('STDEVPA')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-4",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=MAXA(-1,B7)",
+   "cells": {
+    "B7": "Hello"
+   },
+   "expected": {
+    "t": "n",
+    "v": 0.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =MAXA(-1,B7): KeyError('MAXA')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-4",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=MINA(1,B7)",
+   "cells": {
+    "B7": "Hello"
+   },
+   "expected": {
+    "t": "n",
+    "v": 0.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =MINA(1,B7): KeyError('MINA')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-5",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=T.TEST({1,2,4,8,16},{32,64,128,256,512,1024},1,1)",
+   "cells": null,
+   "expected": {
+    "t": "e",
+    "v": "#N/A"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =T.TEST({1,2,4,8,16},{32,64,128,256,512,1024},1,1): KeyError('T.TEST')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-6",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=FV(1E-15,360,-100)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 36000.00000000646
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =FV(1E-15,360,-100): KeyError('FV')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-6",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=PMT(1E-15,360,100000)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": -277.7777777778279
+   },
+   "got": {
+    "t": "n",
+    "v": -250.19997929846093
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-6",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=FV(1E-12,120,-1,0,0)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 120.00000000714
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =FV(1E-12,120,-1,0,0): KeyError('FV')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-7",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=T.INV.2T(1E-12,4)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1565.08351516786
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =T.INV.2T(1E-12,4): KeyError('T.INV.2T')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-7",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=CHISQ.INV.RT(1E-10,3)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 49.542155927523666
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =CHISQ.INV.RT(1E-10,3): KeyError('CHISQ.INV.RT')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-7",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=T.DIST(1E-8,4,TRUE)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.50000000375
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =T.DIST(1E-8,4,TRUE): KeyError('T.DIST')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "IC-8",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=UNICHAR(55296)",
+   "cells": null,
+   "expected": {
+    "t": "e",
+    "v": "#N/A"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =UNICHAR(55296): KeyError('UNICHAR')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-1",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=INT(-8.9)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": -9.0
+   },
+   "got": {
+    "t": "n",
+    "v": -9.0
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "HF-1",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=INT(-0.5)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": -1.0
+   },
+   "got": {
+    "t": "n",
+    "v": -1.0
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "HF-2",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=EDATE(DATE(2024,1,31),1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 45351.0
+   },
+   "got": {
+    "t": "other",
+    "v": "<DateTime 2024-02-29T00:00:00>"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-2",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=EDATE(DATE(2024,3,31),-1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 45351.0
+   },
+   "got": {
+    "t": "other",
+    "v": "<DateTime 2024-02-29T00:00:00>"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-3",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=ISOWEEKNUM(DATE(2024,12,30))",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1.0
+   },
+   "got": {
+    "t": "n",
+    "v": 1.0
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "HF-3",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=WEEKNUM(DATE(2024,12,30),21)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =WEEKNUM(DATE(2024,12,30),21): KeyError('WEEKNUM')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-4",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=FIND(\"b\",\"bbbb\",2.9)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 2.0
+   },
+   "got": {
+    "t": "n",
+    "v": 2.0
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "HF-4",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=ROUND(1/3,2.9)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.33
+   },
+   "got": {
+    "t": "n",
+    "v": 0.33
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "HF-4",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=EOMONTH(DATE(2024,1,15),2.7)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 45382.0
+   },
+   "got": {
+    "t": "n",
+    "v": 45382.0
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "HF-5",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=NORMSDIST(-0.5)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.3085375387259869
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =NORMSDIST(-0.5): KeyError('NORMSDIST')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-5",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=LOGNORMDIST(1,1,4)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.4012936743170763
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =LOGNORMDIST(1,1,4): KeyError('LOGNORMDIST')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-5",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=HYPGEOMDIST(2,3,3,6)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.45
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =HYPGEOMDIST(2,3,3,6): KeyError('HYPGEOMDIST')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-5",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=BETADIST(0.5,3,4)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.65625
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =BETADIST(0.5,3,4): KeyError('BETADIST')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-6",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=SUBSTITUTE(\"abc\",\"\",\"x\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "abc"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =SUBSTITUTE(\"abc\",\"\",\"x\"): KeyError('SUBSTITUTE')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-7",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=TEXT(1234.567,\"#,##0.00\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "1,234.57"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =TEXT(1234.567,\"#,##0.00\"): KeyError('TEXT')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-8",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=1E-10",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1e-10
+   },
+   "got": {
+    "t": "n",
+    "v": 1e-10
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "HF-8",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=NORM.S.INV(1E-3)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": -3.090232306167813
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =NORM.S.INV(1E-3): KeyError('NORM.S.INV')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "HF-9",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=EFFECT(0,12)",
+   "cells": null,
+   "expected": {
+    "t": "e",
+    "v": "#NUM!"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =EFFECT(0,12): KeyError('EFFECT')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "JSTAT-1",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=NORM.S.INV(1e-20)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": -9.262340089798409
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =NORM.S.INV(1e-20): KeyError('NORM.S.INV')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "JSTAT-1",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=ERF(1e-300)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1.1283791670955126e-300
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =ERF(1e-300): KeyError('ERF')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "JSTAT-1",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=CHISQ.DIST.RT(100,3)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1.554159431389605e-21
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =CHISQ.DIST.RT(100,3): KeyError('CHISQ.DIST.RT')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-1",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=NORMSDIST(-0.5)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.3085375387259869
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =NORMSDIST(-0.5): KeyError('NORMSDIST')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-1",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=CHIDIST(0.5,1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.4795001221869535
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =CHIDIST(0.5,1): KeyError('CHIDIST')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-1",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=CHIINV(0.93,1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.007716715544951971
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =CHIINV(0.93,1): KeyError('CHIINV')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-1",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=TINV(0.546449,60)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.6065330758257551
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =TINV(0.546449,60): KeyError('TINV')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-1",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=LOGNORMDIST(1,1,4)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.4012936743170763
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =LOGNORMDIST(1,1,4): KeyError('LOGNORMDIST')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-2",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=T.DIST(0.5,1,TRUE)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.6475836176504333
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =T.DIST(0.5,1,TRUE): KeyError('T.DIST')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-2",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=T.DIST(0.5,1,FALSE)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.25464790894703254
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =T.DIST(0.5,1,FALSE): KeyError('T.DIST')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-3",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=SUBSTITUTE(\"aaa\",\"a\",\"b\",2)",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "aba"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =SUBSTITUTE(\"aaa\",\"a\",\"b\",2): KeyError('SUBSTITUTE')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-4",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=VALUE(\".5\")",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.5
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =VALUE(\".5\"): KeyError('VALUE')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-5",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=TEXT(42,\"000000\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "000042"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =TEXT(42,\"000000\"): KeyError('TEXT')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-6",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=DATE(108,1,2)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 39449.0
+   },
+   "got": {
+    "t": "other",
+    "v": "<DateTime 2008-01-02T00:00:00>"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-7",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=MID(\"abc\",1,0)",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": ""
+   },
+   "got": {
+    "t": "s",
+    "v": ""
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FJ-8",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=UNICHAR(128512)",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "\ud83d\ude00"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =UNICHAR(128512): KeyError('UNICHAR')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-9",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=NETWORKDAYS(DATE(2024,1,31),DATE(2024,1,1))",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": -23.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =NETWORKDAYS(DATE(2024,1,31),DATE(2024,1,1)): KeyError('NETWORKDAYS')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-10",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=PROPER(\"HELLO.THERE\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "Hello.There"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =PROPER(\"HELLO.THERE\"): KeyError('PROPER')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-11",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=HYPGEOMDIST(4,3,3,6)",
+   "cells": null,
+   "expected": {
+    "t": "e",
+    "v": "#NUM!"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =HYPGEOMDIST(4,3,3,6): KeyError('HYPGEOMDIST')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-11",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=PERMUT(-4,2)",
+   "cells": null,
+   "expected": {
+    "t": "e",
+    "v": "#NUM!"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =PERMUT(-4,2): KeyError('PERMUT')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-11",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=REPT(\"X\",2.9)",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "XX"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =REPT(\"X\",2.9): KeyError('REPT')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-12",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=MIRR({100,200,-50,300,-200},5%,6%)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.34282338784217675
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =MIRR({100,200,-50,300,-200},5%,6%): KeyError('MIRR')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-13",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=WEEKNUM(DATE(2012,3,9),11)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 11.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =WEEKNUM(DATE(2012,3,9),11): KeyError('WEEKNUM')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-14",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=YEARFRAC(DATE(2024,1,31),DATE(2024,2,29),4)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.08055555555555556
+   },
+   "got": {
+    "t": "n",
+    "v": 0.08333333333333333
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-15",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=TBILLPRICE(DATE(1996,1,1),DATE(1996,2,1),5%)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 99.56944444444444
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =TBILLPRICE(DATE(1996,1,1),DATE(1996,2,1),5%): KeyError('TBILLPRICE')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FJ-16",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=FIND(\"a\",\"abc\",0)",
+   "cells": null,
+   "expected": {
+    "t": "e",
+    "v": "#VALUE!"
+   },
+   "got": {
+    "t": "n",
+    "v": 1.0
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FFP-1",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=TRUNC(0.45,2)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.45
+   },
+   "got": {
+    "t": "n",
+    "v": 0.45
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FFP-1",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=TRUNC(1.45,2)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1.45
+   },
+   "got": {
+    "t": "n",
+    "v": 1.45
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FFP-2",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=ROUNDUP(0.3,1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.3
+   },
+   "got": {
+    "t": "n",
+    "v": 0.3
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FFP-3",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=SEARCH(\"B\",\"abc\")",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 2.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =SEARCH(\"B\",\"abc\"): KeyError('SEARCH')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FFP-4",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=EDATE(DATE(2024,1,31),1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 45351.0
+   },
+   "got": {
+    "t": "other",
+    "v": "<DateTime 2024-02-29T00:00:00>"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FFP-5",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=ISOWEEKNUM(DATE(2021,1,3))",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 53.0
+   },
+   "got": {
+    "t": "n",
+    "v": 53.0
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FFP-6",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=REPT(\"X\",2.9)",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "XX"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =REPT(\"X\",2.9): KeyError('REPT')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FFP-7",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=MID(\"abc\",1,0)",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": ""
+   },
+   "got": {
+    "t": "s",
+    "v": ""
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FFP-8",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=LEN(TRIM(\"H  I\"))",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 3.0
+   },
+   "got": {
+    "t": "n",
+    "v": 4.0
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FFP-9",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=WEEKNUM(DATE(2012,3,9),11)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 11.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =WEEKNUM(DATE(2012,3,9),11): KeyError('WEEKNUM')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FFP-10",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=UNICHAR(128512)",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "\ud83d\ude00"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =UNICHAR(128512): KeyError('UNICHAR')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-1",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=MROUND(2.5,1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 3.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =MROUND(2.5,1): KeyError('MROUND')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-1",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=MROUND(-2.5,-1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": -3.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =MROUND(-2.5,-1): KeyError('MROUND')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-2",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=1+01",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 2.0
+   },
+   "got": {
+    "t": "n",
+    "v": 2.0
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "FM-2",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=DATE(2005,01,01)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 38353.0
+   },
+   "got": {
+    "t": "other",
+    "v": "<DateTime 2005-01-01T00:00:00>"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-3",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=SEARCH(\"m?r\",\"Profit Margin\")",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 8.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =SEARCH(\"m?r\",\"Profit Margin\"): KeyError('SEARCH')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-3",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=SEARCH(\"p*t\",\"Profit Margin\")",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =SEARCH(\"p*t\",\"Profit Margin\"): KeyError('SEARCH')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-4",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=TEXT(2.5,\"0\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "3"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =TEXT(2.5,\"0\"): KeyError('TEXT')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-4",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=TEXT(1234.5,\"#,##0\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "1,235"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =TEXT(1234.5,\"#,##0\"): KeyError('TEXT')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-5",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=TRIM(\"a   b\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "a b"
+   },
+   "got": {
+    "t": "s",
+    "v": "a   b"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-6",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=SUBSTITUTE(\"abc\",\"\",\"x\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "abc"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =SUBSTITUTE(\"abc\",\"\",\"x\"): KeyError('SUBSTITUTE')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-7",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=VALUE(\"$1,000\")",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1000.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =VALUE(\"$1,000\"): KeyError('VALUE')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-7",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=VALUE(\"50%\")",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.5
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =VALUE(\"50%\"): KeyError('VALUE')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-8",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=DATEVALUE(\"2023-02-29\")",
+   "cells": null,
+   "expected": {
+    "t": "e",
+    "v": "#VALUE!"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =DATEVALUE(\"2023-02-29\"): KeyError('DATEVALUE')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-9",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=UNICHAR(55296)",
+   "cells": null,
+   "expected": {
+    "t": "e",
+    "v": "#N/A"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =UNICHAR(55296): KeyError('UNICHAR')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-10",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=FV(1E-15,360,-100)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 36000.00000000646
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =FV(1E-15,360,-100): KeyError('FV')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "FM-10",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=PMT(1E-15,360,100000)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": -277.7777777778279
+   },
+   "got": {
+    "t": "n",
+    "v": -250.19997929846093
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "PC-1",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=TRIM(\" HI \")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "HI"
+   },
+   "got": {
+    "t": "s",
+    "v": "HI"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "PC-2",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=WEEKDAY(DATE(2008,2,14),2)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 4.0
+   },
+   "got": {
+    "t": "n",
+    "v": 4.0
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "PC-3",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=EDATE(DATE(2024,1,31),1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 45351.0
+   },
+   "got": {
+    "t": "other",
+    "v": "<DateTime 2024-02-29T00:00:00>"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "PC-4",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=DATE(2024.9,1.9,1.9)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 45292.0
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =DATE(2024.9,1.9,1.9): ValueError('Non-integer years and months are ambiguous and not currently supported.')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "PC-5",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=ERF(0,1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.8427007929497149
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =ERF(0,1): KeyError('ERF')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "PC-6",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=TEXT(2.5,\"0\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "3"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =TEXT(2.5,\"0\"): KeyError('TEXT')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "PC-6",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=TEXT(1234.5,\"#,##0\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "1,235"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =TEXT(1234.5,\"#,##0\"): KeyError('TEXT')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "PC-7",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=ISERROR(\"#DIV/0!\")",
+   "cells": null,
+   "expected": {
+    "t": "b",
+    "v": false
+   },
+   "got": {
+    "t": "b",
+    "v": false
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "PC-8",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=1E+308*10",
+   "cells": null,
+   "expected": {
+    "t": "e",
+    "v": "#NUM!"
+   },
+   "got": {
+    "t": "n",
+    "v": "inf"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "XL-1",
+   "own": true,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=PMT(0.08/12,10,10000,0,1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": -1030.1643271779658
+   },
+   "got": {
+    "t": "n",
+    "v": -1037.0320893591636
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "XL-2",
+   "own": true,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=REPLACE(\"123456789\",5,0,\"Q\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "1234Q56789"
+   },
+   "got": {
+    "t": "s",
+    "v": "Q1Q2Q3Q4Q5Q6Q7Q8Q9Q"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "XL-3",
+   "own": true,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=DATE(9999,12,31)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 2958465.0
+   },
+   "got": {
+    "t": "e",
+    "v": "#NUM!",
+    "class": "NumExcelError"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "XL-4",
+   "own": true,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=RIGHT(\"Hello\",0)",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": ""
+   },
+   "got": {
+    "t": "s",
+    "v": "Hello"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "XL-5",
+   "own": true,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=FIND(\"a\",\"abc\",0)",
+   "cells": null,
+   "expected": {
+    "t": "e",
+    "v": "#VALUE!"
+   },
+   "got": {
+    "t": "n",
+    "v": 1.0
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "XL-6",
+   "own": true,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=SUM(C1:C3)",
+   "cells": {
+    "C1": 1.5,
+    "C3": true
+   },
+   "expected": {
+    "t": "n",
+    "v": 1.5
+   },
+   "got": {
+    "t": "n",
+    "v": 2.5
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "XL-7",
+   "own": true,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=XIRR(A1:A2,B1:B2)",
+   "cells": {
+    "A1": -1000,
+    "A2": 1,
+    "B1": 43831,
+    "B2": 47484
+   },
+   "expected": {
+    "t": "n",
+    "v": -0.49852836498042696
+   },
+   "got": {
+    "t": "n",
+    "v": 0.10011
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "XL-8",
+   "own": true,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=MAX(NA())",
+   "cells": null,
+   "expected": {
+    "t": "e",
+    "v": "#N/A"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =MAX(NA()): ValueError('max() iterable argument is empty')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "XL-8",
+   "own": true,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=NPV(-1,1,2)",
+   "cells": null,
+   "expected": {
+    "t": "e",
+    "v": "Error"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =NPV(-1,1,2): ZeroDivisionError('zero to a negative power')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "XL-9",
+   "own": true,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=WEEKDAY(DATE(1900,1,1))",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1.0
+   },
+   "got": {
+    "t": "e",
+    "v": "#NUM!",
+    "class": "NumExcelError"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "XL-10",
+   "own": true,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=LEN(TRIM(\"H  I\"))",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 3.0
+   },
+   "got": {
+    "t": "n",
+    "v": 4.0
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "SC-1",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=SUBSTITUTE(\"abc\",\"\",\"x\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "abc"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =SUBSTITUTE(\"abc\",\"\",\"x\"): KeyError('SUBSTITUTE')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "SC-2",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=IRR(A1:A5)",
+   "cells": {
+    "A1": -1000,
+    "A2": 100,
+    "A3": 100,
+    "A4": 100,
+    "A5": 1100
+   },
+   "expected": {
+    "t": "n",
+    "v": 0.1
+   },
+   "got": {
+    "t": "n",
+    "v": 0.10000000000000009
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "SC-3",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=ROUND(-2.5,0)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": -3.0
+   },
+   "got": {
+    "t": "n",
+    "v": -3.0
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "SC-3",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=ROUND(-1.25,1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": -1.3
+   },
+   "got": {
+    "t": "n",
+    "v": -1.3
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "SC-4",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=DATE(2024,25,1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 46023.0
+   },
+   "got": {
+    "t": "other",
+    "v": "<DateTime 2026-01-01T00:00:00>"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "SC-5",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=RIGHT(\"Hello\",0)",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": ""
+   },
+   "got": {
+    "t": "s",
+    "v": "Hello"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "SC-6",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=PROPER(\"HELLO THERE\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "Hello There"
+   },
+   "got": {
+    "t": "raises",
+    "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =PROPER(\"HELLO THERE\"): KeyError('PROPER')"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "SC-7",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=ROUNDUP(4.0000000001,0)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 5.0
+   },
+   "got": {
+    "t": "n",
+    "v": 5.0
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "SC-7",
+   "own": false,
+   "engine": "xlcalculator 0.5.0 (Python 3.14.6)",
+   "formula": "=ROUNDDOWN(1.9999999999,0)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 1.0
+   },
+   "got": {
+    "t": "n",
+    "v": 1.0
+   },
+   "matches_expected": true
+  }
+ ]
+}

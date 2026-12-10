@@ -1,0 +1,120 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/frost/formula-conformance/.tmpenv/py-latest, got /home/frost/formula-conformance/findings/repro/../../.tmpenv/py-latest
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/frost/formula-conformance/.tmpenv/py-latest, got /home/frost/formula-conformance/findings/repro/../../.tmpenv/py-latest
+IC-1         FAIL =STDEV(1000000001,1000000002,1000000003)                               -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =STDEV(100
+IC-1         FAIL =VAR(100000001,100000002,100000003)                                    -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =VAR(10000
+IC-1         FAIL =STDEV(10000000001,10000000002,10000000003,10000000004,10000000005,100 -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =STDEV(100
+IC-2         FAIL =TEXT(2.5,"0")                                                         -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =TEXT(2.5,
+IC-2         FAIL =TEXT(1234.5,"#,##0")                                                  -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =TEXT(1234
+IC-2         FAIL =TEXT(0.125,"0.00")                                                    -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =TEXT(0.12
+IC-3         FAIL =STDEVA(TRUE,FALSE)                                                    -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =STDEVA(TR
+IC-3         FAIL =STDEVPA(TRUE,FALSE)                                                   -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =STDEVPA(T
+IC-4         FAIL =MAXA(-1,B7)                                                           -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =MAXA(-1,B
+IC-4         FAIL =MINA(1,B7)                                                            -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =MINA(1,B7
+IC-5         FAIL =T.TEST({1,2,4,8,16},{32,64,128,256,512,1024},1,1)                     -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =T.TEST({1
+IC-6         FAIL =FV(1E-15,360,-100)                                                    -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =FV(1E-15,
+IC-6         FAIL =PMT(1E-15,360,100000)                                                 -> {"t": "n", "v": -250.19997929846093}
+IC-6         FAIL =FV(1E-12,120,-1,0,0)                                                  -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =FV(1E-12,
+IC-7         FAIL =T.INV.2T(1E-12,4)                                                     -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =T.INV.2T(
+IC-7         FAIL =CHISQ.INV.RT(1E-10,3)                                                 -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =CHISQ.INV
+IC-7         FAIL =T.DIST(1E-8,4,TRUE)                                                   -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =T.DIST(1E
+IC-8         FAIL =UNICHAR(55296)                                                        -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =UNICHAR(5
+HF-1         ok   =INT(-8.9)                                                             -> {"t": "n", "v": -9.0}
+HF-1         ok   =INT(-0.5)                                                             -> {"t": "n", "v": -1.0}
+HF-2         FAIL =EDATE(DATE(2024,1,31),1)                                              -> {"t": "other", "v": "<DateTime 2024-02-29T00:00:00>"}
+HF-2         FAIL =EDATE(DATE(2024,3,31),-1)                                             -> {"t": "other", "v": "<DateTime 2024-02-29T00:00:00>"}
+HF-3         ok   =ISOWEEKNUM(DATE(2024,12,30))                                          -> {"t": "n", "v": 1.0}
+HF-3         FAIL =WEEKNUM(DATE(2024,12,30),21)                                          -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =WEEKNUM(D
+HF-4         ok   =FIND("b","bbbb",2.9)                                                  -> {"t": "n", "v": 2.0}
+HF-4         ok   =ROUND(1/3,2.9)                                                        -> {"t": "n", "v": 0.33}
+HF-4         ok   =EOMONTH(DATE(2024,1,15),2.7)                                          -> {"t": "n", "v": 45382.0}
+HF-5         FAIL =NORMSDIST(-0.5)                                                       -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =NORMSDIST
+HF-5         FAIL =LOGNORMDIST(1,1,4)                                                    -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =LOGNORMDI
+HF-5         FAIL =HYPGEOMDIST(2,3,3,6)                                                  -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =HYPGEOMDI
+HF-5         FAIL =BETADIST(0.5,3,4)                                                     -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =BETADIST(
+HF-6         FAIL =SUBSTITUTE("abc","","x")                                              -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =SUBSTITUT
+HF-7         FAIL =TEXT(1234.567,"#,##0.00")                                             -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =TEXT(1234
+HF-8         ok   =1E-10                                                                 -> {"t": "n", "v": 1e-10}
+HF-8         FAIL =NORM.S.INV(1E-3)                                                      -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =NORM.S.IN
+HF-9         FAIL =EFFECT(0,12)                                                          -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =EFFECT(0,
+JSTAT-1      FAIL =NORM.S.INV(1e-20)                                                     -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =NORM.S.IN
+JSTAT-1      FAIL =ERF(1e-300)                                                           -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =ERF(1e-30
+JSTAT-1      FAIL =CHISQ.DIST.RT(100,3)                                                  -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =CHISQ.DIS
+FJ-1         FAIL =NORMSDIST(-0.5)                                                       -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =NORMSDIST
+FJ-1         FAIL =CHIDIST(0.5,1)                                                        -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =CHIDIST(0
+FJ-1         FAIL =CHIINV(0.93,1)                                                        -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =CHIINV(0.
+FJ-1         FAIL =TINV(0.546449,60)                                                     -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =TINV(0.54
+FJ-1         FAIL =LOGNORMDIST(1,1,4)                                                    -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =LOGNORMDI
+FJ-2         FAIL =T.DIST(0.5,1,TRUE)                                                    -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =T.DIST(0.
+FJ-2         FAIL =T.DIST(0.5,1,FALSE)                                                   -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =T.DIST(0.
+FJ-3         FAIL =SUBSTITUTE("aaa","a","b",2)                                           -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =SUBSTITUT
+FJ-4         FAIL =VALUE(".5")                                                           -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =VALUE(\".
+FJ-5         FAIL =TEXT(42,"000000")                                                     -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =TEXT(42,\
+FJ-6         FAIL =DATE(108,1,2)                                                         -> {"t": "other", "v": "<DateTime 2008-01-02T00:00:00>"}
+FJ-7         ok   =MID("abc",1,0)                                                        -> {"t": "s", "v": ""}
+FJ-8         FAIL =UNICHAR(128512)                                                       -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =UNICHAR(1
+FJ-9         FAIL =NETWORKDAYS(DATE(2024,1,31),DATE(2024,1,1))                           -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =NETWORKDA
+FJ-10        FAIL =PROPER("HELLO.THERE")                                                 -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =PROPER(\"
+FJ-11        FAIL =HYPGEOMDIST(4,3,3,6)                                                  -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =HYPGEOMDI
+FJ-11        FAIL =PERMUT(-4,2)                                                          -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =PERMUT(-4
+FJ-11        FAIL =REPT("X",2.9)                                                         -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =REPT(\"X\
+FJ-12        FAIL =MIRR({100,200,-50,300,-200},5%,6%)                                    -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =MIRR({100
+FJ-13        FAIL =WEEKNUM(DATE(2012,3,9),11)                                            -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =WEEKNUM(D
+FJ-14        FAIL =YEARFRAC(DATE(2024,1,31),DATE(2024,2,29),4)                           -> {"t": "n", "v": 0.08333333333333333}
+FJ-15        FAIL =TBILLPRICE(DATE(1996,1,1),DATE(1996,2,1),5%)                          -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =TBILLPRIC
+FJ-16        FAIL =FIND("a","abc",0)                                                     -> {"t": "n", "v": 1.0}
+FFP-1        ok   =TRUNC(0.45,2)                                                         -> {"t": "n", "v": 0.45}
+FFP-1        ok   =TRUNC(1.45,2)                                                         -> {"t": "n", "v": 1.45}
+FFP-2        ok   =ROUNDUP(0.3,1)                                                        -> {"t": "n", "v": 0.3}
+FFP-3        FAIL =SEARCH("B","abc")                                                     -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =SEARCH(\"
+FFP-4        FAIL =EDATE(DATE(2024,1,31),1)                                              -> {"t": "other", "v": "<DateTime 2024-02-29T00:00:00>"}
+FFP-5        ok   =ISOWEEKNUM(DATE(2021,1,3))                                            -> {"t": "n", "v": 53.0}
+FFP-6        FAIL =REPT("X",2.9)                                                         -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =REPT(\"X\
+FFP-7        ok   =MID("abc",1,0)                                                        -> {"t": "s", "v": ""}
+FFP-8        FAIL =LEN(TRIM("H  I"))                                                     -> {"t": "n", "v": 4.0}
+FFP-9        FAIL =WEEKNUM(DATE(2012,3,9),11)                                            -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =WEEKNUM(D
+FFP-10       FAIL =UNICHAR(128512)                                                       -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =UNICHAR(1
+FM-1         FAIL =MROUND(2.5,1)                                                         -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =MROUND(2.
+FM-1         FAIL =MROUND(-2.5,-1)                                                       -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =MROUND(-2
+FM-2         ok   =1+01                                                                  -> {"t": "n", "v": 2.0}
+FM-2         FAIL =DATE(2005,01,01)                                                      -> {"t": "other", "v": "<DateTime 2005-01-01T00:00:00>"}
+FM-3         FAIL =SEARCH("m?r","Profit Margin")                                         -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =SEARCH(\"
+FM-3         FAIL =SEARCH("p*t","Profit Margin")                                         -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =SEARCH(\"
+FM-4         FAIL =TEXT(2.5,"0")                                                         -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =TEXT(2.5,
+FM-4         FAIL =TEXT(1234.5,"#,##0")                                                  -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =TEXT(1234
+FM-5         FAIL =TRIM("a   b")                                                         -> {"t": "s", "v": "a   b"}
+FM-6         FAIL =SUBSTITUTE("abc","","x")                                              -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =SUBSTITUT
+FM-7         FAIL =VALUE("$1,000")                                                       -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =VALUE(\"$
+FM-7         FAIL =VALUE("50%")                                                          -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =VALUE(\"5
+FM-8         FAIL =DATEVALUE("2023-02-29")                                               -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =DATEVALUE
+FM-9         FAIL =UNICHAR(55296)                                                        -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =UNICHAR(5
+FM-10        FAIL =FV(1E-15,360,-100)                                                    -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =FV(1E-15,
+FM-10        FAIL =PMT(1E-15,360,100000)                                                 -> {"t": "n", "v": -250.19997929846093}
+PC-1         ok   =TRIM(" HI ")                                                          -> {"t": "s", "v": "HI"}
+PC-2         ok   =WEEKDAY(DATE(2008,2,14),2)                                            -> {"t": "n", "v": 4.0}
+PC-3         FAIL =EDATE(DATE(2024,1,31),1)                                              -> {"t": "other", "v": "<DateTime 2024-02-29T00:00:00>"}
+PC-4         FAIL =DATE(2024.9,1.9,1.9)                                                  -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =DATE(2024
+PC-5         FAIL =ERF(0,1)                                                              -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =ERF(0,1):
+PC-6         FAIL =TEXT(2.5,"0")                                                         -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =TEXT(2.5,
+PC-6         FAIL =TEXT(1234.5,"#,##0")                                                  -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =TEXT(1234
+PC-7         ok   =ISERROR("#DIV/0!")                                                    -> {"t": "b", "v": false}
+PC-8         FAIL =1E+308*10                                                             -> {"t": "n", "v": "inf"}
+XL-1     OWN FAIL =PMT(0.08/12,10,10000,0,1)                                             -> {"t": "n", "v": -1037.0320893591636}
+XL-2     OWN FAIL =REPLACE("123456789",5,0,"Q")                                          -> {"t": "s", "v": "Q1Q2Q3Q4Q5Q6Q7Q8Q9Q"}
+XL-3     OWN FAIL =DATE(9999,12,31)                                                      -> {"t": "e", "v": "#NUM!", "class": "NumExcelError"}
+XL-4     OWN FAIL =RIGHT("Hello",0)                                                      -> {"t": "s", "v": "Hello"}
+XL-5     OWN FAIL =FIND("a","abc",0)                                                     -> {"t": "n", "v": 1.0}
+XL-6     OWN FAIL =SUM(C1:C3)                                                            -> {"t": "n", "v": 2.5}
+XL-7     OWN FAIL =XIRR(A1:A2,B1:B2)                                                     -> {"t": "n", "v": 0.10011}
+XL-8     OWN FAIL =MAX(NA())                                                             -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =MAX(NA())
+XL-8     OWN FAIL =NPV(-1,1,2)                                                           -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =NPV(-1,1,
+XL-9     OWN FAIL =WEEKDAY(DATE(1900,1,1))                                               -> {"t": "e", "v": "#NUM!", "class": "NumExcelError"}
+XL-10    OWN FAIL =LEN(TRIM("H  I"))                                                     -> {"t": "n", "v": 4.0}
+SC-1         FAIL =SUBSTITUTE("abc","","x")                                              -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =SUBSTITUT
+SC-2         ok   =IRR(A1:A5)                                                            -> {"t": "n", "v": 0.10000000000000009}
+SC-3         ok   =ROUND(-2.5,0)                                                         -> {"t": "n", "v": -3.0}
+SC-3         ok   =ROUND(-1.25,1)                                                        -> {"t": "n", "v": -1.3}
+SC-4         FAIL =DATE(2024,25,1)                                                       -> {"t": "other", "v": "<DateTime 2026-01-01T00:00:00>"}
+SC-5         FAIL =RIGHT("Hello",0)                                                      -> {"t": "s", "v": "Hello"}
+SC-6         FAIL =PROPER("HELLO THERE")                                                 -> {"t": "raises", "v": "RuntimeError: Problem evaluating cell Sheet1!Z100 formula =PROPER(\"
+SC-7         ok   =ROUNDUP(4.0000000001,0)                                               -> {"t": "n", "v": 5.0}
+SC-7         ok   =ROUNDDOWN(1.9999999999,0)                                             -> {"t": "n", "v": 1.0}

@@ -1,0 +1,3050 @@
+{
+"issues|ironcalc/IronCalc|STDEV precision": [],
+"prs|ironcalc/IronCalc|STDEV precision": [],
+"issues|ironcalc/IronCalc|VAR cancellation": [],
+"prs|ironcalc/IronCalc|VAR cancellation": [],
+"issues|ironcalc/IronCalc|STDEV #NUM!": [],
+"prs|ironcalc/IronCalc|STDEV #NUM!": [],
+"issues|ironcalc/IronCalc|variance": [],
+"prs|ironcalc/IronCalc|variance": [
+{
+"createdAt": "2026-10-05T06:01:09Z",
+"number": 1477,
+"state": "open",
+"title": "Collab 1/3: Introduce Position trait with Ordinal addressing",
+"url": "https://github.com/ironcalc/IronCalc/pull/1477"
+},
+{
+"createdAt": "2026-09-09T09:12:39Z",
+"number": 1420,
+"state": "merged",
+"title": "UPDATE: Fixes to the general evaluation algorithm",
+"url": "https://github.com/ironcalc/IronCalc/pull/1420"
+},
+{
+"createdAt": "2025-11-25T22:46:54Z",
+"number": 590,
+"state": "merged",
+"title": "UPDATE: Implement FTEST function",
+"url": "https://github.com/ironcalc/IronCalc/pull/590"
+},
+{
+"createdAt": "2025-11-16T23:09:40Z",
+"number": 556,
+"state": "merged",
+"title": "UPDATE: Adds the rest of the DATABASE functions",
+"url": "https://github.com/ironcalc/IronCalc/pull/556"
+},
+{
+"createdAt": "2025-11-24T20:29:09Z",
+"number": 582,
+"state": "merged",
+"title": "UPDATE: Adds 56 functions in the Statistical section",
+"url": "https://github.com/ironcalc/IronCalc/pull/582"
+}
+],
+"issues|ironcalc/IronCalc|TEXT rounding": [],
+"prs|ironcalc/IronCalc|TEXT rounding": [
+{
+"createdAt": "2026-11-03T10:36:21Z",
+"number": 1678,
+"state": "open",
+"title": "fix(number format): scientific formats follow Excel mantissa rounding and exponents",
+"url": "https://github.com/ironcalc/IronCalc/pull/1678"
+},
+{
+"createdAt": "2026-11-14T00:40:23Z",
+"number": 1754,
+"state": "open",
+"title": "FIX: Number formats round half away from zero, as Excel does",
+"url": "https://github.com/ironcalc/IronCalc/pull/1754"
+},
+{
+"createdAt": "2026-11-14T00:40:26Z",
+"number": 1755,
+"state": "merged",
+"title": "FIX: Times show their nearest second, as Excel does",
+"url": "https://github.com/ironcalc/IronCalc/pull/1755"
+}
+],
+"issues|ironcalc/IronCalc|format rounding half": [
+{
+"createdAt": "2026-12-08T17:47:34Z",
+"number": 1885,
+"state": "open",
+"title": "TEXT(1234.5,\"#,##0\") returns 1,234; Excel returns 1,235",
+"url": "https://github.com/ironcalc/IronCalc/issues/1885"
+}
+],
+"prs|ironcalc/IronCalc|format rounding half": [
+{
+"createdAt": "2026-11-14T00:40:23Z",
+"number": 1754,
+"state": "open",
+"title": "FIX: Number formats round half away from zero, as Excel does",
+"url": "https://github.com/ironcalc/IronCalc/pull/1754"
+}
+],
+"issues|ironcalc/IronCalc|number format round": [
+{
+"createdAt": "2026-12-08T17:47:34Z",
+"number": 1885,
+"state": "open",
+"title": "TEXT(1234.5,\"#,##0\") returns 1,234; Excel returns 1,235",
+"url": "https://github.com/ironcalc/IronCalc/issues/1885"
+}
+],
+"prs|ironcalc/IronCalc|number format round": [
+{
+"createdAt": "2026-11-09T20:35:41Z",
+"number": 1697,
+"state": "open",
+"title": "FIX: number formats round displayed numbers like Excel",
+"url": "https://github.com/ironcalc/IronCalc/pull/1697"
+},
+{
+"createdAt": "2026-11-14T00:40:23Z",
+"number": 1754,
+"state": "open",
+"title": "FIX: Number formats round half away from zero, as Excel does",
+"url": "https://github.com/ironcalc/IronCalc/pull/1754"
+},
+{
+"createdAt": "2026-11-06T01:21:36Z",
+"number": 1690,
+"state": "open",
+"title": "fix: number formats round the time to the displayed unit before splitting",
+"url": "https://github.com/ironcalc/IronCalc/pull/1690"
+},
+{
+"createdAt": "2026-10-31T18:02:46Z",
+"number": 1666,
+"state": "closed",
+"title": "Feature/japanese support",
+"url": "https://github.com/ironcalc/IronCalc/pull/1666"
+}
+],
+"issues|ironcalc/IronCalc|STDEVA": [
+{
+"createdAt": "2026-03-02T00:40:33Z",
+"number": 774,
+"state": "open",
+"title": "Add testing for all Statistical functions",
+"url": "https://github.com/ironcalc/IronCalc/issues/774"
+},
+{
+"createdAt": "2024-04-27T09:43:49Z",
+"number": 55,
+"state": "open",
+"title": "Functions: Statistical",
+"url": "https://github.com/ironcalc/IronCalc/issues/55"
+}
+],
+"prs|ironcalc/IronCalc|STDEVA": [],
+"issues|ironcalc/IronCalc|STDEVPA": [
+{
+"createdAt": "2026-03-02T00:40:33Z",
+"number": 774,
+"state": "open",
+"title": "Add testing for all Statistical functions",
+"url": "https://github.com/ironcalc/IronCalc/issues/774"
+},
+{
+"createdAt": "2024-04-27T09:43:49Z",
+"number": 55,
+"state": "open",
+"title": "Functions: Statistical",
+"url": "https://github.com/ironcalc/IronCalc/issues/55"
+}
+],
+"prs|ironcalc/IronCalc|STDEVPA": [],
+"issues|ironcalc/IronCalc|MAXA": [
+{
+"createdAt": "2026-03-02T00:40:33Z",
+"number": 774,
+"state": "open",
+"title": "Add testing for all Statistical functions",
+"url": "https://github.com/ironcalc/IronCalc/issues/774"
+},
+{
+"createdAt": "2024-04-27T09:43:49Z",
+"number": 55,
+"state": "open",
+"title": "Functions: Statistical",
+"url": "https://github.com/ironcalc/IronCalc/issues/55"
+}
+],
+"prs|ironcalc/IronCalc|MAXA": [
+{
+"createdAt": "2026-11-14T00:40:21Z",
+"number": 1753,
+"state": "open",
+"title": "UPDATE: Whole-column ranges read only as far as the used area",
+"url": "https://github.com/ironcalc/IronCalc/pull/1753"
+},
+{
+"createdAt": "2026-05-19T12:29:51Z",
+"number": 976,
+"state": "merged",
+"title": "UPDATE: Arrange Test files in folders",
+"url": "https://github.com/ironcalc/IronCalc/pull/976"
+},
+{
+"createdAt": "2025-11-28T18:13:15Z",
+"number": 608,
+"state": "merged",
+"title": "UPDATE: Adds 12 more statistical functions:",
+"url": "https://github.com/ironcalc/IronCalc/pull/608"
+}
+],
+"issues|ironcalc/IronCalc|MINA": [
+{
+"createdAt": "2026-03-02T00:40:33Z",
+"number": 774,
+"state": "open",
+"title": "Add testing for all Statistical functions",
+"url": "https://github.com/ironcalc/IronCalc/issues/774"
+},
+{
+"createdAt": "2024-04-27T09:43:49Z",
+"number": 55,
+"state": "open",
+"title": "Functions: Statistical",
+"url": "https://github.com/ironcalc/IronCalc/issues/55"
+}
+],
+"prs|ironcalc/IronCalc|MINA": [
+{
+"createdAt": "2026-11-14T00:40:21Z",
+"number": 1753,
+"state": "open",
+"title": "UPDATE: Whole-column ranges read only as far as the used area",
+"url": "https://github.com/ironcalc/IronCalc/pull/1753"
+},
+{
+"createdAt": "2026-05-19T12:29:51Z",
+"number": 976,
+"state": "merged",
+"title": "UPDATE: Arrange Test files in folders",
+"url": "https://github.com/ironcalc/IronCalc/pull/976"
+},
+{
+"createdAt": "2026-01-13T17:17:32Z",
+"number": 688,
+"state": "merged",
+"title": "docs: status fix for implemented functions",
+"url": "https://github.com/ironcalc/IronCalc/pull/688"
+},
+{
+"createdAt": "2025-11-28T18:13:15Z",
+"number": 608,
+"state": "merged",
+"title": "UPDATE: Adds 12 more statistical functions:",
+"url": "https://github.com/ironcalc/IronCalc/pull/608"
+}
+],
+"issues|ironcalc/IronCalc|TTEST": [],
+"prs|ironcalc/IronCalc|TTEST": [
+{
+"createdAt": "2026-11-14T00:40:21Z",
+"number": 1753,
+"state": "open",
+"title": "UPDATE: Whole-column ranges read only as far as the used area",
+"url": "https://github.com/ironcalc/IronCalc/pull/1753"
+},
+{
+"createdAt": "2026-05-30T12:04:17Z",
+"number": 1074,
+"state": "merged",
+"title": "UPDATE: 37 compatibility functions added.",
+"url": "https://github.com/ironcalc/IronCalc/pull/1074"
+},
+{
+"createdAt": "2026-05-24T11:15:38Z",
+"number": 1031,
+"state": "merged",
+"title": "Feature/nicolas 19 statistical functions",
+"url": "https://github.com/ironcalc/IronCalc/pull/1031"
+}
+],
+"issues|ironcalc/IronCalc|T.TEST": [
+{
+"createdAt": "2026-03-02T00:40:33Z",
+"number": 774,
+"state": "open",
+"title": "Add testing for all Statistical functions",
+"url": "https://github.com/ironcalc/IronCalc/issues/774"
+},
+{
+"createdAt": "2024-04-27T09:43:49Z",
+"number": 55,
+"state": "open",
+"title": "Functions: Statistical",
+"url": "https://github.com/ironcalc/IronCalc/issues/55"
+}
+],
+"prs|ironcalc/IronCalc|T.TEST": [
+{
+"createdAt": "2026-11-14T00:40:21Z",
+"number": 1753,
+"state": "open",
+"title": "UPDATE: Whole-column ranges read only as far as the used area",
+"url": "https://github.com/ironcalc/IronCalc/pull/1753"
+},
+{
+"createdAt": "2026-11-29T21:23:08Z",
+"number": 1827,
+"state": "merged",
+"title": "FIX: CORREL, PEARSON, RSQ, SLOPE, INTERCEPT, STEYX and FORECAST lose digits far from zero",
+"url": "https://github.com/ironcalc/IronCalc/pull/1827"
+},
+{
+"createdAt": "2026-07-24T11:12:10Z",
+"number": 1289,
+"state": "merged",
+"title": "update[functions]: add missing arguments for `SEARCHB`, `SERIESSUM`, `STEYX` and `T` functions",
+"url": "https://github.com/ironcalc/IronCalc/pull/1289"
+},
+{
+"createdAt": "2025-11-24T20:29:09Z",
+"number": 582,
+"state": "merged",
+"title": "UPDATE: Adds 56 functions in the Statistical section",
+"url": "https://github.com/ironcalc/IronCalc/pull/582"
+}
+],
+"issues|ironcalc/IronCalc|FV precision": [],
+"prs|ironcalc/IronCalc|FV precision": [],
+"issues|ironcalc/IronCalc|PMT small rate": [],
+"prs|ironcalc/IronCalc|PMT small rate": [],
+"issues|ironcalc/IronCalc|financial precision": [],
+"prs|ironcalc/IronCalc|financial precision": [],
+"issues|ironcalc/IronCalc|T.INV precision": [],
+"prs|ironcalc/IronCalc|T.INV precision": [],
+"issues|ironcalc/IronCalc|T.DIST accuracy": [],
+"prs|ironcalc/IronCalc|T.DIST accuracy": [],
+"issues|ironcalc/IronCalc|CHISQ.INV accuracy": [],
+"prs|ironcalc/IronCalc|CHISQ.INV accuracy": [],
+"issues|ironcalc/IronCalc|UNICHAR": [
+{
+"createdAt": "2026-10-30T15:50:23Z",
+"number": 1662,
+"state": "open",
+"title": "CHAR function returns different values depending on the OS",
+"url": "https://github.com/ironcalc/IronCalc/issues/1662"
+},
+{
+"createdAt": "2026-03-02T00:45:14Z",
+"number": 775,
+"state": "open",
+"title": "Add testing for all Text functions",
+"url": "https://github.com/ironcalc/IronCalc/issues/775"
+},
+{
+"createdAt": "2024-04-27T09:50:06Z",
+"number": 56,
+"state": "open",
+"title": "Functions: TEXT",
+"url": "https://github.com/ironcalc/IronCalc/issues/56"
+},
+{
+"createdAt": "2026-10-30T16:01:19Z",
+"number": 1663,
+"state": "closed",
+"title": "`CHAR`: edge case failures with arrays and ranges",
+"url": "https://github.com/ironcalc/IronCalc/issues/1663"
+}
+],
+"prs|ironcalc/IronCalc|UNICHAR": [
+{
+"createdAt": "2026-10-30T16:28:33Z",
+"number": 1664,
+"state": "merged",
+"title": "UPDATE: Array support for CHAR, UNICHAR, CODE, UNICODE, TEXTJOIN and CONCAT",
+"url": "https://github.com/ironcalc/IronCalc/pull/1664"
+},
+{
+"createdAt": "2026-05-18T14:17:20Z",
+"number": 968,
+"state": "merged",
+"title": "UPDATE: Implemented basic TEXT functions (18)",
+"url": "https://github.com/ironcalc/IronCalc/pull/968"
+}
+],
+"issues|handsontable/hyperformula|INT negative": [],
+"prs|handsontable/hyperformula|INT negative": [],
+"issues|handsontable/hyperformula|INT function": [],
+"prs|handsontable/hyperformula|INT function": [],
+"issues|handsontable/hyperformula|EDATE": [
+{
+"createdAt": "2026-11-07T22:26:18Z",
+"number": 1880,
+"state": "open",
+"title": "[Bug]: EDATE and EOMONTH return #NUM! when months is not a whole number",
+"url": "https://github.com/handsontable/hyperformula/issues/1880"
+},
+{
+"createdAt": "2026-10-06T07:32:09Z",
+"number": 1793,
+"state": "open",
+"title": "numberToSimpleDate returns day 0 for 31 December of some years when leapYear1900 is true",
+"url": "https://github.com/handsontable/hyperformula/issues/1793"
+},
+{
+"createdAt": "2020-02-28T09:38:28Z",
+"number": 221,
+"state": "closed",
+"title": "Functions to be added after the initial release",
+"url": "https://github.com/handsontable/hyperformula/issues/221"
+},
+{
+"createdAt": "2022-10-21T08:50:18Z",
+"number": 1083,
+"state": "closed",
+"title": "EDATE and EOMONTH return NUMBER_DATE instead of NUMBER",
+"url": "https://github.com/handsontable/hyperformula/issues/1083"
+},
+{
+"createdAt": "2022-11-16T15:40:21Z",
+"number": 1101,
+"state": "closed",
+"title": "Document the differences in return value type for functions EDATE, EOMONTH, DATEVALUE, TIMEVALUE",
+"url": "https://github.com/handsontable/hyperformula/issues/1101"
+},
+{
+"createdAt": "2020-02-06T15:37:46Z",
+"number": 153,
+"state": "closed",
+"title": "Add Date and Time functions",
+"url": "https://github.com/handsontable/hyperformula/issues/153"
+},
+{
+"createdAt": "2019-11-16T11:39:13Z",
+"number": 14,
+"state": "closed",
+"title": "External functions for the initial release",
+"url": "https://github.com/handsontable/hyperformula/issues/14"
+}
+],
+"prs|handsontable/hyperformula|EDATE": [
+{
+"createdAt": "2026-09-29T10:17:43Z",
+"number": 1781,
+"state": "merged",
+"title": "Fix EDATE returning 28 February instead of 29 February in leap years",
+"url": "https://github.com/handsontable/hyperformula/pull/1781"
+},
+{
+"createdAt": "2026-10-15T07:55:49Z",
+"number": 1821,
+"state": "merged",
+"title": "Hotfix: serve the documentation at handsontable.com/docs/hyperformula/",
+"url": "https://github.com/handsontable/hyperformula/pull/1821"
+},
+{
+"createdAt": "2026-10-14T11:56:32Z",
+"number": 1810,
+"state": "closed",
+"title": "Serve the documentation at handsontable.com/docs/hyperformula/",
+"url": "https://github.com/handsontable/hyperformula/pull/1810"
+},
+{
+"createdAt": "2026-10-07T21:58:20Z",
+"number": 1799,
+"state": "merged",
+"title": "Add ACCRINTM, DISC, INTRATE, PRICEDISC, RECEIVED and YIELDDISC functions",
+"url": "https://github.com/handsontable/hyperformula/pull/1799"
+},
+{
+"createdAt": "2026-10-08T21:30:31Z",
+"number": 1802,
+"state": "merged",
+"title": "Add FORECAST.LINEAR, INTERCEPT, TREND, GROWTH and LOGEST functions",
+"url": "https://github.com/handsontable/hyperformula/pull/1802"
+},
+{
+"createdAt": "2026-07-30T11:03:06Z",
+"number": 1718,
+"state": "merged",
+"title": "Fix MAXPOOL and MEDIANPOOL throwing on non-tiling dimensions",
+"url": "https://github.com/handsontable/hyperformula/pull/1718"
+},
+{
+"createdAt": "2026-07-24T12:31:02Z",
+"number": 1716,
+"state": "merged",
+"title": "fix(format): support thousands grouping and format sections in numberFormat/TEXT (HF-287)",
+"url": "https://github.com/handsontable/hyperformula/pull/1716"
+},
+{
+"createdAt": "2022-11-22T10:51:31Z",
+"number": 1107,
+"state": "merged",
+"title": "Document the return types of functions EDATE, EOMONTH, DATEVALUE, TIMEVALUE",
+"url": "https://github.com/handsontable/hyperformula/pull/1107"
+},
+{
+"createdAt": "2022-06-21T15:44:24Z",
+"number": 1020,
+"state": "merged",
+"title": "Improve documentation of date/time functions",
+"url": "https://github.com/handsontable/hyperformula/pull/1020"
+},
+{
+"createdAt": "2020-08-06T10:45:03Z",
+"number": 483,
+"state": "merged",
+"title": "Pu/datefunctions",
+"url": "https://github.com/handsontable/hyperformula/pull/483"
+}
+],
+"issues|handsontable/hyperformula|EDATE leap year": [],
+"prs|handsontable/hyperformula|EDATE leap year": [
+{
+"createdAt": "2026-10-15T07:55:49Z",
+"number": 1821,
+"state": "merged",
+"title": "Hotfix: serve the documentation at handsontable.com/docs/hyperformula/",
+"url": "https://github.com/handsontable/hyperformula/pull/1821"
+},
+{
+"createdAt": "2026-09-29T10:17:43Z",
+"number": 1781,
+"state": "merged",
+"title": "Fix EDATE returning 28 February instead of 29 February in leap years",
+"url": "https://github.com/handsontable/hyperformula/pull/1781"
+},
+{
+"createdAt": "2026-10-14T11:56:32Z",
+"number": 1810,
+"state": "closed",
+"title": "Serve the documentation at handsontable.com/docs/hyperformula/",
+"url": "https://github.com/handsontable/hyperformula/pull/1810"
+}
+],
+"issues|handsontable/hyperformula|EDATE february": [],
+"prs|handsontable/hyperformula|EDATE february": [],
+"issues|handsontable/hyperformula|ISOWEEKNUM": [
+{
+"createdAt": "2026-11-08T08:39:10Z",
+"number": 1884,
+"state": "open",
+"title": "[Bug]: ISOWEEKNUM returns 53 for late-December dates that belong to week 1 of the next year",
+"url": "https://github.com/handsontable/hyperformula/issues/1884"
+},
+{
+"createdAt": "2026-11-08T06:55:39Z",
+"number": 1882,
+"state": "open",
+"title": "[Bug]: ISOWEEKNUM() returns 53 for late-December days that belong to week 1 of the next year",
+"url": "https://github.com/handsontable/hyperformula/issues/1882"
+},
+{
+"createdAt": "2019-12-04T23:01:24Z",
+"number": 62,
+"state": "open",
+"title": "ODFF 1.3 Medium Group Evaluator requirements",
+"url": "https://github.com/handsontable/hyperformula/issues/62"
+},
+{
+"createdAt": "2020-02-06T15:37:46Z",
+"number": 153,
+"state": "closed",
+"title": "Add Date and Time functions",
+"url": "https://github.com/handsontable/hyperformula/issues/153"
+}
+],
+"prs|handsontable/hyperformula|ISOWEEKNUM": [
+{
+"createdAt": "2020-08-06T10:45:03Z",
+"number": 483,
+"state": "merged",
+"title": "Pu/datefunctions",
+"url": "https://github.com/handsontable/hyperformula/pull/483"
+}
+],
+"issues|handsontable/hyperformula|WEEKNUM 21": [
+{
+"createdAt": "2019-11-17T15:57:00Z",
+"number": 21,
+"state": "closed",
+"title": "Create an issue and PR templates",
+"url": "https://github.com/handsontable/hyperformula/issues/21"
+}
+],
+"prs|handsontable/hyperformula|WEEKNUM 21": [],
+"issues|handsontable/hyperformula|week number": [],
+"prs|handsontable/hyperformula|week number": [],
+"issues|handsontable/hyperformula|FIND start": [],
+"prs|handsontable/hyperformula|FIND start": [],
+"issues|handsontable/hyperformula|ROUND non-integer digits": [],
+"prs|handsontable/hyperformula|ROUND non-integer digits": [],
+"issues|handsontable/hyperformula|EOMONTH decimal": [],
+"prs|handsontable/hyperformula|EOMONTH decimal": [],
+"issues|handsontable/hyperformula|truncate argument": [],
+"prs|handsontable/hyperformula|truncate argument": [],
+"issues|handsontable/hyperformula|NORMSDIST": [
+{
+"createdAt": "2019-12-04T23:01:24Z",
+"number": 62,
+"state": "open",
+"title": "ODFF 1.3 Medium Group Evaluator requirements",
+"url": "https://github.com/handsontable/hyperformula/issues/62"
+},
+{
+"createdAt": "2021-06-07T18:47:42Z",
+"number": 692,
+"state": "closed",
+"title": "NORMSDIST not working",
+"url": "https://github.com/handsontable/hyperformula/issues/692"
+},
+{
+"createdAt": "2021-02-05T20:31:19Z",
+"number": 603,
+"state": "closed",
+"title": "Brief summary of differences between HyperFormula and Google Sheets and Excel",
+"url": "https://github.com/handsontable/hyperformula/issues/603"
+},
+{
+"createdAt": "2020-02-06T15:35:25Z",
+"number": 152,
+"state": "closed",
+"title": "Add Compatibility functions",
+"url": "https://github.com/handsontable/hyperformula/issues/152"
+}
+],
+"prs|handsontable/hyperformula|NORMSDIST": [
+{
+"createdAt": "2026-06-09T14:18:08Z",
+"number": 1692,
+"state": "merged",
+"title": "Function metadata API: getAvailableFunctions / getFunctionDetails (HF-249)",
+"url": "https://github.com/handsontable/hyperformula/pull/1692"
+},
+{
+"createdAt": "2020-11-05T16:46:56Z",
+"number": 564,
+"state": "merged",
+"title": "statistical functions",
+"url": "https://github.com/handsontable/hyperformula/pull/564"
+}
+],
+"issues|handsontable/hyperformula|LOGNORMDIST": [
+{
+"createdAt": "2019-12-04T23:01:24Z",
+"number": 62,
+"state": "open",
+"title": "ODFF 1.3 Medium Group Evaluator requirements",
+"url": "https://github.com/handsontable/hyperformula/issues/62"
+},
+{
+"createdAt": "2020-02-06T15:35:25Z",
+"number": 152,
+"state": "closed",
+"title": "Add Compatibility functions",
+"url": "https://github.com/handsontable/hyperformula/issues/152"
+}
+],
+"prs|handsontable/hyperformula|LOGNORMDIST": [
+{
+"createdAt": "2020-11-05T16:46:56Z",
+"number": 564,
+"state": "merged",
+"title": "statistical functions",
+"url": "https://github.com/handsontable/hyperformula/pull/564"
+}
+],
+"issues|handsontable/hyperformula|HYPGEOMDIST": [
+{
+"createdAt": "2019-12-04T23:01:24Z",
+"number": 62,
+"state": "open",
+"title": "ODFF 1.3 Medium Group Evaluator requirements",
+"url": "https://github.com/handsontable/hyperformula/issues/62"
+},
+{
+"createdAt": "2020-02-06T15:35:25Z",
+"number": 152,
+"state": "closed",
+"title": "Add Compatibility functions",
+"url": "https://github.com/handsontable/hyperformula/issues/152"
+}
+],
+"prs|handsontable/hyperformula|HYPGEOMDIST": [
+{
+"createdAt": "2020-11-05T16:46:56Z",
+"number": 564,
+"state": "merged",
+"title": "statistical functions",
+"url": "https://github.com/handsontable/hyperformula/pull/564"
+}
+],
+"issues|handsontable/hyperformula|BETADIST": [
+{
+"createdAt": "2019-12-04T23:01:24Z",
+"number": 62,
+"state": "open",
+"title": "ODFF 1.3 Medium Group Evaluator requirements",
+"url": "https://github.com/handsontable/hyperformula/issues/62"
+},
+{
+"createdAt": "2020-02-06T15:35:25Z",
+"number": 152,
+"state": "closed",
+"title": "Add Compatibility functions",
+"url": "https://github.com/handsontable/hyperformula/issues/152"
+},
+{
+"createdAt": "2019-11-16T11:39:13Z",
+"number": 14,
+"state": "closed",
+"title": "External functions for the initial release",
+"url": "https://github.com/handsontable/hyperformula/issues/14"
+}
+],
+"prs|handsontable/hyperformula|BETADIST": [
+{
+"createdAt": "2020-10-23T22:30:27Z",
+"number": 554,
+"state": "merged",
+"title": "statistical functions",
+"url": "https://github.com/handsontable/hyperformula/pull/554"
+}
+],
+"issues|handsontable/hyperformula|SUBSTITUTE empty": [],
+"prs|handsontable/hyperformula|SUBSTITUTE empty": [],
+"issues|handsontable/hyperformula|TEXT format thousands": [],
+"prs|handsontable/hyperformula|TEXT format thousands": [],
+"issues|handsontable/hyperformula|TEXT function format": [],
+"prs|handsontable/hyperformula|TEXT function format": [
+{
+"createdAt": "2026-07-22T16:00:19Z",
+"number": 1714,
+"state": "open",
+"title": "feat(config): add arrayFunctionResultOverwritesData opt-in overwrite flag (HF-305)",
+"url": "https://github.com/handsontable/hyperformula/pull/1714"
+},
+{
+"createdAt": "2026-07-24T12:31:02Z",
+"number": 1716,
+"state": "merged",
+"title": "fix(format): support thousands grouping and format sections in numberFormat/TEXT (HF-287)",
+"url": "https://github.com/handsontable/hyperformula/pull/1716"
+},
+{
+"createdAt": "2026-04-29T04:08:20Z",
+"number": 1665,
+"state": "merged",
+"title": "HF-24: add stringifyCurrency config callback for TEXT",
+"url": "https://github.com/handsontable/hyperformula/pull/1665"
+}
+],
+"issues|handsontable/hyperformula|scientific notation": [
+{
+"createdAt": "2020-11-27T15:58:26Z",
+"number": 579,
+"state": "closed",
+"title": "scientific notation",
+"url": "https://github.com/handsontable/hyperformula/issues/579"
+}
+],
+"prs|handsontable/hyperformula|scientific notation": [
+{
+"createdAt": "2026-11-30T13:46:04Z",
+"number": 1936,
+"state": "merged",
+"title": "Docs: shorten the TEXT changelog entry so it doesn't overclaim Excel parity (HF-287)",
+"url": "https://github.com/handsontable/hyperformula/pull/1936"
+},
+{
+"createdAt": "2026-10-15T06:05:10Z",
+"number": 1817,
+"state": "open",
+"title": "Add MUNIT, MDETERM and MINVERSE functions (HF-401, HF-399, HF-400)",
+"url": "https://github.com/handsontable/hyperformula/pull/1817"
+},
+{
+"createdAt": "2026-10-22T02:11:11Z",
+"number": 1835,
+"state": "merged",
+"title": "Accept number literals with an uppercase exponent (HF-553)",
+"url": "https://github.com/handsontable/hyperformula/pull/1835"
+},
+{
+"createdAt": "2026-10-15T01:08:50Z",
+"number": 1816,
+"state": "merged",
+"title": "Add CONCAT and VALUETOTEXT functions (HF-464, HF-462)",
+"url": "https://github.com/handsontable/hyperformula/pull/1816"
+},
+{
+"createdAt": "2026-09-17T21:51:09Z",
+"number": 1776,
+"state": "merged",
+"title": "fix(HF-162): scale TEXT percentage formats before rounding",
+"url": "https://github.com/handsontable/hyperformula/pull/1776"
+},
+{
+"createdAt": "2026-07-24T12:31:02Z",
+"number": 1716,
+"state": "merged",
+"title": "fix(format): support thousands grouping and format sections in numberFormat/TEXT (HF-287)",
+"url": "https://github.com/handsontable/hyperformula/pull/1716"
+},
+{
+"createdAt": "2026-01-13T10:35:10Z",
+"number": 1605,
+"state": "merged",
+"title": " Implement VALUE function",
+"url": "https://github.com/handsontable/hyperformula/pull/1605"
+},
+{
+"createdAt": "2020-11-27T15:52:32Z",
+"number": 578,
+"state": "merged",
+"title": "number literals",
+"url": "https://github.com/handsontable/hyperformula/pull/578"
+}
+],
+"issues|handsontable/hyperformula|exponent parse": [],
+"prs|handsontable/hyperformula|exponent parse": [],
+"issues|handsontable/hyperformula|1E": [
+{
+"createdAt": "2019-12-04T11:21:40Z",
+"number": 58,
+"state": "open",
+"title": "Global settings",
+"url": "https://github.com/handsontable/hyperformula/issues/58"
+},
+{
+"createdAt": "2025-11-04T12:23:21Z",
+"number": 1571,
+"state": "closed",
+"title": "[Bug]: Precision rounding diference between HF and Excel",
+"url": "https://github.com/handsontable/hyperformula/issues/1571"
+},
+{
+"createdAt": "2021-09-25T07:59:45Z",
+"number": 822,
+"state": "closed",
+"title": "Export default config",
+"url": "https://github.com/handsontable/hyperformula/issues/822"
+},
+{
+"createdAt": "2021-06-05T09:29:44Z",
+"number": 686,
+"state": "closed",
+"title": "Percent/Currency value types are incorrect",
+"url": "https://github.com/handsontable/hyperformula/issues/686"
+},
+{
+"createdAt": "2021-02-05T20:31:19Z",
+"number": 603,
+"state": "closed",
+"title": "Brief summary of differences between HyperFormula and Google Sheets and Excel",
+"url": "https://github.com/handsontable/hyperformula/issues/603"
+},
+{
+"createdAt": "2020-11-27T15:58:26Z",
+"number": 579,
+"state": "closed",
+"title": "scientific notation",
+"url": "https://github.com/handsontable/hyperformula/issues/579"
+}
+],
+"prs|handsontable/hyperformula|1E": [
+{
+"createdAt": "2026-10-22T10:25:00Z",
+"number": 1837,
+"state": "open",
+"title": "Round exported values below about 1e-298 instead of returning NaN (HF-555)",
+"url": "https://github.com/handsontable/hyperformula/pull/1837"
+},
+{
+"createdAt": "2026-10-06T08:59:26Z",
+"number": 1795,
+"state": "open",
+"title": "Fix the accuracy of ERF and ERFC near zero and for large arguments (HF-482)",
+"url": "https://github.com/handsontable/hyperformula/pull/1795"
+},
+{
+"createdAt": "2026-10-15T06:05:10Z",
+"number": 1817,
+"state": "open",
+"title": "Add MUNIT, MDETERM and MINVERSE functions (HF-401, HF-399, HF-400)",
+"url": "https://github.com/handsontable/hyperformula/pull/1817"
+},
+{
+"createdAt": "2026-10-22T02:11:11Z",
+"number": 1835,
+"state": "merged",
+"title": "Accept number literals with an uppercase exponent (HF-553)",
+"url": "https://github.com/handsontable/hyperformula/pull/1835"
+},
+{
+"createdAt": "2026-10-05T15:42:54Z",
+"number": 1789,
+"state": "merged",
+"title": "Add ERF.PRECISE function (HF-482)",
+"url": "https://github.com/handsontable/hyperformula/pull/1789"
+},
+{
+"createdAt": "2026-10-28T02:05:33Z",
+"number": 1851,
+"state": "merged",
+"title": "Add YIELD, ODDFYIELD and ODDLYIELD functions",
+"url": "https://github.com/handsontable/hyperformula/pull/1851"
+},
+{
+"createdAt": "2026-10-05T16:26:42Z",
+"number": 1790,
+"state": "merged",
+"title": "Add PERMUT, PERMUTATIONA and BINOM.DIST.RANGE functions (HF-429, HF-430, HF-431)",
+"url": "https://github.com/handsontable/hyperformula/pull/1790"
+},
+{
+"createdAt": "2026-10-15T01:08:50Z",
+"number": 1816,
+"state": "merged",
+"title": "Add CONCAT and VALUETOTEXT functions (HF-464, HF-462)",
+"url": "https://github.com/handsontable/hyperformula/pull/1816"
+},
+{
+"createdAt": "2026-10-15T07:25:20Z",
+"number": 1818,
+"state": "merged",
+"title": "Add PERCENTRANK.INC, MODE.MULT, FREQUENCY and PROB functions (HF-421, HF-424, HF-425, HF-428)",
+"url": "https://github.com/handsontable/hyperformula/pull/1818"
+},
+{
+"createdAt": "2026-10-08T03:15:10Z",
+"number": 1800,
+"state": "merged",
+"title": "Add KURT, MODE.SNGL, PERCENTRANK.EXC and TRIMMEAN functions (HF-427, HF-423, HF-422, HF-426)",
+"url": "https://github.com/handsontable/hyperformula/pull/1800"
+},
+{
+"createdAt": "2026-10-05T14:46:16Z",
+"number": 1788,
+"state": "merged",
+"title": "Add GESTEP function (HF-481)",
+"url": "https://github.com/handsontable/hyperformula/pull/1788"
+},
+{
+"createdAt": "2026-09-17T21:51:09Z",
+"number": 1776,
+"state": "merged",
+"title": "fix(HF-162): scale TEXT percentage formats before rounding",
+"url": "https://github.com/handsontable/hyperformula/pull/1776"
+},
+{
+"createdAt": "2026-09-30T12:39:54Z",
+"number": 1784,
+"state": "merged",
+"title": "Fix precision loss in variance, standard deviation and related statistics (HF-491)",
+"url": "https://github.com/handsontable/hyperformula/pull/1784"
+},
+{
+"createdAt": "2026-10-27T19:07:33Z",
+"number": 1848,
+"state": "merged",
+"title": "Add PRICE and DURATION functions",
+"url": "https://github.com/handsontable/hyperformula/pull/1848"
+},
+{
+"createdAt": "2026-07-24T12:31:02Z",
+"number": 1716,
+"state": "merged",
+"title": "fix(format): support thousands grouping and format sections in numberFormat/TEXT (HF-287)",
+"url": "https://github.com/handsontable/hyperformula/pull/1716"
+},
+{
+"createdAt": "2026-10-08T21:30:31Z",
+"number": 1802,
+"state": "merged",
+"title": "Add FORECAST.LINEAR, INTERCEPT, TREND, GROWTH and LOGEST functions",
+"url": "https://github.com/handsontable/hyperformula/pull/1802"
+},
+{
+"createdAt": "2026-10-06T04:34:25Z",
+"number": 1792,
+"state": "merged",
+"title": "Add TEXTBEFORE, TEXTAFTER and TEXTSPLIT functions (HF-465, HF-466, HF-467)",
+"url": "https://github.com/handsontable/hyperformula/pull/1792"
+},
+{
+"createdAt": "2026-10-07T03:54:13Z",
+"number": 1798,
+"state": "merged",
+"title": "Compute DEVSQ, COVARIANCE, SLOPE, STEYX and the D-variance functions in double-double (HF-491)",
+"url": "https://github.com/handsontable/hyperformula/pull/1798"
+},
+{
+"createdAt": "2026-08-27T16:50:05Z",
+"number": 1752,
+"state": "merged",
+"title": "Fix MOD to return the remainder with the sign of the divisor (HF-357)",
+"url": "https://github.com/handsontable/hyperformula/pull/1752"
+},
+{
+"createdAt": "2026-07-07T10:34:23Z",
+"number": 1701,
+"state": "merged",
+"title": "Add function XIRR",
+"url": "https://github.com/handsontable/hyperformula/pull/1701"
+},
+{
+"createdAt": "2026-03-26T15:13:40Z",
+"number": 1643,
+"state": "closed",
+"title": "feat: convergence detection for circular dependency iteration",
+"url": "https://github.com/handsontable/hyperformula/pull/1643"
+},
+{
+"createdAt": "2022-04-15T11:10:27Z",
+"number": 967,
+"state": "merged",
+"title": "Improve documentation about the FILTER function",
+"url": "https://github.com/handsontable/hyperformula/pull/967"
+},
+{
+"createdAt": "2022-03-10T11:04:30Z",
+"number": 933,
+"state": "merged",
+"title": "Improve convergence of the RATE function",
+"url": "https://github.com/handsontable/hyperformula/pull/933"
+},
+{
+"createdAt": "2022-04-12T10:38:16Z",
+"number": 962,
+"state": "merged",
+"title": "Docs: Adding HyperFormula 2.0.0 docs",
+"url": "https://github.com/handsontable/hyperformula/pull/962"
+},
+{
+"createdAt": "2020-11-27T15:52:32Z",
+"number": 578,
+"state": "merged",
+"title": "number literals",
+"url": "https://github.com/handsontable/hyperformula/pull/578"
+}
+],
+"issues|handsontable/hyperformula|EFFECT": [
+{
+"createdAt": "2019-12-04T23:01:24Z",
+"number": 62,
+"state": "open",
+"title": "ODFF 1.3 Medium Group Evaluator requirements",
+"url": "https://github.com/handsontable/hyperformula/issues/62"
+},
+{
+"createdAt": "2020-02-28T09:38:28Z",
+"number": 221,
+"state": "closed",
+"title": "Functions to be added after the initial release",
+"url": "https://github.com/handsontable/hyperformula/issues/221"
+},
+{
+"createdAt": "2019-11-16T11:39:13Z",
+"number": 14,
+"state": "closed",
+"title": "External functions for the initial release",
+"url": "https://github.com/handsontable/hyperformula/issues/14"
+},
+{
+"createdAt": "2020-02-06T15:43:11Z",
+"number": 155,
+"state": "closed",
+"title": "Add Financial functions",
+"url": "https://github.com/handsontable/hyperformula/issues/155"
+},
+{
+"createdAt": "2020-02-25T22:58:11Z",
+"number": 209,
+"state": "closed",
+"title": "Undo-redo support",
+"url": "https://github.com/handsontable/hyperformula/issues/209"
+},
+{
+"createdAt": "2020-01-22T09:02:13Z",
+"number": 117,
+"state": "closed",
+"title": "There is no way to update config after engine initialization",
+"url": "https://github.com/handsontable/hyperformula/issues/117"
+}
+],
+"prs|handsontable/hyperformula|EFFECT": [
+{
+"createdAt": "2026-10-30T06:07:21Z",
+"number": 1866,
+"state": "open",
+"title": "HF-150 (alternative): run the performance measurements only when the engine or its dependencies change",
+"url": "https://github.com/handsontable/hyperformula/pull/1866"
+},
+{
+"createdAt": "2026-10-11T23:16:37Z",
+"number": 1805,
+"state": "open",
+"title": "HF-150: alternate base and head runs in the performance workflow",
+"url": "https://github.com/handsontable/hyperformula/pull/1805"
+},
+{
+"createdAt": "2026-12-02T10:06:59Z",
+"number": 1947,
+"state": "open",
+"title": "Build(deps-dev): Bump webpack from 4.47.0 to 5.113.0",
+"url": "https://github.com/handsontable/hyperformula/pull/1947"
+},
+{
+"createdAt": "2026-12-07T07:05:27Z",
+"number": 1957,
+"state": "merged",
+"title": "HF-508: Point Dependabot at develop, cover docs/, add a 10-day cooldown",
+"url": "https://github.com/handsontable/hyperformula/pull/1957"
+},
+{
+"createdAt": "2026-11-30T13:47:33Z",
+"number": 1938,
+"state": "merged",
+"title": "Remove a ticket ID from a binary search comment",
+"url": "https://github.com/handsontable/hyperformula/pull/1938"
+},
+{
+"createdAt": "2026-06-15T14:17:42Z",
+"number": 1694,
+"state": "open",
+"title": "Bump NPM version and configure it to be more secure against supply chain attacks",
+"url": "https://github.com/handsontable/hyperformula/pull/1694"
+},
+{
+"createdAt": "2026-11-16T13:56:34Z",
+"number": 1900,
+"state": "merged",
+"title": "Use the light/dark HyperFormula logo in the READMEs",
+"url": "https://github.com/handsontable/hyperformula/pull/1900"
+},
+{
+"createdAt": "2026-10-25T00:30:06Z",
+"number": 1843,
+"state": "open",
+"title": "Add INDIRECT function (HF-27)",
+"url": "https://github.com/handsontable/hyperformula/pull/1843"
+},
+{
+"createdAt": "2026-10-25T01:57:14Z",
+"number": 1844,
+"state": "merged",
+"title": "Re-take the entitlement-key reader from upstream 7.0.0 (HF-307)",
+"url": "https://github.com/handsontable/hyperformula/pull/1844"
+},
+{
+"createdAt": "2026-08-18T05:24:47Z",
+"number": 1739,
+"state": "merged",
+"title": "HF-160: ADDRESS drops the sheet separator when sheetName is empty",
+"url": "https://github.com/handsontable/hyperformula/pull/1739"
+},
+{
+"createdAt": "2026-08-18T05:24:29Z",
+"number": 1737,
+"state": "closed",
+"title": "HF-307: wire the two commercial add-on tokens, strictly additively (6/8)",
+"url": "https://github.com/handsontable/hyperformula/pull/1737"
+},
+{
+"createdAt": "2026-08-18T05:24:24Z",
+"number": 1736,
+"state": "closed",
+"title": "HF-307: warn once when a typed key enters its notice window (5/8)",
+"url": "https://github.com/handsontable/hyperformula/pull/1736"
+},
+{
+"createdAt": "2026-11-26T14:26:35Z",
+"number": 1926,
+"state": "merged",
+"title": "TMP release merge preview",
+"url": "https://github.com/handsontable/hyperformula/pull/1926"
+},
+{
+"createdAt": "2026-07-06T13:06:26Z",
+"number": 1700,
+"state": "merged",
+"title": "Update share capital in LICENSE.txt",
+"url": "https://github.com/handsontable/hyperformula/pull/1700"
+},
+{
+"createdAt": "2026-08-06T06:49:31Z",
+"number": 1723,
+"state": "merged",
+"title": "Release script",
+"url": "https://github.com/handsontable/hyperformula/pull/1723"
+},
+{
+"createdAt": "2026-10-14T11:56:32Z",
+"number": 1810,
+"state": "closed",
+"title": "Serve the documentation at handsontable.com/docs/hyperformula/",
+"url": "https://github.com/handsontable/hyperformula/pull/1810"
+},
+{
+"createdAt": "2026-08-11T09:23:27Z",
+"number": 1728,
+"state": "merged",
+"title": "HF-307: license-key entitlement gating \u2014 capability model, key reader, API guards",
+"url": "https://github.com/handsontable/hyperformula/pull/1728"
+},
+{
+"createdAt": "2026-08-11T18:28:16Z",
+"number": 1730,
+"state": "merged",
+"title": "HF-307: license key reader (entitlement key format, rev 6), resolution, and capability table",
+"url": "https://github.com/handsontable/hyperformula/pull/1730"
+},
+{
+"createdAt": "2026-08-05T13:03:29Z",
+"number": 1722,
+"state": "merged",
+"title": "Feature/take function",
+"url": "https://github.com/handsontable/hyperformula/pull/1722"
+},
+{
+"createdAt": "2026-06-09T14:18:08Z",
+"number": 1692,
+"state": "merged",
+"title": "Function metadata API: getAvailableFunctions / getFunctionDetails (HF-249)",
+"url": "https://github.com/handsontable/hyperformula/pull/1692"
+},
+{
+"createdAt": "2026-02-17T14:43:49Z",
+"number": 1616,
+"state": "merged",
+"title": "Setup workflow with private tests repo",
+"url": "https://github.com/handsontable/hyperformula/pull/1616"
+},
+{
+"createdAt": "2023-04-03T23:13:00Z",
+"number": 1227,
+"state": "closed",
+"title": "Fix for #885",
+"url": "https://github.com/handsontable/hyperformula/pull/1227"
+},
+{
+"createdAt": "2021-09-17T09:37:59Z",
+"number": 813,
+"state": "merged",
+"title": "Remove gpu.js & set node version to 16 & set coverageProvider to babel",
+"url": "https://github.com/handsontable/hyperformula/pull/813"
+},
+{
+"createdAt": "2021-10-03T14:41:08Z",
+"number": 830,
+"state": "merged",
+"title": "Pu/configwarnings",
+"url": "https://github.com/handsontable/hyperformula/pull/830"
+},
+{
+"createdAt": "2021-05-18T12:47:40Z",
+"number": 673,
+"state": "merged",
+"title": "Pu/vectorization",
+"url": "https://github.com/handsontable/hyperformula/pull/673"
+},
+{
+"createdAt": "2021-07-07T12:35:30Z",
+"number": 758,
+"state": "merged",
+"title": "Docs: expanding the Custom Functions topic",
+"url": "https://github.com/handsontable/hyperformula/pull/758"
+},
+{
+"createdAt": "2020-08-21T13:31:53Z",
+"number": 494,
+"state": "merged",
+"title": "Pu/financial functions",
+"url": "https://github.com/handsontable/hyperformula/pull/494"
+},
+{
+"createdAt": "2020-01-13T07:49:06Z",
+"number": 114,
+"state": "closed",
+"title": "Bump ts-loader from 5.3.3 to 6.2.1",
+"url": "https://github.com/handsontable/hyperformula/pull/114"
+},
+{
+"createdAt": "2020-04-27T14:31:02Z",
+"number": 322,
+"state": "merged",
+"title": "Input validation",
+"url": "https://github.com/handsontable/hyperformula/pull/322"
+},
+{
+"createdAt": "2020-04-10T15:19:06Z",
+"number": 294,
+"state": "merged",
+"title": "Jk/sheet size limits",
+"url": "https://github.com/handsontable/hyperformula/pull/294"
+}
+],
+"issues|handsontable/hyperformula|NORM.S.INV accuracy": [],
+"prs|handsontable/hyperformula|NORM.S.INV accuracy": [],
+"issues|jstat/jstat|NORM.S.INV accuracy": [],
+"prs|jstat/jstat|NORM.S.INV accuracy": [],
+"issues|handsontable/hyperformula|NORMSINV tail": [],
+"prs|handsontable/hyperformula|NORMSINV tail": [],
+"issues|jstat/jstat|NORMSINV tail": [],
+"prs|jstat/jstat|NORMSINV tail": [],
+"issues|handsontable/hyperformula|ERF small": [],
+"prs|handsontable/hyperformula|ERF small": [],
+"issues|jstat/jstat|ERF small": [],
+"prs|jstat/jstat|ERF small": [],
+"issues|formulajs/formulajs|NORMSDIST": [],
+"prs|formulajs/formulajs|NORMSDIST": [],
+"issues|formulajs/formulajs|CHIDIST": [],
+"prs|formulajs/formulajs|CHIDIST": [
+{
+"createdAt": "2026-10-23T00:43:43Z",
+"number": 255,
+"state": "open",
+"title": "Fix wrong results in several functions",
+"url": "https://github.com/formulajs/formulajs/pull/255"
+}
+],
+"issues|formulajs/formulajs|CHIINV": [],
+"prs|formulajs/formulajs|CHIINV": [
+{
+"createdAt": "2026-10-23T00:43:43Z",
+"number": 255,
+"state": "open",
+"title": "Fix wrong results in several functions",
+"url": "https://github.com/formulajs/formulajs/pull/255"
+}
+],
+"issues|formulajs/formulajs|TINV": [
+{
+"createdAt": "2022-11-18T01:55:22Z",
+"number": 120,
+"state": "open",
+"title": "TINV wrong result",
+"url": "https://github.com/formulajs/formulajs/issues/120"
+}
+],
+"prs|formulajs/formulajs|TINV": [
+{
+"createdAt": "2026-10-23T00:43:43Z",
+"number": 255,
+"state": "open",
+"title": "Fix wrong results in several functions",
+"url": "https://github.com/formulajs/formulajs/pull/255"
+},
+{
+"createdAt": "2024-08-09T20:42:16Z",
+"number": 186,
+"state": "merged",
+"title": "Bug/fix export of `T.` functions",
+"url": "https://github.com/formulajs/formulajs/pull/186"
+}
+],
+"issues|formulajs/formulajs|LOGNORMDIST": [],
+"prs|formulajs/formulajs|LOGNORMDIST": [],
+"issues|formulajs/formulajs|T.DIST": [],
+"prs|formulajs/formulajs|T.DIST": [
+{
+"createdAt": "2026-10-23T00:43:43Z",
+"number": 255,
+"state": "open",
+"title": "Fix wrong results in several functions",
+"url": "https://github.com/formulajs/formulajs/pull/255"
+},
+{
+"createdAt": "2024-08-09T20:42:16Z",
+"number": 186,
+"state": "merged",
+"title": "Bug/fix export of `T.` functions",
+"url": "https://github.com/formulajs/formulajs/pull/186"
+}
+],
+"issues|formulajs/formulajs|TDIST": [
+{
+"createdAt": "2020-05-25T20:55:42Z",
+"number": 12,
+"state": "closed",
+"title": "TDIST miscalculations",
+"url": "https://github.com/formulajs/formulajs/issues/12"
+}
+],
+"prs|formulajs/formulajs|TDIST": [
+{
+"createdAt": "2026-10-23T00:43:43Z",
+"number": 255,
+"state": "open",
+"title": "Fix wrong results in several functions",
+"url": "https://github.com/formulajs/formulajs/pull/255"
+},
+{
+"createdAt": "2020-10-20T11:32:25Z",
+"number": 23,
+"state": "merged",
+"title": "Bug fixes for NPER, RATE and TDIST",
+"url": "https://github.com/formulajs/formulajs/pull/23"
+}
+],
+"issues|formulajs/formulajs|SUBSTITUTE instance": [],
+"prs|formulajs/formulajs|SUBSTITUTE instance": [
+{
+"createdAt": "2026-11-10T05:05:26Z",
+"number": 274,
+"state": "open",
+"title": "Fix SUBSTITUTE instance number when the text starts with the search string",
+"url": "https://github.com/formulajs/formulajs/pull/274"
+}
+],
+"issues|formulajs/formulajs|SUBSTITUTE occurrence": [],
+"prs|formulajs/formulajs|SUBSTITUTE occurrence": [],
+"issues|formulajs/formulajs|VALUE decimal": [],
+"prs|formulajs/formulajs|VALUE decimal": [],
+"issues|formulajs/formulajs|VALUE function": [],
+"prs|formulajs/formulajs|VALUE function": [
+{
+"createdAt": "2021-10-13T01:06:32Z",
+"number": 71,
+"state": "merged",
+"title": "Handle `occurrence` correctly in SUBSTITUTE (#70)",
+"url": "https://github.com/formulajs/formulajs/pull/71"
+},
+{
+"createdAt": "2021-08-09T11:59:49Z",
+"number": 60,
+"state": "merged",
+"title": "Implement VALUE",
+"url": "https://github.com/formulajs/formulajs/pull/60"
+}
+],
+"issues|formulajs/formulajs|TEXT format": [],
+"prs|formulajs/formulajs|TEXT format": [
+{
+"createdAt": "2022-12-30T21:43:03Z",
+"number": 133,
+"state": "closed",
+"title": "add TEXT error handler",
+"url": "https://github.com/formulajs/formulajs/pull/133"
+}
+],
+"issues|formulajs/formulajs|TEXT leading zeros": [],
+"prs|formulajs/formulajs|TEXT leading zeros": [],
+"issues|formulajs/formulajs|DATE year 1900": [],
+"prs|formulajs/formulajs|DATE year 1900": [],
+"issues|formulajs/formulajs|DATE two digit year": [],
+"prs|formulajs/formulajs|DATE two digit year": [],
+"issues|formulajs/formulajs|MID": [
+{
+"createdAt": "2026-11-08T08:31:02Z",
+"number": 268,
+"state": "open",
+"title": "MID returns #VALUE! when num_chars is 0",
+"url": "https://github.com/formulajs/formulajs/issues/268"
+},
+{
+"createdAt": "2026-03-19T06:58:18Z",
+"number": 237,
+"state": "closed",
+"title": "MID Funtion",
+"url": "https://github.com/formulajs/formulajs/issues/237"
+}
+],
+"prs|formulajs/formulajs|MID": [
+{
+"createdAt": "2026-11-09T11:05:24Z",
+"number": 272,
+"state": "open",
+"title": "Fix issue #268: MID returning #VALUE! when num_chars is 0",
+"url": "https://github.com/formulajs/formulajs/pull/272"
+},
+{
+"createdAt": "2026-03-30T09:53:53Z",
+"number": 239,
+"state": "merged",
+"title": "Fix issue #237 and minor refactoring on MID",
+"url": "https://github.com/formulajs/formulajs/pull/239"
+}
+],
+"issues|formulajs/formulajs|UNICHAR": [],
+"prs|formulajs/formulajs|UNICHAR": [],
+"issues|formulajs/formulajs|NETWORKDAYS negative": [],
+"prs|formulajs/formulajs|NETWORKDAYS negative": [],
+"issues|formulajs/formulajs|NETWORKDAYS": [
+{
+"createdAt": "2026-11-09T20:48:44Z",
+"number": 273,
+"state": "open",
+"title": "QUOTIENT, RANK and WORKDAY.INTL return wrong results for valid inputs",
+"url": "https://github.com/formulajs/formulajs/issues/273"
+},
+{
+"createdAt": "2021-02-22T22:55:21Z",
+"number": 32,
+"state": "closed",
+"title": "Feature request:  Support \"Mask for workdays\" in NETWORKDAYSINTL",
+"url": "https://github.com/formulajs/formulajs/issues/32"
+},
+{
+"createdAt": "2020-07-16T20:05:47Z",
+"number": 19,
+"state": "closed",
+"title": "TODAY returns time",
+"url": "https://github.com/formulajs/formulajs/issues/19"
+}
+],
+"prs|formulajs/formulajs|NETWORKDAYS": [
+{
+"createdAt": "2026-11-30T05:37:30Z",
+"number": 284,
+"state": "open",
+"title": "fix: support weekend masks in WORKDAY.INTL",
+"url": "https://github.com/formulajs/formulajs/pull/284"
+},
+{
+"createdAt": "2026-10-24T16:56:50Z",
+"number": 263,
+"state": "open",
+"title": "Count working days before applying the reversed-date sign",
+"url": "https://github.com/formulajs/formulajs/pull/263"
+},
+{
+"createdAt": "2021-08-18T01:20:12Z",
+"number": 66,
+"state": "merged",
+"title": "Fix NETWORKDAYS.INTL rounding error",
+"url": "https://github.com/formulajs/formulajs/pull/66"
+},
+{
+"createdAt": "2021-08-17T17:57:27Z",
+"number": 65,
+"state": "closed",
+"title": "Fix NETWORKDAYS.INTL rounding error",
+"url": "https://github.com/formulajs/formulajs/pull/65"
+}
+],
+"issues|formulajs/formulajs|PROPER": [
+{
+"createdAt": "2020-07-16T20:05:47Z",
+"number": 19,
+"state": "closed",
+"title": "TODAY returns time",
+"url": "https://github.com/formulajs/formulajs/issues/19"
+}
+],
+"prs|formulajs/formulajs|PROPER": [
+{
+"createdAt": "2026-11-10T05:06:02Z",
+"number": 275,
+"state": "open",
+"title": "Capitalize PROPER after every non-letter, including accented words",
+"url": "https://github.com/formulajs/formulajs/pull/275"
+}
+],
+"issues|formulajs/formulajs|HYPGEOMDIST": [],
+"prs|formulajs/formulajs|HYPGEOMDIST": [],
+"issues|formulajs/formulajs|PERMUT": [],
+"prs|formulajs/formulajs|PERMUT": [
+{
+"createdAt": "2026-11-09T10:23:54Z",
+"number": 271,
+"state": "open",
+"title": "Fix issue 267: FACT leads to \"Maximum call stack size exceeded\" on negative number provided",
+"url": "https://github.com/formulajs/formulajs/pull/271"
+}
+],
+"issues|formulajs/formulajs|REPT": [],
+"prs|formulajs/formulajs|REPT": [],
+"issues|formulajs/formulajs|Maximum call stack": [
+{
+"createdAt": "2026-11-07T22:13:39Z",
+"number": 267,
+"state": "open",
+"title": "FACT of a negative number throws \"Maximum call stack size exceeded\"",
+"url": "https://github.com/formulajs/formulajs/issues/267"
+},
+{
+"createdAt": "2021-05-12T14:31:44Z",
+"number": 45,
+"state": "closed",
+"title": "Issue with HYPGEOM.DIST",
+"url": "https://github.com/formulajs/formulajs/issues/45"
+}
+],
+"prs|formulajs/formulajs|Maximum call stack": [
+{
+"createdAt": "2026-11-09T10:23:54Z",
+"number": 271,
+"state": "open",
+"title": "Fix issue 267: FACT leads to \"Maximum call stack size exceeded\" on negative number provided",
+"url": "https://github.com/formulajs/formulajs/pull/271"
+}
+],
+"issues|formulajs/formulajs|MIRR": [],
+"prs|formulajs/formulajs|MIRR": [
+{
+"createdAt": "2026-10-10T05:03:07Z",
+"number": 253,
+"state": "closed",
+"title": "Preserve cash-flow timing in MIRR",
+"url": "https://github.com/formulajs/formulajs/pull/253"
+}
+],
+"issues|formulajs/formulajs|WEEKNUM": [],
+"prs|formulajs/formulajs|WEEKNUM": [
+{
+"createdAt": "2026-10-24T16:56:31Z",
+"number": 261,
+"state": "open",
+"title": "Correct WEEKNUM weekday mappings and week-one offset",
+"url": "https://github.com/formulajs/formulajs/pull/261"
+}
+],
+"issues|formulajs/formulajs|YEARFRAC": [
+{
+"createdAt": "2026-11-13T14:20:51Z",
+"number": 276,
+"state": "open",
+"title": "YEARFRAC basis 1 uses a 366-day year for any period ending on 29 January",
+"url": "https://github.com/formulajs/formulajs/issues/276"
+}
+],
+"prs|formulajs/formulajs|YEARFRAC": [
+{
+"createdAt": "2026-10-24T16:56:42Z",
+"number": 262,
+"state": "open",
+"title": "Fix YEARFRAC calendar-day counting and basis 1/4 boundaries",
+"url": "https://github.com/formulajs/formulajs/pull/262"
+},
+{
+"createdAt": "2026-11-13T14:23:17Z",
+"number": 277,
+"state": "open",
+"title": "Fix issue #276: YEARFRAC basis 1 uses a 366-day year for periods ending on 29 January",
+"url": "https://github.com/formulajs/formulajs/pull/277"
+},
+{
+"createdAt": "2026-10-24T16:56:58Z",
+"number": 264,
+"state": "open",
+"title": "Use actual year fraction for DISC and PRICEDISC basis 1",
+"url": "https://github.com/formulajs/formulajs/pull/264"
+}
+],
+"issues|formulajs/formulajs|TBILLPRICE": [],
+"prs|formulajs/formulajs|TBILLPRICE": [
+{
+"createdAt": "2026-10-23T00:43:46Z",
+"number": 256,
+"state": "open",
+"title": "Match Excel in TBILL, hexadecimal, complex numbers, CONVERT, UNIQUE and times as text",
+"url": "https://github.com/formulajs/formulajs/pull/256"
+}
+],
+"issues|formulajs/formulajs|TBILLEQ": [],
+"prs|formulajs/formulajs|TBILLEQ": [
+{
+"createdAt": "2026-10-23T00:43:46Z",
+"number": 256,
+"state": "open",
+"title": "Match Excel in TBILL, hexadecimal, complex numbers, CONVERT, UNIQUE and times as text",
+"url": "https://github.com/formulajs/formulajs/pull/256"
+}
+],
+"issues|formulajs/formulajs|TBILLYIELD": [],
+"prs|formulajs/formulajs|TBILLYIELD": [
+{
+"createdAt": "2026-10-23T00:43:46Z",
+"number": 256,
+"state": "open",
+"title": "Match Excel in TBILL, hexadecimal, complex numbers, CONVERT, UNIQUE and times as text",
+"url": "https://github.com/formulajs/formulajs/pull/256"
+}
+],
+"issues|formulajs/formulajs|FIND start_num": [],
+"prs|formulajs/formulajs|FIND start_num": [],
+"issues|LesterLyu/fast-formula-parser|TRUNC": [],
+"prs|LesterLyu/fast-formula-parser|TRUNC": [],
+"issues|LesterLyu/fast-formula-parser|ROUNDUP": [],
+"prs|LesterLyu/fast-formula-parser|ROUNDUP": [],
+"issues|LesterLyu/fast-formula-parser|SEARCH case": [],
+"prs|LesterLyu/fast-formula-parser|SEARCH case": [],
+"issues|LesterLyu/fast-formula-parser|EDATE": [],
+"prs|LesterLyu/fast-formula-parser|EDATE": [],
+"issues|LesterLyu/fast-formula-parser|ISOWEEKNUM": [],
+"prs|LesterLyu/fast-formula-parser|ISOWEEKNUM": [],
+"issues|LesterLyu/fast-formula-parser|timezone": [],
+"prs|LesterLyu/fast-formula-parser|timezone": [],
+"issues|LesterLyu/fast-formula-parser|REPT": [],
+"prs|LesterLyu/fast-formula-parser|REPT": [],
+"issues|LesterLyu/fast-formula-parser|MID": [],
+"prs|LesterLyu/fast-formula-parser|MID": [],
+"issues|LesterLyu/fast-formula-parser|TRIM": [],
+"prs|LesterLyu/fast-formula-parser|TRIM": [],
+"issues|LesterLyu/fast-formula-parser|WEEKNUM": [],
+"prs|LesterLyu/fast-formula-parser|WEEKNUM": [],
+"issues|LesterLyu/fast-formula-parser|UNICHAR": [],
+"prs|LesterLyu/fast-formula-parser|UNICHAR": [],
+"issues|vinci1it2000/formulas|MROUND": [],
+"prs|vinci1it2000/formulas|MROUND": [],
+"issues|vinci1it2000/formulas|leading zeros": [],
+"prs|vinci1it2000/formulas|leading zeros": [],
+"issues|vinci1it2000/formulas|SyntaxError": [
+{
+"createdAt": "2018-10-19T07:21:45Z",
+"number": 20,
+"state": "closed",
+"title": "Formula `=5%` cannot be parsed",
+"url": "https://github.com/vinci1it2000/formulas/issues/20"
+},
+{
+"createdAt": "2019-03-12T10:03:36Z",
+"number": 29,
+"state": "closed",
+"title": "Cannot install on python2.7. \"Command \"python setup.py egg_info\" failed with error code 1\"",
+"url": "https://github.com/vinci1it2000/formulas/issues/29"
+}
+],
+"prs|vinci1it2000/formulas|SyntaxError": [],
+"issues|vinci1it2000/formulas|SEARCH wildcard": [],
+"prs|vinci1it2000/formulas|SEARCH wildcard": [],
+"issues|vinci1it2000/formulas|TEXT rounding": [],
+"prs|vinci1it2000/formulas|TEXT rounding": [],
+"issues|vinci1it2000/formulas|TRIM": [
+{
+"createdAt": "2026-12-09T08:37:21Z",
+"number": 191,
+"state": "open",
+"title": "Native function correctness and compatibility issues in formulas 1.3.4 \u2014 minimal reproductions",
+"url": "https://github.com/vinci1it2000/formulas/issues/191"
+}
+],
+"prs|vinci1it2000/formulas|TRIM": [],
+"issues|vinci1it2000/formulas|SUBSTITUTE": [
+{
+"createdAt": "2025-06-12T00:18:44Z",
+"number": 164,
+"state": "open",
+"title": "Traversing Formula AST",
+"url": "https://github.com/vinci1it2000/formulas/issues/164"
+}
+],
+"prs|vinci1it2000/formulas|SUBSTITUTE": [
+{
+"createdAt": "2026-05-10T18:25:33Z",
+"number": 178,
+"state": "open",
+"title": "feat(functions): add database, math, and text functions; fix missing web requirements",
+"url": "https://github.com/vinci1it2000/formulas/pull/178"
+}
+],
+"issues|vinci1it2000/formulas|VALUE": [
+{
+"createdAt": "2026-11-26T14:24:17Z",
+"number": 188,
+"state": "open",
+"title": "Volatile function occurrences incorrectly share results through common subexpression elimination (RAND)",
+"url": "https://github.com/vinci1it2000/formulas/issues/188"
+},
+{
+"createdAt": "2026-08-27T09:17:38Z",
+"number": 182,
+"state": "open",
+"title": "Range-construction operator with INDEX left operand returns a wrong value silently: SUM(INDEX(A1:E1,,2):D1) gives 12, Excel gives 9",
+"url": "https://github.com/vinci1it2000/formulas/issues/182"
+},
+{
+"createdAt": "2026-12-09T08:37:21Z",
+"number": 191,
+"state": "open",
+"title": "Native function correctness and compatibility issues in formulas 1.3.4 \u2014 minimal reproductions",
+"url": "https://github.com/vinci1it2000/formulas/issues/191"
+},
+{
+"createdAt": "2025-07-01T01:11:11Z",
+"number": 166,
+"state": "open",
+"title": "Not a valid formula",
+"url": "https://github.com/vinci1it2000/formulas/issues/166"
+},
+{
+"createdAt": "2021-03-11T17:38:24Z",
+"number": 72,
+"state": "open",
+"title": "Advice on implementing offset function",
+"url": "https://github.com/vinci1it2000/formulas/issues/72"
+},
+{
+"createdAt": "2025-07-15T11:09:47Z",
+"number": 167,
+"state": "open",
+"title": "formulas and schedula are not compatible with each other",
+"url": "https://github.com/vinci1it2000/formulas/issues/167"
+},
+{
+"createdAt": "2022-02-08T20:42:54Z",
+"number": 94,
+"state": "open",
+"title": "Interface for implementing functions in formulas",
+"url": "https://github.com/vinci1it2000/formulas/issues/94"
+},
+{
+"createdAt": "2025-06-19T11:00:24Z",
+"number": 165,
+"state": "open",
+"title": "Lazy formula evaluation",
+"url": "https://github.com/vinci1it2000/formulas/issues/165"
+},
+{
+"createdAt": "2024-03-18T10:55:20Z",
+"number": 133,
+"state": "open",
+"title": "AttributeError: 'DataTableFormula' object has no attribute 'text'",
+"url": "https://github.com/vinci1it2000/formulas/issues/133"
+},
+{
+"createdAt": "2026-04-08T08:19:20Z",
+"number": 177,
+"state": "open",
+"title": "Support datetime operations",
+"url": "https://github.com/vinci1it2000/formulas/issues/177"
+},
+{
+"createdAt": "2023-03-29T20:56:00Z",
+"number": 115,
+"state": "open",
+"title": "Accumulator / Stateful / async functions ",
+"url": "https://github.com/vinci1it2000/formulas/issues/115"
+},
+{
+"createdAt": "2024-05-05T11:30:36Z",
+"number": 142,
+"state": "open",
+"title": "Find recursively \"pure input\" cells",
+"url": "https://github.com/vinci1it2000/formulas/issues/142"
+},
+{
+"createdAt": "2026-12-01T14:35:11Z",
+"number": 190,
+"state": "open",
+"title": "LET fails when variable bindings reference previously defined variables",
+"url": "https://github.com/vinci1it2000/formulas/issues/190"
+},
+{
+"createdAt": "2024-11-29T15:06:24Z",
+"number": 153,
+"state": "open",
+"title": "Request for Guidance on Caching Compiled Abstract Syntax Tree (AST) for Improved Performance",
+"url": "https://github.com/vinci1it2000/formulas/issues/153"
+},
+{
+"createdAt": "2025-06-08T05:56:33Z",
+"number": 163,
+"state": "open",
+"title": "Request for guidance on volatile functions implementation",
+"url": "https://github.com/vinci1it2000/formulas/issues/163"
+},
+{
+"createdAt": "2024-02-04T11:49:57Z",
+"number": 127,
+"state": "open",
+"title": "INDEX function discrepancy",
+"url": "https://github.com/vinci1it2000/formulas/issues/127"
+},
+{
+"createdAt": "2024-12-06T02:04:34Z",
+"number": 154,
+"state": "open",
+"title": "`INDEX()` cannot pick multiple elements from array returned by custom function",
+"url": "https://github.com/vinci1it2000/formulas/issues/154"
+},
+{
+"createdAt": "2024-02-07T14:44:13Z",
+"number": 128,
+"state": "open",
+"title": "How to have an exception when a formula is not supported",
+"url": "https://github.com/vinci1it2000/formulas/issues/128"
+},
+{
+"createdAt": "2025-10-29T10:04:02Z",
+"number": 174,
+"state": "closed",
+"title": "Rows function throwing error",
+"url": "https://github.com/vinci1it2000/formulas/issues/174"
+},
+{
+"createdAt": "2023-11-16T19:53:05Z",
+"number": 123,
+"state": "closed",
+"title": "Looking for an example of how to use the compile and dispatch pipe functionality",
+"url": "https://github.com/vinci1it2000/formulas/issues/123"
+},
+{
+"createdAt": "2025-07-22T15:18:35Z",
+"number": 170,
+"state": "closed",
+"title": "HLOOKUP, possibly incorrect search with match_type = 1",
+"url": "https://github.com/vinci1it2000/formulas/issues/170"
+},
+{
+"createdAt": "2024-03-14T16:43:17Z",
+"number": 132,
+"state": "closed",
+"title": "discrepancy between visualized value in excel and value read-in the model",
+"url": "https://github.com/vinci1it2000/formulas/issues/132"
+},
+{
+"createdAt": "2024-07-23T13:24:53Z",
+"number": 147,
+"state": "closed",
+"title": "IF condition operator returns the list of values instead of a single value",
+"url": "https://github.com/vinci1it2000/formulas/issues/147"
+},
+{
+"createdAt": "2023-12-19T08:35:09Z",
+"number": 126,
+"state": "closed",
+"title": "Optimizing Excel Model Efficiency with Pre-Calculation",
+"url": "https://github.com/vinci1it2000/formulas/issues/126"
+},
+{
+"createdAt": "2024-10-02T08:17:23Z",
+"number": 149,
+"state": "closed",
+"title": "No default value for \"num_chars\" in  \"LEFT\" formula",
+"url": "https://github.com/vinci1it2000/formulas/issues/149"
+},
+{
+"createdAt": "2024-07-23T12:58:31Z",
+"number": 146,
+"state": "closed",
+"title": "TEXT operator returns Month value instead of Minutes while formatting dates",
+"url": "https://github.com/vinci1it2000/formulas/issues/146"
+},
+{
+"createdAt": "2025-01-22T14:35:57Z",
+"number": 157,
+"state": "closed",
+"title": "Creating a model from a dictionary does not update the dependency graph",
+"url": "https://github.com/vinci1it2000/formulas/issues/157"
+},
+{
+"createdAt": "2024-04-18T14:27:27Z",
+"number": 140,
+"state": "closed",
+"title": "Calculation fails on dates",
+"url": "https://github.com/vinci1it2000/formulas/issues/140"
+},
+{
+"createdAt": "2024-12-13T12:20:11Z",
+"number": 155,
+"state": "closed",
+"title": "Cell is not in Solution",
+"url": "https://github.com/vinci1it2000/formulas/issues/155"
+},
+{
+"createdAt": "2024-11-22T16:50:01Z",
+"number": 151,
+"state": "closed",
+"title": "XLOOKUP Function Returns #NAME? in Formulas Library Despite Working in Excel",
+"url": "https://github.com/vinci1it2000/formulas/issues/151"
+}
+],
+"prs|vinci1it2000/formulas|VALUE": [
+{
+"createdAt": "2026-11-20T05:58:27Z",
+"number": 187,
+"state": "open",
+"title": "fix(excel): Support `%` in sheet names of range references.",
+"url": "https://github.com/vinci1it2000/formulas/pull/187"
+},
+{
+"createdAt": "2026-06-12T12:23:46Z",
+"number": 179,
+"state": "open",
+"title": "Implement Excel's array form of LOOKUP",
+"url": "https://github.com/vinci1it2000/formulas/pull/179"
+},
+{
+"createdAt": "2026-10-07T14:25:46Z",
+"number": 184,
+"state": "open",
+"title": "fix(functions): Replace identity checks against literals that Python 3.12+ warns on",
+"url": "https://github.com/vinci1it2000/formulas/pull/184"
+},
+{
+"createdAt": "2026-05-10T18:25:33Z",
+"number": 178,
+"state": "open",
+"title": "feat(functions): add database, math, and text functions; fix missing web requirements",
+"url": "https://github.com/vinci1it2000/formulas/pull/178"
+},
+{
+"createdAt": "2026-10-18T08:53:59Z",
+"number": 185,
+"state": "closed",
+"title": "fix: restore financial formulas with numpy-financial 1.1",
+"url": "https://github.com/vinci1it2000/formulas/pull/185"
+},
+{
+"createdAt": "2025-02-23T21:52:28Z",
+"number": 158,
+"state": "closed",
+"title": "Add default optional argument for `LEFT` and `RIGHT`",
+"url": "https://github.com/vinci1it2000/formulas/pull/158"
+},
+{
+"createdAt": "2021-02-05T17:18:42Z",
+"number": 66,
+"state": "closed",
+"title": "fix bug in xmatch where one check function did not return value",
+"url": "https://github.com/vinci1it2000/formulas/pull/66"
+},
+{
+"createdAt": "2017-05-31T23:51:35Z",
+"number": 4,
+"state": "closed",
+"title": "Added Functions",
+"url": "https://github.com/vinci1it2000/formulas/pull/4"
+},
+{
+"createdAt": "2019-02-21T17:23:42Z",
+"number": 26,
+"state": "closed",
+"title": "add SWITCH",
+"url": "https://github.com/vinci1it2000/formulas/pull/26"
+},
+{
+"createdAt": "2020-07-30T23:39:05Z",
+"number": 57,
+"state": "closed",
+"title": "Jbdev",
+"url": "https://github.com/vinci1it2000/formulas/pull/57"
+}
+],
+"issues|vinci1it2000/formulas|DATEVALUE": [],
+"prs|vinci1it2000/formulas|DATEVALUE": [],
+"issues|vinci1it2000/formulas|UNICHAR": [],
+"prs|vinci1it2000/formulas|UNICHAR": [],
+"issues|vinci1it2000/formulas|FV precision": [],
+"prs|vinci1it2000/formulas|FV precision": [],
+"issues|vinci1it2000/formulas|PMT": [
+{
+"createdAt": "2021-09-01T09:17:05Z",
+"number": 87,
+"state": "closed",
+"title": "NotImplementedError for (CORREL, MEDIAN, SLOPE, PRODUCT, PMT, PV, RATE, DATEDIF, WEEKDAY, WEEKNUM) functions",
+"url": "https://github.com/vinci1it2000/formulas/issues/87"
+}
+],
+"prs|vinci1it2000/formulas|PMT": [],
+"issues|dgorissen/pycel|TRIM": [
+{
+"createdAt": "2020-07-06T05:05:20Z",
+"number": 101,
+"state": "closed",
+"title": "Function TEXT is not implemented. TEXT is in the \"Text\" group",
+"url": "https://github.com/dgorissen/pycel/issues/101"
+}
+],
+"prs|dgorissen/pycel|TRIM": [
+{
+"createdAt": "2026-10-23T21:00:34Z",
+"number": 171,
+"state": "merged",
+"title": "Fix/excel behavior bugs",
+"url": "https://github.com/dgorissen/pycel/pull/171"
+},
+{
+"createdAt": "2019-09-03T00:13:24Z",
+"number": 66,
+"state": "merged",
+"title": "1.0b17 (2019-09-02)",
+"url": "https://github.com/dgorissen/pycel/pull/66"
+},
+{
+"createdAt": "2019-04-21T22:15:42Z",
+"number": 52,
+"state": "merged",
+"title": "Release 1.0b12 (2019-04-22)",
+"url": "https://github.com/dgorissen/pycel/pull/52"
+}
+],
+"issues|dgorissen/pycel|WEEKDAY": [],
+"prs|dgorissen/pycel|WEEKDAY": [
+{
+"createdAt": "2026-11-15T04:00:58Z",
+"number": 180,
+"state": "merged",
+"title": "fix: support WEEKDAY return_type argument",
+"url": "https://github.com/dgorissen/pycel/pull/180"
+},
+{
+"createdAt": "2019-07-03T02:38:28Z",
+"number": 62,
+"state": "merged",
+"title": "A dozen time and date functions",
+"url": "https://github.com/dgorissen/pycel/pull/62"
+}
+],
+"issues|dgorissen/pycel|EDATE": [],
+"prs|dgorissen/pycel|EDATE": [
+{
+"createdAt": "2026-12-09T07:40:24Z",
+"number": 197,
+"state": "merged",
+"title": "Fix DATE() with zero or negative days and months that change the year",
+"url": "https://github.com/dgorissen/pycel/pull/197"
+},
+{
+"createdAt": "2026-11-04T02:11:07Z",
+"number": 172,
+"state": "merged",
+"title": "Fix EDATE() month-end clamping and fractional months",
+"url": "https://github.com/dgorissen/pycel/pull/172"
+},
+{
+"createdAt": "2026-12-05T02:07:56Z",
+"number": 191,
+"state": "merged",
+"title": "Do not read TRUE and FALSE text as numbers",
+"url": "https://github.com/dgorissen/pycel/pull/191"
+},
+{
+"createdAt": "2019-07-03T02:38:28Z",
+"number": 62,
+"state": "merged",
+"title": "A dozen time and date functions",
+"url": "https://github.com/dgorissen/pycel/pull/62"
+}
+],
+"issues|dgorissen/pycel|DATE float": [],
+"prs|dgorissen/pycel|DATE float": [],
+"issues|dgorissen/pycel|ERF": [],
+"prs|dgorissen/pycel|ERF": [],
+"issues|dgorissen/pycel|TEXT rounding": [],
+"prs|dgorissen/pycel|TEXT rounding": [],
+"issues|dgorissen/pycel|error string": [],
+"prs|dgorissen/pycel|error string": [
+{
+"createdAt": "2021-06-13T00:45:53Z",
+"number": 112,
+"state": "merged",
+"title": "Add Support for Python 3.9 & Restore 100% Code Coverage",
+"url": "https://github.com/dgorissen/pycel/pull/112"
+},
+{
+"createdAt": "2019-04-21T22:15:42Z",
+"number": 52,
+"state": "merged",
+"title": "Release 1.0b12 (2019-04-22)",
+"url": "https://github.com/dgorissen/pycel/pull/52"
+}
+],
+"issues|dgorissen/pycel|ISERROR": [],
+"prs|dgorissen/pycel|ISERROR": [
+{
+"createdAt": "2019-04-21T22:15:42Z",
+"number": 52,
+"state": "merged",
+"title": "Release 1.0b12 (2019-04-22)",
+"url": "https://github.com/dgorissen/pycel/pull/52"
+}
+],
+"issues|dgorissen/pycel|overflow": [],
+"prs|dgorissen/pycel|overflow": [
+{
+"createdAt": "2026-11-29T05:24:01Z",
+"number": 185,
+"state": "merged",
+"title": "Fix FACT() and FACTDOUBLE() for results that overflow",
+"url": "https://github.com/dgorissen/pycel/pull/185"
+},
+{
+"createdAt": "2026-12-01T01:53:31Z",
+"number": 187,
+"state": "merged",
+"title": "Fix ROUND(), ROUNDDOWN() and ROUNDUP() for a large num_digits",
+"url": "https://github.com/dgorissen/pycel/pull/187"
+}
+],
+"issues|dgorissen/pycel|#NUM": [],
+"prs|dgorissen/pycel|#NUM": [
+{
+"createdAt": "2026-11-28T13:19:16Z",
+"number": 184,
+"state": "merged",
+"title": "Fix RIGHT() for num_chars between 0 and 1",
+"url": "https://github.com/dgorissen/pycel/pull/184"
+},
+{
+"createdAt": "2026-12-01T01:53:31Z",
+"number": 187,
+"state": "merged",
+"title": "Fix ROUND(), ROUNDDOWN() and ROUNDUP() for a large num_digits",
+"url": "https://github.com/dgorissen/pycel/pull/187"
+},
+{
+"createdAt": "2026-11-30T02:15:01Z",
+"number": 186,
+"state": "merged",
+"title": "Return #NUM! from bit functions for fractional or too large arguments",
+"url": "https://github.com/dgorissen/pycel/pull/186"
+},
+{
+"createdAt": "2026-12-09T07:40:24Z",
+"number": 197,
+"state": "merged",
+"title": "Fix DATE() with zero or negative days and months that change the year",
+"url": "https://github.com/dgorissen/pycel/pull/197"
+},
+{
+"createdAt": "2026-12-02T10:34:57Z",
+"number": 188,
+"state": "merged",
+"title": "Match Excel for BITLSHIFT() and BITRSHIFT() results past 48 bits",
+"url": "https://github.com/dgorissen/pycel/pull/188"
+},
+{
+"createdAt": "2026-11-29T05:24:01Z",
+"number": 185,
+"state": "merged",
+"title": "Fix FACT() and FACTDOUBLE() for results that overflow",
+"url": "https://github.com/dgorissen/pycel/pull/185"
+},
+{
+"createdAt": "2026-11-15T04:00:58Z",
+"number": 180,
+"state": "merged",
+"title": "fix: support WEEKDAY return_type argument",
+"url": "https://github.com/dgorissen/pycel/pull/180"
+},
+{
+"createdAt": "2026-11-04T02:11:07Z",
+"number": 172,
+"state": "merged",
+"title": "Fix EDATE() month-end clamping and fractional months",
+"url": "https://github.com/dgorissen/pycel/pull/172"
+},
+{
+"createdAt": "2019-11-27T17:26:27Z",
+"number": 83,
+"state": "merged",
+"title": "Fix HLOOKUP row_index_num validation to use num rows",
+"url": "https://github.com/dgorissen/pycel/pull/83"
+},
+{
+"createdAt": "2014-06-19T08:37:19Z",
+"number": 6,
+"state": "merged",
+"title": "fixed typo in FunctionNode class",
+"url": "https://github.com/dgorissen/pycel/pull/6"
+}
+],
+"issues|bradbase/xlcalculator|PMT type": [],
+"prs|bradbase/xlcalculator|PMT type": [],
+"issues|bradbase/xlcalculator|PMT": [],
+"prs|bradbase/xlcalculator|PMT": [],
+"issues|bradbase/xlcalculator|REPLACE": [
+{
+"createdAt": "2022-08-10T01:09:33Z",
+"number": 58,
+"state": "open",
+"title": "Named ranges don't work with VLOOKUP",
+"url": "https://github.com/bradbase/xlcalculator/issues/58"
+},
+{
+"createdAt": "2020-11-11T11:41:10Z",
+"number": 25,
+"state": "open",
+"title": "Function TODAY returns a datetime but should return a serial number of date.",
+"url": "https://github.com/bradbase/xlcalculator/issues/25"
+},
+{
+"createdAt": "2020-12-28T13:29:51Z",
+"number": 42,
+"state": "open",
+"title": "Absolute references broken (i.e. references with $-signs like $A$1)",
+"url": "https://github.com/bradbase/xlcalculator/issues/42"
+},
+{
+"createdAt": "2020-12-05T21:14:12Z",
+"number": 36,
+"state": "open",
+"title": "References to other sheets",
+"url": "https://github.com/bradbase/xlcalculator/issues/36"
+},
+{
+"createdAt": "2020-05-21T12:30:43Z",
+"number": 9,
+"state": "closed",
+"title": "Ranges do not support worksheet names with spaces.",
+"url": "https://github.com/bradbase/xlcalculator/issues/9"
+},
+{
+"createdAt": "2020-09-07T15:03:18Z",
+"number": 17,
+"state": "closed",
+"title": "Performance compared to koala2",
+"url": "https://github.com/bradbase/xlcalculator/issues/17"
+}
+],
+"prs|bradbase/xlcalculator|REPLACE": [
+{
+"createdAt": "2025-06-29T13:49:17Z",
+"number": 82,
+"state": "closed",
+"title": "fix: replace deprecated DataFrame.applymap, expose xlfunctions in __i\u2026",
+"url": "https://github.com/bradbase/xlcalculator/pull/82"
+},
+{
+"createdAt": "2020-11-22T11:57:52Z",
+"number": 30,
+"state": "merged",
+"title": "Text functions",
+"url": "https://github.com/bradbase/xlcalculator/pull/30"
+}
+],
+"issues|bradbase/xlcalculator|DATE 9999": [],
+"prs|bradbase/xlcalculator|DATE 9999": [],
+"issues|bradbase/xlcalculator|RIGHT": [
+{
+"createdAt": "2020-11-11T12:00:55Z",
+"number": 26,
+"state": "open",
+"title": "function DATE returns a datetime but should return a number (serial)",
+"url": "https://github.com/bradbase/xlcalculator/issues/26"
+},
+{
+"createdAt": "2020-12-05T21:14:12Z",
+"number": 36,
+"state": "open",
+"title": "References to other sheets",
+"url": "https://github.com/bradbase/xlcalculator/issues/36"
+},
+{
+"createdAt": "2021-03-22T21:18:34Z",
+"number": 45,
+"state": "closed",
+"title": "Add support for NOT.",
+"url": "https://github.com/bradbase/xlcalculator/issues/45"
+},
+{
+"createdAt": "2020-04-30T13:17:48Z",
+"number": 1,
+"state": "closed",
+"title": "PyPI release?",
+"url": "https://github.com/bradbase/xlcalculator/issues/1"
+}
+],
+"prs|bradbase/xlcalculator|RIGHT": [
+{
+"createdAt": "2023-08-29T12:58:16Z",
+"number": 67,
+"state": "merged",
+"title": "Add IFERROR function + tests",
+"url": "https://github.com/bradbase/xlcalculator/pull/67"
+},
+{
+"createdAt": "2021-04-05T03:59:09Z",
+"number": 47,
+"state": "merged",
+"title": "Add NOT function",
+"url": "https://github.com/bradbase/xlcalculator/pull/47"
+},
+{
+"createdAt": "2020-11-27T17:15:05Z",
+"number": 33,
+"state": "merged",
+"title": "Make unary negation right-associative",
+"url": "https://github.com/bradbase/xlcalculator/pull/33"
+},
+{
+"createdAt": "2021-05-13T17:46:15Z",
+"number": 51,
+"state": "merged",
+"title": "Better cross sheet handling and ability to handle open ended ranges.",
+"url": "https://github.com/bradbase/xlcalculator/pull/51"
+},
+{
+"createdAt": "2020-11-21T04:42:23Z",
+"number": 29,
+"state": "merged",
+"title": "Support functions EDATE and EOMONTH",
+"url": "https://github.com/bradbase/xlcalculator/pull/29"
+}
+],
+"issues|bradbase/xlcalculator|FIND": [
+{
+"createdAt": "2020-11-16T08:42:31Z",
+"number": 27,
+"state": "open",
+"title": "date format localization and supporting function DATEVALUE ",
+"url": "https://github.com/bradbase/xlcalculator/issues/27"
+},
+{
+"createdAt": "2025-03-27T13:29:53Z",
+"number": 80,
+"state": "open",
+"title": "How to install xlcalculator",
+"url": "https://github.com/bradbase/xlcalculator/issues/80"
+},
+{
+"createdAt": "2022-01-27T23:34:01Z",
+"number": 56,
+"state": "open",
+"title": "Memory Usage/Leak",
+"url": "https://github.com/bradbase/xlcalculator/issues/56"
+}
+],
+"prs|bradbase/xlcalculator|FIND": [
+{
+"createdAt": "2021-04-27T23:42:51Z",
+"number": 49,
+"state": "closed",
+"title": "Implement \"engineering\" base-conversion functions",
+"url": "https://github.com/bradbase/xlcalculator/pull/49"
+},
+{
+"createdAt": "2020-11-22T11:57:52Z",
+"number": 30,
+"state": "merged",
+"title": "Text functions",
+"url": "https://github.com/bradbase/xlcalculator/pull/30"
+}
+],
+"issues|bradbase/xlcalculator|SUM boolean": [],
+"prs|bradbase/xlcalculator|SUM boolean": [],
+"issues|bradbase/xlcalculator|SUM TRUE": [],
+"prs|bradbase/xlcalculator|SUM TRUE": [],
+"issues|bradbase/xlcalculator|XIRR": [],
+"prs|bradbase/xlcalculator|XIRR": [
+{
+"createdAt": "2020-11-24T12:23:53Z",
+"number": 31,
+"state": "merged",
+"title": "Pv xirr",
+"url": "https://github.com/bradbase/xlcalculator/pull/31"
+}
+],
+"issues|bradbase/xlcalculator|MAX empty": [],
+"prs|bradbase/xlcalculator|MAX empty": [],
+"issues|bradbase/xlcalculator|NPV": [],
+"prs|bradbase/xlcalculator|NPV": [],
+"issues|bradbase/xlcalculator|ZeroDivisionError": [],
+"prs|bradbase/xlcalculator|ZeroDivisionError": [
+{
+"createdAt": "2024-01-03T17:02:28Z",
+"number": 74,
+"state": "open",
+"title": "Add IFERROR function + tests fix",
+"url": "https://github.com/bradbase/xlcalculator/pull/74"
+}
+],
+"issues|bradbase/xlcalculator|WEEKDAY": [],
+"prs|bradbase/xlcalculator|WEEKDAY": [],
+"issues|bradbase/xlcalculator|TRIM": [],
+"prs|bradbase/xlcalculator|TRIM": [
+{
+"createdAt": "2020-11-22T11:57:52Z",
+"number": 30,
+"state": "merged",
+"title": "Text functions",
+"url": "https://github.com/bradbase/xlcalculator/pull/30"
+}
+],
+"issues|audreyt/socialcalc|SUBSTITUTE": [],
+"prs|audreyt/socialcalc|SUBSTITUTE": [],
+"issues|audreyt/socialcalc|infinite loop": [],
+"prs|audreyt/socialcalc|infinite loop": [],
+"issues|audreyt/socialcalc|IRR": [],
+"prs|audreyt/socialcalc|IRR": [],
+"issues|audreyt/socialcalc|ROUND negative": [],
+"prs|audreyt/socialcalc|ROUND negative": [],
+"issues|audreyt/socialcalc|DATE month overflow": [],
+"prs|audreyt/socialcalc|DATE month overflow": [],
+"issues|audreyt/socialcalc|RIGHT": [],
+"prs|audreyt/socialcalc|RIGHT": [
+{
+"createdAt": "2026-07-15T13:51:49Z",
+"number": 3,
+"state": "merged",
+"title": "fix: verify draft release asset content instead of raw sha256",
+"url": "https://github.com/audreyt/socialcalc/pull/3"
+}
+],
+"issues|audreyt/socialcalc|PROPER": [],
+"prs|audreyt/socialcalc|PROPER": [],
+"issues|audreyt/socialcalc|ROUNDUP": [],
+"prs|audreyt/socialcalc|ROUNDUP": [],
+"issues|jstat/jstat|inv": [
+{
+"createdAt": "2026-12-07T05:16:03Z",
+"number": 302,
+"state": "open",
+"title": "Inaccurate inverse CDFs: beta.inv at the median, chisquare/gamma.inv and normal.inv in the tails",
+"url": "https://github.com/jstat/jstat/issues/302"
+},
+{
+"createdAt": "2026-12-09T13:25:59Z",
+"number": 313,
+"state": "open",
+"title": "centralF.inv returns Infinity / large errors in extreme tails",
+"url": "https://github.com/jstat/jstat/issues/313"
+},
+{
+"createdAt": "2026-12-09T13:26:24Z",
+"number": 314,
+"state": "open",
+"title": "Elementary inverse CDFs lose far-tail accuracy (exponential, weibull, kumaraswamy, cauchy)",
+"url": "https://github.com/jstat/jstat/issues/314"
+},
+{
+"createdAt": "2020-11-11T15:01:55Z",
+"number": 264,
+"state": "open",
+"title": "jStat.studentt.inv( p, dof ) info",
+"url": "https://github.com/jstat/jstat/issues/264"
+},
+{
+"createdAt": "2018-02-22T09:47:05Z",
+"number": 225,
+"state": "open",
+"title": "How to find T Critical values, given alpha level and degrees of freedom",
+"url": "https://github.com/jstat/jstat/issues/225"
+},
+{
+"createdAt": "2016-05-16T17:37:50Z",
+"number": 192,
+"state": "open",
+"title": "Can't import jStat in Meteor",
+"url": "https://github.com/jstat/jstat/issues/192"
+},
+{
+"createdAt": "2021-01-19T07:33:12Z",
+"number": 268,
+"state": "open",
+"title": "Get Z score by probability",
+"url": "https://github.com/jstat/jstat/issues/268"
+},
+{
+"createdAt": "2018-12-07T04:49:36Z",
+"number": 237,
+"state": "open",
+"title": "non-central-f distribution",
+"url": "https://github.com/jstat/jstat/issues/237"
+},
+{
+"createdAt": "2016-12-08T07:36:35Z",
+"number": 198,
+"state": "open",
+"title": "Givien n,p, and result in binomial cdf ,can i get k ?",
+"url": "https://github.com/jstat/jstat/issues/198"
+},
+{
+"createdAt": "2015-10-08T21:12:06Z",
+"number": 168,
+"state": "open",
+"title": "unwrapping prevents composition",
+"url": "https://github.com/jstat/jstat/issues/168"
+},
+{
+"createdAt": "2022-12-05T03:48:57Z",
+"number": 283,
+"state": "closed",
+"title": "jStat.studentt.inv giving wrong result",
+"url": "https://github.com/jstat/jstat/issues/283"
+},
+{
+"createdAt": "2014-08-15T08:27:15Z",
+"number": 88,
+"state": "closed",
+"title": "Problem with jStat.studentt.inv",
+"url": "https://github.com/jstat/jstat/issues/88"
+},
+{
+"createdAt": "2014-11-06T22:39:03Z",
+"number": 108,
+"state": "closed",
+"title": "jStat.exponential.inv takes 2 parameters",
+"url": "https://github.com/jstat/jstat/issues/108"
+},
+{
+"createdAt": "2014-11-06T22:50:39Z",
+"number": 109,
+"state": "closed",
+"title": "jStat.uniform.inv is not defined",
+"url": "https://github.com/jstat/jstat/issues/109"
+},
+{
+"createdAt": "2015-09-12T18:17:07Z",
+"number": 162,
+"state": "closed",
+"title": "Add Laplace (Double Exponential) Distribution functions",
+"url": "https://github.com/jstat/jstat/issues/162"
+},
+{
+"createdAt": "2016-03-16T16:29:20Z",
+"number": 185,
+"state": "closed",
+"title": "in the doc, add a usage example",
+"url": "https://github.com/jstat/jstat/issues/185"
+},
+{
+"createdAt": "2017-09-20T10:52:57Z",
+"number": 218,
+"state": "closed",
+"title": "jStat.chisquare.inv wrong behaviour : Am I missing something ?",
+"url": "https://github.com/jstat/jstat/issues/218"
+},
+{
+"createdAt": "2020-03-03T15:00:19Z",
+"number": 253,
+"state": "closed",
+"title": "jStat.studentt.inv returns very different result from Microsoft Excel equivalent INVT",
+"url": "https://github.com/jstat/jstat/issues/253"
+},
+{
+"createdAt": "2014-06-25T04:09:12Z",
+"number": 79,
+"state": "closed",
+"title": "Is there an equivalent to the Excel FINV function",
+"url": "https://github.com/jstat/jstat/issues/79"
+},
+{
+"createdAt": "2014-11-19T13:22:50Z",
+"number": 113,
+"state": "closed",
+"title": "erfcinv is actually erfinv",
+"url": "https://github.com/jstat/jstat/issues/113"
+},
+{
+"createdAt": "2015-10-03T21:50:31Z",
+"number": 167,
+"state": "closed",
+"title": "gauss_jacobi, mutating inv, aug",
+"url": "https://github.com/jstat/jstat/issues/167"
+}
+],
+"prs|jstat/jstat|inv": [
+{
+"createdAt": "2026-12-08T03:35:53Z",
+"number": 309,
+"state": "open",
+"title": "Return exact medians for symmetric beta distributions",
+"url": "https://github.com/jstat/jstat/pull/309"
+},
+{
+"createdAt": "2026-12-08T02:38:10Z",
+"number": 308,
+"state": "open",
+"title": "Improve inverse gamma initialization in the lower tail",
+"url": "https://github.com/jstat/jstat/pull/308"
+},
+{
+"createdAt": "2026-12-07T12:11:43Z",
+"number": 305,
+"state": "open",
+"title": "Preserve erfc tails and normal inverse accuracy",
+"url": "https://github.com/jstat/jstat/pull/305"
+},
+{
+"createdAt": "2023-11-07T14:28:28Z",
+"number": 290,
+"state": "open",
+"title": "[ENH]  adding `inv` for Laplace distribution",
+"url": "https://github.com/jstat/jstat/pull/290"
+},
+{
+"createdAt": "2026-03-31T10:10:26Z",
+"number": 299,
+"state": "open",
+"title": "feat: implement `kumaraswamy-variance`",
+"url": "https://github.com/jstat/jstat/pull/299"
+},
+{
+"createdAt": "2021-03-01T16:32:09Z",
+"number": 271,
+"state": "open",
+"title": "Typescript type definitions",
+"url": "https://github.com/jstat/jstat/pull/271"
+},
+{
+"createdAt": "2012-02-12T22:08:51Z",
+"number": 39,
+"state": "merged",
+"title": "Added central F distribution",
+"url": "https://github.com/jstat/jstat/pull/39"
+},
+{
+"createdAt": "2014-12-27T05:15:23Z",
+"number": 120,
+"state": "closed",
+"title": "Add tests for the ChiSquare Distribution",
+"url": "https://github.com/jstat/jstat/pull/120"
+},
+{
+"createdAt": "2014-11-06T23:29:17Z",
+"number": 110,
+"state": "closed",
+"title": "Fix #109, define uniform.inv & test, Fix #108",
+"url": "https://github.com/jstat/jstat/pull/110"
+},
+{
+"createdAt": "2015-07-09T19:47:03Z",
+"number": 149,
+"state": "closed",
+"title": "Add quantile function, triangular.inv(), for triangular distribution",
+"url": "https://github.com/jstat/jstat/pull/149"
+},
+{
+"createdAt": "2015-07-09T20:22:24Z",
+"number": 150,
+"state": "closed",
+"title": "Add quantile function for Pareto distribution: pareto.inv()",
+"url": "https://github.com/jstat/jstat/pull/150"
+},
+{
+"createdAt": "2015-07-09T21:23:21Z",
+"number": 152,
+"state": "closed",
+"title": "Add quantile function for Kumaraswamy distribution: kumaraswamy.inv()",
+"url": "https://github.com/jstat/jstat/pull/152"
+},
+{
+"createdAt": "2015-07-14T22:54:13Z",
+"number": 156,
+"state": "closed",
+"title": "Fix issue #96 (PDFs return inconsistent values outside of support)",
+"url": "https://github.com/jstat/jstat/pull/156"
+},
+{
+"createdAt": "2014-09-02T17:23:38Z",
+"number": 91,
+"state": "closed",
+"title": "Fix issue #88, Problem with jStat.studentt.inv",
+"url": "https://github.com/jstat/jstat/pull/91"
+},
+{
+"createdAt": "2014-09-05T17:17:52Z",
+"number": 95,
+"state": "closed",
+"title": "Adding more Linear Algebra Tests & Fix .inv() Bug",
+"url": "https://github.com/jstat/jstat/pull/95"
+}
+],
+"issues|jstat/jstat|normal inv": [
+{
+"createdAt": "2026-12-07T05:16:03Z",
+"number": 302,
+"state": "open",
+"title": "Inaccurate inverse CDFs: beta.inv at the median, chisquare/gamma.inv and normal.inv in the tails",
+"url": "https://github.com/jstat/jstat/issues/302"
+},
+{
+"createdAt": "2016-05-16T17:37:50Z",
+"number": 192,
+"state": "open",
+"title": "Can't import jStat in Meteor",
+"url": "https://github.com/jstat/jstat/issues/192"
+},
+{
+"createdAt": "2021-01-19T07:33:12Z",
+"number": 268,
+"state": "open",
+"title": "Get Z score by probability",
+"url": "https://github.com/jstat/jstat/issues/268"
+},
+{
+"createdAt": "2016-12-08T07:36:35Z",
+"number": 198,
+"state": "open",
+"title": "Givien n,p, and result in binomial cdf ,can i get k ?",
+"url": "https://github.com/jstat/jstat/issues/198"
+},
+{
+"createdAt": "2014-11-19T13:22:50Z",
+"number": 113,
+"state": "closed",
+"title": "erfcinv is actually erfinv",
+"url": "https://github.com/jstat/jstat/issues/113"
+}
+],
+"prs|jstat/jstat|normal inv": [
+{
+"createdAt": "2026-12-07T12:11:43Z",
+"number": 305,
+"state": "open",
+"title": "Preserve erfc tails and normal inverse accuracy",
+"url": "https://github.com/jstat/jstat/pull/305"
+}
+],
+"issues|jstat/jstat|erf": [],
+"prs|jstat/jstat|erf": [
+{
+"createdAt": "2026-12-07T12:11:43Z",
+"number": 305,
+"state": "open",
+"title": "Preserve erfc tails and normal inverse accuracy",
+"url": "https://github.com/jstat/jstat/pull/305"
+}
+],
+"issues|jstat/jstat|precision": [
+{
+"createdAt": "2019-06-19T13:39:27Z",
+"number": 245,
+"state": "open",
+"title": "There is no collinearity check while calculating Regression Coefficients",
+"url": "https://github.com/jstat/jstat/issues/245"
+},
+{
+"createdAt": "2015-02-13T20:57:37Z",
+"number": 130,
+"state": "open",
+"title": "Accuracy of gammafn",
+"url": "https://github.com/jstat/jstat/issues/130"
+},
+{
+"createdAt": "2026-09-23T16:35:25Z",
+"number": 300,
+"state": "open",
+"title": "BUG: noncentralt.cdf stops before the significant terms at ncp=30 and returns zero at ncp=40",
+"url": "https://github.com/jstat/jstat/issues/300"
+},
+{
+"createdAt": "2012-01-21T00:42:51Z",
+"number": 29,
+"state": "closed",
+"title": "gammaln precision error",
+"url": "https://github.com/jstat/jstat/issues/29"
+},
+{
+"createdAt": "2012-02-04T16:43:39Z",
+"number": 36,
+"state": "closed",
+"title": "poisson cdf returns values >1",
+"url": "https://github.com/jstat/jstat/issues/36"
+}
+],
+"prs|jstat/jstat|precision": [],
+"issues|jstat/jstat|accuracy": [
+{
+"createdAt": "2026-12-09T13:26:24Z",
+"number": 314,
+"state": "open",
+"title": "Elementary inverse CDFs lose far-tail accuracy (exponential, weibull, kumaraswamy, cauchy)",
+"url": "https://github.com/jstat/jstat/issues/314"
+},
+{
+"createdAt": "2026-12-07T05:16:03Z",
+"number": 302,
+"state": "open",
+"title": "Inaccurate inverse CDFs: beta.inv at the median, chisquare/gamma.inv and normal.inv in the tails",
+"url": "https://github.com/jstat/jstat/issues/302"
+},
+{
+"createdAt": "2015-02-13T20:57:37Z",
+"number": 130,
+"state": "open",
+"title": "Accuracy of gammafn",
+"url": "https://github.com/jstat/jstat/issues/130"
+},
+{
+"createdAt": "2024-01-24T23:31:22Z",
+"number": 293,
+"state": "open",
+"title": "jStat.poisson - error for a large lambda",
+"url": "https://github.com/jstat/jstat/issues/293"
+},
+{
+"createdAt": "2015-07-30T09:35:40Z",
+"number": 159,
+"state": "open",
+"title": "Adding log pdf methods to the distribution objects",
+"url": "https://github.com/jstat/jstat/issues/159"
+},
+{
+"createdAt": "2014-10-02T05:46:35Z",
+"number": 103,
+"state": "open",
+"title": "jStat.studentt.pdf(x, dof) fails for larger dof",
+"url": "https://github.com/jstat/jstat/issues/103"
+},
+{
+"createdAt": "2015-12-18T03:00:03Z",
+"number": 182,
+"state": "open",
+"title": "Chi2 Distribution at Extremes",
+"url": "https://github.com/jstat/jstat/issues/182"
+},
+{
+"createdAt": "2026-09-23T16:35:25Z",
+"number": 300,
+"state": "open",
+"title": "BUG: noncentralt.cdf stops before the significant terms at ncp=30 and returns zero at ncp=40",
+"url": "https://github.com/jstat/jstat/issues/300"
+},
+{
+"createdAt": "2022-09-02T21:11:15Z",
+"number": 280,
+"state": "closed",
+"title": "geomean not useful for real world data, since `product(arr)` quickly over/underflows",
+"url": "https://github.com/jstat/jstat/issues/280"
+},
+{
+"createdAt": "2018-03-07T22:58:49Z",
+"number": 228,
+"state": "closed",
+"title": "binomial cdf fails for large n",
+"url": "https://github.com/jstat/jstat/issues/228"
+}
+],
+"prs|jstat/jstat|accuracy": [
+{
+"createdAt": "2026-12-07T12:11:43Z",
+"number": 305,
+"state": "open",
+"title": "Preserve erfc tails and normal inverse accuracy",
+"url": "https://github.com/jstat/jstat/pull/305"
+},
+{
+"createdAt": "2026-12-07T12:43:36Z",
+"number": 307,
+"state": "open",
+"title": "Sum noncentral t probabilities around the coefficient mode",
+"url": "https://github.com/jstat/jstat/pull/307"
+},
+{
+"createdAt": "2026-12-08T03:35:53Z",
+"number": 309,
+"state": "open",
+"title": "Return exact medians for symmetric beta distributions",
+"url": "https://github.com/jstat/jstat/pull/309"
+},
+{
+"createdAt": "2012-01-06T17:52:20Z",
+"number": 28,
+"state": "merged",
+"title": "improved numerical stability using logs",
+"url": "https://github.com/jstat/jstat/pull/28"
+},
+{
+"createdAt": "2015-05-05T15:11:35Z",
+"number": 137,
+"state": "closed",
+"title": "Limit max dof on studentt pdf",
+"url": "https://github.com/jstat/jstat/pull/137"
+}
+],
+"issues|jstat/jstat|tail": [
+{
+"createdAt": "2026-12-09T13:26:24Z",
+"number": 314,
+"state": "open",
+"title": "Elementary inverse CDFs lose far-tail accuracy (exponential, weibull, kumaraswamy, cauchy)",
+"url": "https://github.com/jstat/jstat/issues/314"
+},
+{
+"createdAt": "2026-12-07T05:16:03Z",
+"number": 302,
+"state": "open",
+"title": "Inaccurate inverse CDFs: beta.inv at the median, chisquare/gamma.inv and normal.inv in the tails",
+"url": "https://github.com/jstat/jstat/issues/302"
+},
+{
+"createdAt": "2026-09-23T16:35:25Z",
+"number": 300,
+"state": "open",
+"title": "BUG: noncentralt.cdf stops before the significant terms at ncp=30 and returns zero at ncp=40",
+"url": "https://github.com/jstat/jstat/issues/300"
+},
+{
+"createdAt": "2015-12-18T03:00:03Z",
+"number": 182,
+"state": "open",
+"title": "Chi2 Distribution at Extremes",
+"url": "https://github.com/jstat/jstat/issues/182"
+},
+{
+"createdAt": "2020-11-11T15:01:55Z",
+"number": 264,
+"state": "open",
+"title": "jStat.studentt.inv( p, dof ) info",
+"url": "https://github.com/jstat/jstat/issues/264"
+},
+{
+"createdAt": "2022-12-05T03:48:57Z",
+"number": 283,
+"state": "closed",
+"title": "jStat.studentt.inv giving wrong result",
+"url": "https://github.com/jstat/jstat/issues/283"
+},
+{
+"createdAt": "2015-03-17T19:51:40Z",
+"number": 131,
+"state": "closed",
+"title": "Add non-central t distribution",
+"url": "https://github.com/jstat/jstat/issues/131"
+},
+{
+"createdAt": "2017-09-20T10:52:57Z",
+"number": 218,
+"state": "closed",
+"title": "jStat.chisquare.inv wrong behaviour : Am I missing something ?",
+"url": "https://github.com/jstat/jstat/issues/218"
+}
+],
+"prs|jstat/jstat|tail": [
+{
+"createdAt": "2026-12-08T02:38:10Z",
+"number": 308,
+"state": "open",
+"title": "Improve inverse gamma initialization in the lower tail",
+"url": "https://github.com/jstat/jstat/pull/308"
+},
+{
+"createdAt": "2026-12-08T03:35:53Z",
+"number": 309,
+"state": "open",
+"title": "Return exact medians for symmetric beta distributions",
+"url": "https://github.com/jstat/jstat/pull/309"
+},
+{
+"createdAt": "2026-12-07T12:16:44Z",
+"number": 306,
+"state": "open",
+"title": "Accept zero sample proportions in pooled z tests",
+"url": "https://github.com/jstat/jstat/pull/306"
+},
+{
+"createdAt": "2026-12-07T12:11:43Z",
+"number": 305,
+"state": "open",
+"title": "Preserve erfc tails and normal inverse accuracy",
+"url": "https://github.com/jstat/jstat/pull/305"
+},
+{
+"createdAt": "2026-12-07T11:50:04Z",
+"number": 303,
+"state": "open",
+"title": "Avoid intermediate overflow in Poisson probabilities",
+"url": "https://github.com/jstat/jstat/pull/303"
+},
+{
+"createdAt": "2020-12-14T19:53:45Z",
+"number": 266,
+"state": "open",
+"title": "Added two-sample independent t-test",
+"url": "https://github.com/jstat/jstat/pull/266"
+},
+{
+"createdAt": "2015-07-05T19:39:07Z",
+"number": 146,
+"state": "closed",
+"title": "Rename file `MIT-LICENSE.txt` to `LICENSE`",
+"url": "https://github.com/jstat/jstat/pull/146"
+}
+]
+}

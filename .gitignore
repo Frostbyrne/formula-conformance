@@ -1,0 +1,14 @@
+# regenerable environments and build outputs
+.venv/
+.tmpenv/
+harness/js/node_modules/
+harness/py-rust/.venv/
+harness/py-rust/.venv-pycel/
+harness/py-rust/.pythons/
+node_modules/
+__pycache__/
+*.pyc
+# fetched specification files (never committed; see README "Bases")
+.specdl/
+# driver self-test output
+driver/selftest/results/

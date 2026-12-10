@@ -1,0 +1,2004 @@
+[
+ {
+  "id": "IC-1",
+  "engine": "ironcalc",
+  "repo": "ironcalc/IronCalc",
+  "severity": "high",
+  "title": "VAR/STDEV lose all precision for data with a large common offset (one-pass sum-of-squares)",
+  "search": [
+   "STDEV precision",
+   "VAR cancellation",
+   "STDEV #NUM!",
+   "variance"
+  ],
+  "items": [
+   {
+    "xl": "=STDEV(1000000001,1000000002,1000000003)",
+    "expect": {
+     "t": "n",
+     "v": 1.0
+    },
+    "ref": "exact: sample sd of {1,2,3} shifted by 1e9"
+   },
+   {
+    "xl": "=VAR(100000001,100000002,100000003)",
+    "expect": {
+     "t": "n",
+     "v": 1.0
+    },
+    "ref": "exact"
+   },
+   {
+    "xl": "=STDEV(10000000001,10000000002,10000000003,10000000004,10000000005,10000000006,10000000007,10000000008,10000000009,10000000010)",
+    "expect": {
+     "t": "n",
+     "v": 3.0276503540974917
+    },
+    "ref": "OpenFormula test case of.stats.0868 (sqrt(55/6))"
+   }
+  ]
+ },
+ {
+  "id": "IC-2",
+  "engine": "ironcalc",
+  "repo": "ironcalc/IronCalc",
+  "severity": "medium",
+  "title": "TEXT() / number formats round exact .5 ties to even (TEXT(2.5,\"0\") = \"2\")",
+  "search": [
+   "TEXT rounding",
+   "format rounding half",
+   "number format round"
+  ],
+  "items": [
+   {
+    "xl": "=TEXT(2.5,\"0\")",
+    "expect": {
+     "t": "s",
+     "v": "3"
+    },
+    "ref": "Excel/ODF number-format rounding is half away from zero; 2.5 is exact in binary"
+   },
+   {
+    "xl": "=TEXT(1234.5,\"#,##0\")",
+    "expect": {
+     "t": "s",
+     "v": "1,235"
+    },
+    "ref": "exact case ex.text.0119"
+   },
+   {
+    "xl": "=TEXT(0.125,\"0.00\")",
+    "expect": {
+     "t": "s",
+     "v": "0.13"
+    },
+    "ref": "0.125 is exact in binary"
+   }
+  ]
+ },
+ {
+  "id": "IC-3",
+  "engine": "ironcalc",
+  "repo": "ironcalc/IronCalc",
+  "severity": "medium",
+  "title": "STDEVA/STDEVPA ignore logical values typed directly as arguments (#DIV/0!)",
+  "search": [
+   "STDEVA",
+   "STDEVPA"
+  ],
+  "items": [
+   {
+    "xl": "=STDEVA(TRUE,FALSE)",
+    "expect": {
+     "t": "n",
+     "v": 0.7071067811865476
+    },
+    "ref": "Microsoft STDEVA docs: TRUE evaluates as 1, FALSE as 0; OpenFormula case of.stats.0872"
+   },
+   {
+    "xl": "=STDEVPA(TRUE,FALSE)",
+    "expect": {
+     "t": "n",
+     "v": 0.5
+    },
+    "ref": "OpenFormula case of.stats.0880"
+   }
+  ]
+ },
+ {
+  "id": "IC-4",
+  "engine": "ironcalc",
+  "repo": "ironcalc/IronCalc",
+  "severity": "low",
+  "title": "MAXA/MINA skip a text value in a single-cell reference (a range containing the same cell counts it as 0)",
+  "search": [
+   "MAXA",
+   "MINA"
+  ],
+  "items": [
+   {
+    "xl": "=MAXA(-1,B7)",
+    "cells": {
+     "B7": "Hello"
+    },
+    "expect": {
+     "t": "n",
+     "v": 0.0
+    },
+    "ref": "Microsoft MAXA docs: references containing text evaluate as 0; OpenFormula case of.stats.0771"
+   },
+   {
+    "xl": "=MINA(1,B7)",
+    "cells": {
+     "B7": "Hello"
+    },
+    "expect": {
+     "t": "n",
+     "v": 0.0
+    },
+    "ref": "OpenFormula case of.stats.0785"
+   }
+  ]
+ },
+ {
+  "id": "IC-5",
+  "engine": "ironcalc",
+  "repo": "ironcalc/IronCalc",
+  "severity": "low",
+  "title": "T.TEST/TTEST paired (type 1) with arrays of different length returns a value instead of #N/A",
+  "search": [
+   "TTEST",
+   "T.TEST"
+  ],
+  "items": [
+   {
+    "xl": "=T.TEST({1,2,4,8,16},{32,64,128,256,512,1024},1,1)",
+    "expect": {
+     "t": "e",
+     "v": "#N/A"
+    },
+    "ref": "Microsoft T.TEST docs: paired test with different number of data points returns #N/A"
+   }
+  ]
+ },
+ {
+  "id": "IC-6",
+  "engine": "ironcalc",
+  "repo": "ironcalc/IronCalc",
+  "severity": "medium",
+  "title": "FV/PMT/PV lose accuracy for tiny non-zero rates (catastrophic cancellation in (1+r)^n-1)",
+  "search": [
+   "FV precision",
+   "PMT small rate",
+   "financial precision"
+  ],
+  "items": [
+   {
+    "xl": "=FV(1E-15,360,-100)",
+    "expect": {
+     "t": "n",
+     "v": 36000.00000000646
+    },
+    "ref": "exact (mpmath); FV(0,360,-100)=36000"
+   },
+   {
+    "xl": "=PMT(1E-15,360,100000)",
+    "expect": {
+     "t": "n",
+     "v": -277.7777777778279
+    },
+    "ref": "exact case ex.financial.0027"
+   },
+   {
+    "xl": "=FV(1E-12,120,-1,0,0)",
+    "expect": {
+     "t": "n",
+     "v": 120.00000000714
+    },
+    "ref": "exact case ex.financial.0016"
+   }
+  ]
+ },
+ {
+  "id": "IC-7",
+  "engine": "ironcalc",
+  "repo": "ironcalc/IronCalc",
+  "severity": "low",
+  "title": "Student-t and chi-square tails: T.INV.2T(1E-12,4) off by 2.2e-5 relative, T.DIST near 0 loses the O(x) term",
+  "search": [
+   "T.INV precision",
+   "T.DIST accuracy",
+   "CHISQ.INV accuracy"
+  ],
+  "items": [
+   {
+    "xl": "=T.INV.2T(1E-12,4)",
+    "expect": {
+     "t": "n",
+     "v": 1565.08351516786
+    },
+    "ref": "exact case ex.stats.0228 (mpmath, cross-checked with scipy)"
+   },
+   {
+    "xl": "=CHISQ.INV.RT(1E-10,3)",
+    "expect": {
+     "t": "n",
+     "v": 49.542155927523666
+    },
+    "ref": "exact case ex.stats.0287"
+   },
+   {
+    "xl": "=T.DIST(1E-8,4,TRUE)",
+    "expect": {
+     "t": "n",
+     "v": 0.50000000375
+    },
+    "ref": "exact case ex.stats.0197"
+   }
+  ]
+ },
+ {
+  "id": "IC-8",
+  "engine": "ironcalc",
+  "repo": "ironcalc/IronCalc",
+  "severity": "low",
+  "title": "UNICHAR of a lone surrogate code point returns #VALUE! (Microsoft documents #N/A)",
+  "search": [
+   "UNICHAR"
+  ],
+  "items": [
+   {
+    "xl": "=UNICHAR(55296)",
+    "expect": {
+     "t": "e",
+     "v": "#N/A"
+    },
+    "ref": "Microsoft UNICHAR docs (excel-documented case xl.text.0081)"
+   }
+  ]
+ },
+ {
+  "id": "HF-1",
+  "engine": "hyperformula",
+  "repo": "handsontable/hyperformula",
+  "severity": "high",
+  "title": "INT truncates toward zero for negative numbers (INT(-8.9) = -8)",
+  "search": [
+   "INT negative",
+   "INT function"
+  ],
+  "items": [
+   {
+    "xl": "=INT(-8.9)",
+    "expect": {
+     "t": "n",
+     "v": -9.0
+    },
+    "ref": "Microsoft INT docs example: =INT(-8.9) gives -9"
+   },
+   {
+    "xl": "=INT(-0.5)",
+    "expect": {
+     "t": "n",
+     "v": -1.0
+    },
+    "ref": "floor(-0.5)"
+   }
+  ],
+  "hf_4_0_0_static": "unchanged in 4.0.0 (intFunc still returns -floor(-x) for negatives)"
+ },
+ {
+  "id": "HF-2",
+  "engine": "hyperformula",
+  "repo": "handsontable/hyperformula",
+  "severity": "high",
+  "title": "EDATE clamps to day 28 in February of leap years (EDATE(DATE(2024,1,31),1) = 2024-02-28)",
+  "search": [
+   "EDATE",
+   "EDATE leap year",
+   "EDATE february"
+  ],
+  "items": [
+   {
+    "xl": "=EDATE(DATE(2024,1,31),1)",
+    "expect": {
+     "t": "n",
+     "v": 45351.0
+    },
+    "ref": "2024-02-29 (exact case ex.date.0032)"
+   },
+   {
+    "xl": "=EDATE(DATE(2024,3,31),-1)",
+    "expect": {
+     "t": "n",
+     "v": 45351.0
+    },
+    "ref": "2024-02-29"
+   }
+  ],
+  "hf_4_0_0_static": "FIXED in 4.0.0 (truncateDayInMonth is now leap-year aware)"
+ },
+ {
+  "id": "HF-3",
+  "engine": "hyperformula",
+  "repo": "handsontable/hyperformula",
+  "severity": "medium",
+  "title": "ISOWEEKNUM and WEEKNUM(...,21) return 53 for 2024-12-30 (ISO week 1 of 2025)",
+  "search": [
+   "ISOWEEKNUM",
+   "WEEKNUM 21",
+   "week number"
+  ],
+  "items": [
+   {
+    "xl": "=ISOWEEKNUM(DATE(2024,12,30))",
+    "expect": {
+     "t": "n",
+     "v": 1.0
+    },
+    "ref": "ISO 8601 (exact case ex.date.0172)"
+   },
+   {
+    "xl": "=WEEKNUM(DATE(2024,12,30),21)",
+    "expect": {
+     "t": "n",
+     "v": 1.0
+    },
+    "ref": "exact case ex.date.0170"
+   }
+  ],
+  "hf_4_0_0_static": "unchanged in 4.0.0 (isoweeknum/weeknum bodies identical)"
+ },
+ {
+  "id": "HF-4",
+  "engine": "hyperformula",
+  "repo": "handsontable/hyperformula",
+  "severity": "medium",
+  "title": "Integer arguments are not truncated: FIND start 2.9 returns 2.9, ROUND(1/3,2.9) = 0.3336, EOMONTH months 2.7 gives #NUM!",
+  "search": [
+   "FIND start",
+   "ROUND non-integer digits",
+   "EOMONTH decimal",
+   "truncate argument"
+  ],
+  "items": [
+   {
+    "xl": "=FIND(\"b\",\"bbbb\",2.9)",
+    "expect": {
+     "t": "n",
+     "v": 2.0
+    },
+    "ref": "OpenFormula case of.text.0959; Excel truncates start_num"
+   },
+   {
+    "xl": "=ROUND(1/3,2.9)",
+    "expect": {
+     "t": "n",
+     "v": 0.33
+    },
+    "ref": "OpenFormula case of.rounding.0529"
+   },
+   {
+    "xl": "=EOMONTH(DATE(2024,1,15),2.7)",
+    "expect": {
+     "t": "n",
+     "v": 45382.0
+    },
+    "ref": "exact case ex.date.0048 (months truncated to 2)"
+   }
+  ],
+  "hf_4_0_0_static": "unchanged in 4.0.0 (find body identical; RoundingPlugin identical apart from the header)"
+ },
+ {
+  "id": "HF-5",
+  "engine": "hyperformula",
+  "repo": "handsontable/hyperformula",
+  "severity": "medium",
+  "title": "Legacy compatibility functions require the new-style arity (NORMSDIST(z), LOGNORMDIST(x,m,s), HYPGEOMDIST(4 args), BETADIST(3 args) return #N/A)",
+  "search": [
+   "NORMSDIST",
+   "LOGNORMDIST",
+   "HYPGEOMDIST",
+   "BETADIST"
+  ],
+  "items": [
+   {
+    "xl": "=NORMSDIST(-0.5)",
+    "expect": {
+     "t": "n",
+     "v": 0.3085375387259869
+    },
+    "ref": "Microsoft NORMSDIST(z) has one argument; exact case ex.stats.0024"
+   },
+   {
+    "xl": "=LOGNORMDIST(1,1,4)",
+    "expect": {
+     "t": "n",
+     "v": 0.4012936743170763
+    },
+    "ref": "Microsoft LOGNORMDIST(x,mean,sd); mpmath"
+   },
+   {
+    "xl": "=HYPGEOMDIST(2,3,3,6)",
+    "expect": {
+     "t": "n",
+     "v": 0.45
+    },
+    "ref": "Microsoft HYPGEOMDIST has 4 arguments; OpenFormula case of.stats.0724"
+   },
+   {
+    "xl": "=BETADIST(0.5,3,4)",
+    "expect": {
+     "t": "n",
+     "v": 0.65625
+    },
+    "ref": "Microsoft BETADIST(x,alpha,beta,[A],[B]); mpmath"
+   }
+  ],
+  "hf_4_0_0_static": "unchanged in 4.0.0 (StatisticalPlugin identical apart from the header)"
+ },
+ {
+  "id": "HF-6",
+  "engine": "hyperformula",
+  "repo": "handsontable/hyperformula",
+  "severity": "low",
+  "title": "SUBSTITUTE with empty old_text inserts new_text between every character",
+  "search": [
+   "SUBSTITUTE empty"
+  ],
+  "items": [
+   {
+    "xl": "=SUBSTITUTE(\"abc\",\"\",\"x\")",
+    "expect": {
+     "t": "s",
+     "v": "abc"
+    },
+    "ref": "exact case ex.text.0076 (Excel and LibreOffice return the text unchanged)"
+   }
+  ],
+  "hf_4_0_0_static": "unchanged in 4.0.0 (substitute body identical)"
+ },
+ {
+  "id": "HF-7",
+  "engine": "hyperformula",
+  "repo": "handsontable/hyperformula",
+  "severity": "medium",
+  "title": "TEXT does not understand the thousands separator: TEXT(1234.567,\"#,##0.00\") = \"1235,##0.00\"",
+  "search": [
+   "TEXT format thousands",
+   "TEXT function format"
+  ],
+  "items": [
+   {
+    "xl": "=TEXT(1234.567,\"#,##0.00\")",
+    "expect": {
+     "t": "s",
+     "v": "1,234.57"
+    },
+    "ref": "exact case ex.text.0115"
+   }
+  ],
+  "hf_4_0_0_static": "probably FIXED in 4.0.0 (number-format code rewritten with grouping-separator support)"
+ },
+ {
+  "id": "HF-8",
+  "engine": "hyperformula",
+  "repo": "handsontable/hyperformula",
+  "severity": "high",
+  "title": "Number literals with an upper-case exponent (1E-10) are a parse error",
+  "search": [
+   "scientific notation",
+   "exponent parse",
+   "1E"
+  ],
+  "items": [
+   {
+    "xl": "=1E-10",
+    "expect": {
+     "t": "n",
+     "v": 1e-10
+    },
+    "ref": "Excel accepts and displays upper-case E"
+   },
+   {
+    "xl": "=NORM.S.INV(1E-3)",
+    "expect": {
+     "t": "n",
+     "v": -3.090232306167813
+    },
+    "ref": "mpmath"
+   }
+  ],
+  "hf_4_0_0_static": "FIXED in 4.0.0 (number token regex is now case-insensitive)"
+ },
+ {
+  "id": "HF-9",
+  "engine": "hyperformula",
+  "repo": "handsontable/hyperformula",
+  "severity": "low",
+  "title": "EFFECT(0,npery) returns 0 instead of #NUM!",
+  "search": [
+   "EFFECT"
+  ],
+  "items": [
+   {
+    "xl": "=EFFECT(0,12)",
+    "expect": {
+     "t": "e",
+     "v": "#NUM!"
+    },
+    "ref": "Microsoft EFFECT docs: nominal_rate <= 0 gives #NUM!"
+   }
+  ],
+  "hf_4_0_0_static": "unchanged in 4.0.0 (FinancialPlugin identical apart from the header)"
+ },
+ {
+  "id": "JSTAT-1",
+  "engine": "hyperformula",
+  "repo": "handsontable/hyperformula",
+  "severity": "medium",
+  "shared_with": [
+   "formulajs",
+   "ffp"
+  ],
+  "upstream": "jstat/jstat",
+  "title": "Normal inverse and erf inaccurate in the tails (jStat): NORM.S.INV(1e-20) = -9.1469 (true -9.2623), ERF(1e-300) = 1.1e-16",
+  "search": [
+   "NORM.S.INV accuracy",
+   "NORMSINV tail",
+   "ERF small"
+  ],
+  "items": [
+   {
+    "xl": "=NORM.S.INV(1e-20)",
+    "js": "F.NORM.S.INV(1e-20)",
+    "expect": {
+     "t": "n",
+     "v": -9.262340089798409
+    },
+    "ref": "mpmath; IronCalc and formulas give -9.2623400897984"
+   },
+   {
+    "xl": "=ERF(1e-300)",
+    "js": "F.ERF(1e-300)",
+    "expect": {
+     "t": "n",
+     "v": 1.1283791670955126e-300
+    },
+    "ref": "exact case ex.stats.0373"
+   },
+   {
+    "xl": "=CHISQ.DIST.RT(100,3)",
+    "js": "F.CHISQ.DIST.RT(100,3)",
+    "expect": {
+     "t": "n",
+     "v": 1.554159431389605e-21
+    },
+    "ref": "exact case ex.stats.0255"
+   }
+  ],
+  "hf_4_0_0_static": "unchanged in 4.0.0 (bundled jStat code identical)"
+ },
+ {
+  "id": "FJ-1",
+  "engine": "formulajs",
+  "repo": "formulajs/formulajs",
+  "severity": "high",
+  "title": "Legacy compatibility functions alias the 2010 functions with different meaning: NORMSDIST, CHIDIST, LOGNORMDIST return densities; CHIINV and TINV use the wrong tail",
+  "search": [
+   "NORMSDIST",
+   "CHIDIST",
+   "CHIINV",
+   "TINV",
+   "LOGNORMDIST"
+  ],
+  "items": [
+   {
+    "xl": "=NORMSDIST(-0.5)",
+    "js": "F.NORMSDIST(-0.5)",
+    "expect": {
+     "t": "n",
+     "v": 0.3085375387259869
+    },
+    "ref": "exact case ex.stats.0024"
+   },
+   {
+    "xl": "=CHIDIST(0.5,1)",
+    "js": "F.CHIDIST(0.5,1)",
+    "expect": {
+     "t": "n",
+     "v": 0.4795001221869535
+    },
+    "ref": "exact case ex.stats.0240 (right tail)"
+   },
+   {
+    "xl": "=CHIINV(0.93,1)",
+    "js": "F.CHIINV(0.93,1)",
+    "expect": {
+     "t": "n",
+     "v": 0.007716715544951971
+    },
+    "ref": "exact case ex.stats.0279 (right tail)"
+   },
+   {
+    "xl": "=TINV(0.546449,60)",
+    "js": "F.TINV(0.546449,60)",
+    "expect": {
+     "t": "n",
+     "v": 0.6065330758257551
+    },
+    "ref": "exact case ex.stats.0223 (two-tailed)"
+   },
+   {
+    "xl": "=LOGNORMDIST(1,1,4)",
+    "js": "F.LOGNORMDIST(1,1,4)",
+    "expect": {
+     "t": "n",
+     "v": 0.4012936743170763
+    },
+    "ref": "mpmath (cumulative)"
+   }
+  ]
+ },
+ {
+  "id": "FJ-2",
+  "engine": "formulajs",
+  "repo": "formulajs/formulajs",
+  "severity": "high",
+  "title": "T.DIST(x,df,cumulative) is implemented as legacy TDIST(x,df,tails): T.DIST(0.5,1,TRUE) gives #NUM!",
+  "search": [
+   "T.DIST",
+   "TDIST"
+  ],
+  "items": [
+   {
+    "xl": "=T.DIST(0.5,1,TRUE)",
+    "js": "F.T.DIST(0.5,1,true)",
+    "expect": {
+     "t": "n",
+     "v": 0.6475836176504333
+    },
+    "ref": "exact case ex.stats.0157"
+   },
+   {
+    "xl": "=T.DIST(0.5,1,FALSE)",
+    "js": "F.T.DIST(0.5,1,false)",
+    "expect": {
+     "t": "n",
+     "v": 0.25464790894703254
+    },
+    "ref": "Cauchy density 1/(pi*1.25)"
+   }
+  ]
+ },
+ {
+  "id": "FJ-3",
+  "engine": "formulajs",
+  "repo": "formulajs/formulajs",
+  "severity": "medium",
+  "title": "SUBSTITUTE with instance_num replaces the wrong occurrence",
+  "search": [
+   "SUBSTITUTE instance",
+   "SUBSTITUTE occurrence"
+  ],
+  "items": [
+   {
+    "xl": "=SUBSTITUTE(\"aaa\",\"a\",\"b\",2)",
+    "js": "F.SUBSTITUTE('aaa','a','b',2)",
+    "expect": {
+     "t": "s",
+     "v": "aba"
+    },
+    "ref": "exact case ex.text.0074"
+   }
+  ]
+ },
+ {
+  "id": "FJ-4",
+  "engine": "formulajs",
+  "repo": "formulajs/formulajs",
+  "severity": "medium",
+  "title": "VALUE(\".5\") returns 5",
+  "search": [
+   "VALUE decimal",
+   "VALUE function"
+  ],
+  "items": [
+   {
+    "xl": "=VALUE(\".5\")",
+    "js": "F.VALUE('.5')",
+    "expect": {
+     "t": "n",
+     "v": 0.5
+    },
+    "ref": "exact case ex.text.0135"
+   }
+  ]
+ },
+ {
+  "id": "FJ-5",
+  "engine": "formulajs",
+  "repo": "formulajs/formulajs",
+  "severity": "medium",
+  "title": "TEXT ignores zero-padding format codes (TEXT(42,\"000000\") = \"42\")",
+  "search": [
+   "TEXT format",
+   "TEXT leading zeros"
+  ],
+  "items": [
+   {
+    "xl": "=TEXT(42,\"000000\")",
+    "js": "F.TEXT(42,'000000')",
+    "expect": {
+     "t": "s",
+     "v": "000042"
+    },
+    "ref": "exact case ex.text.0121"
+   }
+  ]
+ },
+ {
+  "id": "FJ-6",
+  "engine": "formulajs",
+  "repo": "formulajs/formulajs",
+  "severity": "medium",
+  "title": "DATE does not add 1900 to years 0-1899 (DATE(108,1,2) is year 108, Excel gives 2008-01-02)",
+  "search": [
+   "DATE year 1900",
+   "DATE two digit year"
+  ],
+  "items": [
+   {
+    "xl": "=DATE(108,1,2)",
+    "js": "F.DATE(108,1,2)",
+    "expect": {
+     "t": "n",
+     "v": 39449.0
+    },
+    "ref": "Microsoft DATE docs example (xl.date.0001); formulajs returns a JS Date, 2008-01-02 expected"
+   }
+  ]
+ },
+ {
+  "id": "FJ-7",
+  "engine": "formulajs",
+  "repo": "formulajs/formulajs",
+  "severity": "medium",
+  "title": "MID with num_chars 0 returns #VALUE! instead of \"\"",
+  "search": [
+   "MID"
+  ],
+  "items": [
+   {
+    "xl": "=MID(\"abc\",1,0)",
+    "js": "F.MID('abc',1,0)",
+    "expect": {
+     "t": "s",
+     "v": ""
+    },
+    "ref": "exact case ex.text.0017"
+   }
+  ]
+ },
+ {
+  "id": "FJ-8",
+  "engine": "formulajs",
+  "repo": "formulajs/formulajs",
+  "severity": "low",
+  "title": "UNICHAR truncates code points above U+FFFF to 16 bits (UNICHAR(128512) gives U+F600)",
+  "search": [
+   "UNICHAR"
+  ],
+  "items": [
+   {
+    "xl": "=UNICHAR(128512)",
+    "js": "F.UNICHAR(128512)",
+    "expect": {
+     "t": "s",
+     "v": "\ud83d\ude00"
+    },
+    "ref": "exact case ex.text.0109"
+   }
+  ]
+ },
+ {
+  "id": "FJ-9",
+  "engine": "formulajs",
+  "repo": "formulajs/formulajs",
+  "severity": "medium",
+  "title": "NETWORKDAYS with start_date after end_date returns -29 for January 2024 (23 working days)",
+  "search": [
+   "NETWORKDAYS negative",
+   "NETWORKDAYS"
+  ],
+  "items": [
+   {
+    "xl": "=NETWORKDAYS(DATE(2024,1,31),DATE(2024,1,1))",
+    "js": "F.NETWORKDAYS(new Date(Date.UTC(2024,0,31)), new Date(Date.UTC(2024,0,1)))",
+    "expect": {
+     "t": "n",
+     "v": -23.0
+    },
+    "ref": "exact case ex.date.0246"
+   }
+  ]
+ },
+ {
+  "id": "FJ-10",
+  "engine": "formulajs",
+  "repo": "formulajs/formulajs",
+  "severity": "low",
+  "title": "PROPER does not capitalise a letter that follows punctuation",
+  "search": [
+   "PROPER"
+  ],
+  "items": [
+   {
+    "xl": "=PROPER(\"HELLO.THERE\")",
+    "js": "F.PROPER('HELLO.THERE')",
+    "expect": {
+     "t": "s",
+     "v": "Hello.There"
+    },
+    "ref": "OpenFormula case of.text.0991; Excel capitalises after any non-letter"
+   }
+  ]
+ },
+ {
+  "id": "FJ-11",
+  "engine": "formulajs",
+  "repo": "formulajs/formulajs",
+  "severity": "high",
+  "title": "Uncaught exceptions: HYPGEOMDIST(4,3,3,6) and PERMUT(-4,2) overflow the stack, REPT(\"X\",2.9) throws RangeError",
+  "search": [
+   "HYPGEOMDIST",
+   "PERMUT",
+   "REPT",
+   "Maximum call stack"
+  ],
+  "items": [
+   {
+    "xl": "=HYPGEOMDIST(4,3,3,6)",
+    "js": "F.HYPGEOMDIST(4,3,3,6)",
+    "expect": {
+     "t": "e",
+     "v": "#NUM!"
+    },
+    "ref": "Microsoft: sample_s > number_sample gives #NUM!"
+   },
+   {
+    "xl": "=PERMUT(-4,2)",
+    "js": "F.PERMUT(-4,2)",
+    "expect": {
+     "t": "e",
+     "v": "#NUM!"
+    },
+    "ref": "Microsoft PERMUT docs"
+   },
+   {
+    "xl": "=REPT(\"X\",2.9)",
+    "js": "F.REPT('X',2.9)",
+    "expect": {
+     "t": "s",
+     "v": "XX"
+    },
+    "ref": "OpenFormula case of.text.0998 (count truncated)"
+   }
+  ]
+ },
+ {
+  "id": "FJ-12",
+  "engine": "formulajs",
+  "repo": "formulajs/formulajs",
+  "severity": "medium",
+  "title": "MIRR wrong when negative flows are not all at the start: MIRR({100,200,-50,300,-200},5%,6%) = 0.288 (true 0.3428)",
+  "search": [
+   "MIRR"
+  ],
+  "items": [
+   {
+    "xl": "=MIRR({100,200,-50,300,-200},5%,6%)",
+    "js": "F.MIRR([100,200,-50,300,-200],0.05,0.06)",
+    "expect": {
+     "t": "n",
+     "v": 0.34282338784217675
+    },
+    "ref": "OpenFormula case of.financial.0273; mpmath"
+   }
+  ]
+ },
+ {
+  "id": "FJ-13",
+  "engine": "formulajs",
+  "repo": "formulajs/formulajs",
+  "severity": "medium",
+  "title": "WEEKNUM return types 11-17 and 21 are not implemented (returns null/NaN)",
+  "search": [
+   "WEEKNUM"
+  ],
+  "items": [
+   {
+    "xl": "=WEEKNUM(DATE(2012,3,9),11)",
+    "js": "F.WEEKNUM(new Date(Date.UTC(2012,2,9)),11)",
+    "expect": {
+     "t": "n",
+     "v": 11.0
+    },
+    "ref": "exact case ex.date.0103"
+   }
+  ]
+ },
+ {
+  "id": "FJ-14",
+  "engine": "formulajs",
+  "repo": "formulajs/formulajs",
+  "severity": "low",
+  "title": "YEARFRAC basis 4 (European 30/360) treats Feb 29 end date as 28",
+  "search": [
+   "YEARFRAC"
+  ],
+  "items": [
+   {
+    "xl": "=YEARFRAC(DATE(2024,1,31),DATE(2024,2,29),4)",
+    "js": "F.YEARFRAC(new Date(Date.UTC(2024,0,31)), new Date(Date.UTC(2024,1,29)),4)",
+    "expect": {
+     "t": "n",
+     "v": 0.08055555555555556
+    },
+    "ref": "exact case ex.date.0265 (29/360)"
+   }
+  ]
+ },
+ {
+  "id": "FJ-15",
+  "engine": "formulajs",
+  "repo": "formulajs/formulajs",
+  "severity": "medium",
+  "title": "TBILLPRICE/TBILLEQ/TBILLYIELD use the wrong day count (31-day bill treated as 30 days)",
+  "search": [
+   "TBILLPRICE",
+   "TBILLEQ",
+   "TBILLYIELD"
+  ],
+  "items": [
+   {
+    "xl": "=TBILLPRICE(DATE(1996,1,1),DATE(1996,2,1),5%)",
+    "js": "F.TBILLPRICE(new Date(Date.UTC(1996,0,1)), new Date(Date.UTC(1996,1,1)),0.05)",
+    "expect": {
+     "t": "n",
+     "v": 99.56944444444444
+    },
+    "ref": "OpenFormula case of.financial.0417; 100*(1-0.05*31/360)"
+   }
+  ]
+ },
+ {
+  "id": "FJ-16",
+  "engine": "formulajs",
+  "repo": "formulajs/formulajs",
+  "severity": "low",
+  "title": "FIND/SEARCH accept start_num 0 (returns 1 instead of #VALUE!)",
+  "search": [
+   "FIND start_num"
+  ],
+  "items": [
+   {
+    "xl": "=FIND(\"a\",\"abc\",0)",
+    "js": "F.FIND('a','abc',0)",
+    "expect": {
+     "t": "e",
+     "v": "#VALUE!"
+    },
+    "ref": "Microsoft FIND docs: start_num not greater than zero gives #VALUE!"
+   }
+  ]
+ },
+ {
+  "id": "FFP-1",
+  "engine": "ffp",
+  "repo": "LesterLyu/fast-formula-parser",
+  "severity": "high",
+  "title": "TRUNC with num_digits truncates to an integer (TRUNC(0.45,2) = 0)",
+  "search": [
+   "TRUNC"
+  ],
+  "items": [
+   {
+    "xl": "=TRUNC(0.45,2)",
+    "expect": {
+     "t": "n",
+     "v": 0.45
+    },
+    "ref": "exact case ex.rounding.0056"
+   },
+   {
+    "xl": "=TRUNC(1.45,2)",
+    "expect": {
+     "t": "n",
+     "v": 1.45
+    },
+    "ref": "exact"
+   }
+  ]
+ },
+ {
+  "id": "FFP-2",
+  "engine": "ffp",
+  "repo": "LesterLyu/fast-formula-parser",
+  "severity": "medium",
+  "title": "ROUNDUP adds a unit for values that are already at the requested precision (ROUNDUP(0.3,1) = 0.4)",
+  "search": [
+   "ROUNDUP"
+  ],
+  "items": [
+   {
+    "xl": "=ROUNDUP(0.3,1)",
+    "expect": {
+     "t": "n",
+     "v": 0.3
+    },
+    "ref": "exact case ex.rounding.0038; nine other engines return 0.3"
+   }
+  ]
+ },
+ {
+  "id": "FFP-3",
+  "engine": "ffp",
+  "repo": "LesterLyu/fast-formula-parser",
+  "severity": "high",
+  "title": "SEARCH is case-sensitive (SEARCH(\"B\",\"abc\") = #VALUE!)",
+  "search": [
+   "SEARCH case"
+  ],
+  "items": [
+   {
+    "xl": "=SEARCH(\"B\",\"abc\")",
+    "expect": {
+     "t": "n",
+     "v": 2.0
+    },
+    "ref": "exact case ex.text.0062"
+   }
+  ]
+ },
+ {
+  "id": "FFP-4",
+  "engine": "ffp",
+  "repo": "LesterLyu/fast-formula-parser",
+  "severity": "high",
+  "title": "EDATE overflows into the next month instead of clamping (EDATE(DATE(2024,1,31),1) = 2024-03-02)",
+  "search": [
+   "EDATE"
+  ],
+  "items": [
+   {
+    "xl": "=EDATE(DATE(2024,1,31),1)",
+    "expect": {
+     "t": "n",
+     "v": 45351.0
+    },
+    "ref": "exact case ex.date.0032"
+   }
+  ]
+ },
+ {
+  "id": "FFP-5",
+  "engine": "ffp",
+  "repo": "LesterLyu/fast-formula-parser",
+  "severity": "medium",
+  "title": "ISOWEEKNUM depends on the process time zone (2021-01-03 gives 1 under TZ=UTC, 53 under America/New_York)",
+  "search": [
+   "ISOWEEKNUM",
+   "timezone"
+  ],
+  "tz": "UTC",
+  "items": [
+   {
+    "xl": "=ISOWEEKNUM(DATE(2021,1,3))",
+    "expect": {
+     "t": "n",
+     "v": 53.0
+    },
+    "ref": "ISO 8601 (exact case ex.date.0136)"
+   }
+  ]
+ },
+ {
+  "id": "FFP-6",
+  "engine": "ffp",
+  "repo": "LesterLyu/fast-formula-parser",
+  "severity": "low",
+  "title": "REPT rounds a fractional count instead of truncating (REPT(\"X\",2.9) = \"XXX\")",
+  "search": [
+   "REPT"
+  ],
+  "items": [
+   {
+    "xl": "=REPT(\"X\",2.9)",
+    "expect": {
+     "t": "s",
+     "v": "XX"
+    },
+    "ref": "OpenFormula case of.text.0998"
+   }
+  ]
+ },
+ {
+  "id": "FFP-7",
+  "engine": "ffp",
+  "repo": "LesterLyu/fast-formula-parser",
+  "severity": "medium",
+  "title": "MID with num_chars 0 returns #VALUE! instead of \"\"",
+  "search": [
+   "MID"
+  ],
+  "items": [
+   {
+    "xl": "=MID(\"abc\",1,0)",
+    "expect": {
+     "t": "s",
+     "v": ""
+    },
+    "ref": "exact case ex.text.0017"
+   }
+  ]
+ },
+ {
+  "id": "FFP-8",
+  "engine": "ffp",
+  "repo": "LesterLyu/fast-formula-parser",
+  "severity": "medium",
+  "title": "TRIM does not collapse runs of inner spaces",
+  "search": [
+   "TRIM"
+  ],
+  "items": [
+   {
+    "xl": "=LEN(TRIM(\"H  I\"))",
+    "expect": {
+     "t": "n",
+     "v": 3.0
+    },
+    "ref": "OpenFormula case of.text.1027; Microsoft TRIM docs"
+   }
+  ]
+ },
+ {
+  "id": "FFP-9",
+  "engine": "ffp",
+  "repo": "LesterLyu/fast-formula-parser",
+  "severity": "medium",
+  "title": "WEEKNUM return type 11 (Monday start) gives 10 for 2012-03-09 (Excel 11)",
+  "search": [
+   "WEEKNUM"
+  ],
+  "items": [
+   {
+    "xl": "=WEEKNUM(DATE(2012,3,9),11)",
+    "expect": {
+     "t": "n",
+     "v": 11.0
+    },
+    "ref": "exact case ex.date.0103"
+   }
+  ]
+ },
+ {
+  "id": "FFP-10",
+  "engine": "ffp",
+  "repo": "LesterLyu/fast-formula-parser",
+  "severity": "low",
+  "title": "UNICHAR returns \"\" for code points above U+FFFF",
+  "search": [
+   "UNICHAR"
+  ],
+  "items": [
+   {
+    "xl": "=UNICHAR(128512)",
+    "expect": {
+     "t": "s",
+     "v": "\ud83d\ude00"
+    },
+    "ref": "exact case ex.text.0109"
+   }
+  ]
+ },
+ {
+  "id": "FM-1",
+  "engine": "formulas",
+  "repo": "vinci1it2000/formulas",
+  "severity": "medium",
+  "title": "MROUND rounds an exact half down (MROUND(2.5,1) = 2; Microsoft documents rounding away from zero, ODF gives 3 too)",
+  "search": [
+   "MROUND"
+  ],
+  "items": [
+   {
+    "xl": "=MROUND(2.5,1)",
+    "expect": {
+     "t": "n",
+     "v": 3.0
+    },
+    "ref": "Microsoft MROUND docs (xl.rounding.0051)"
+   }
+  ]
+ },
+ {
+  "id": "FM-2",
+  "engine": "formulas",
+  "repo": "vinci1it2000/formulas",
+  "severity": "high",
+  "title": "Number literals with leading zeros raise SyntaxError (=1+01, =DATE(2005,01,01))",
+  "search": [
+   "leading zeros",
+   "SyntaxError"
+  ],
+  "items": [
+   {
+    "xl": "=1+01",
+    "expect": {
+     "t": "n",
+     "v": 2.0
+    },
+    "ref": "Excel accepts 01 as the number 1"
+   },
+   {
+    "xl": "=DATE(2005,01,01)",
+    "expect": {
+     "t": "n",
+     "v": 38353.0
+    },
+    "ref": "OpenFormula cases of.financial.0183 etc."
+   }
+  ]
+ },
+ {
+  "id": "FM-3",
+  "engine": "formulas",
+  "repo": "vinci1it2000/formulas",
+  "severity": "medium",
+  "title": "SEARCH ignores the ? and * wildcards",
+  "search": [
+   "SEARCH wildcard"
+  ],
+  "items": [
+   {
+    "xl": "=SEARCH(\"m?r\",\"Profit Margin\")",
+    "expect": {
+     "t": "n",
+     "v": 8.0
+    },
+    "ref": "Microsoft SEARCH docs (xl.text.0069)"
+   },
+   {
+    "xl": "=SEARCH(\"p*t\",\"Profit Margin\")",
+    "expect": {
+     "t": "n",
+     "v": 1.0
+    },
+    "ref": "Microsoft SEARCH docs"
+   }
+  ]
+ },
+ {
+  "id": "FM-4",
+  "engine": "formulas",
+  "repo": "vinci1it2000/formulas",
+  "severity": "medium",
+  "title": "TEXT rounds exact .5 ties to even (TEXT(2.5,\"0\") = \"2\")",
+  "search": [
+   "TEXT rounding"
+  ],
+  "items": [
+   {
+    "xl": "=TEXT(2.5,\"0\")",
+    "expect": {
+     "t": "s",
+     "v": "3"
+    },
+    "ref": "number-format rounding is half away from zero"
+   },
+   {
+    "xl": "=TEXT(1234.5,\"#,##0\")",
+    "expect": {
+     "t": "s",
+     "v": "1,235"
+    },
+    "ref": "exact case ex.text.0119"
+   }
+  ]
+ },
+ {
+  "id": "FM-5",
+  "engine": "formulas",
+  "repo": "vinci1it2000/formulas",
+  "severity": "medium",
+  "title": "TRIM does not collapse runs of inner spaces",
+  "search": [
+   "TRIM"
+  ],
+  "items": [
+   {
+    "xl": "=TRIM(\"a   b\")",
+    "expect": {
+     "t": "s",
+     "v": "a b"
+    },
+    "ref": "Microsoft TRIM docs"
+   }
+  ]
+ },
+ {
+  "id": "FM-6",
+  "engine": "formulas",
+  "repo": "vinci1it2000/formulas",
+  "severity": "low",
+  "title": "SUBSTITUTE with empty old_text inserts new_text between every character",
+  "search": [
+   "SUBSTITUTE"
+  ],
+  "items": [
+   {
+    "xl": "=SUBSTITUTE(\"abc\",\"\",\"x\")",
+    "expect": {
+     "t": "s",
+     "v": "abc"
+    },
+    "ref": "exact case ex.text.0076"
+   }
+  ]
+ },
+ {
+  "id": "FM-7",
+  "engine": "formulas",
+  "repo": "vinci1it2000/formulas",
+  "severity": "medium",
+  "title": "VALUE rejects currency, thousands separators and percentages (VALUE(\"$1,000\") = #VALUE!)",
+  "search": [
+   "VALUE"
+  ],
+  "items": [
+   {
+    "xl": "=VALUE(\"$1,000\")",
+    "expect": {
+     "t": "n",
+     "v": 1000.0
+    },
+    "ref": "Microsoft VALUE docs example"
+   },
+   {
+    "xl": "=VALUE(\"50%\")",
+    "expect": {
+     "t": "n",
+     "v": 0.5
+    },
+    "ref": "exact case ex.text.0131"
+   }
+  ]
+ },
+ {
+  "id": "FM-8",
+  "engine": "formulas",
+  "repo": "vinci1it2000/formulas",
+  "severity": "low",
+  "title": "DATEVALUE accepts an impossible date (\"2023-02-29\" becomes 2023-03-01)",
+  "search": [
+   "DATEVALUE"
+  ],
+  "items": [
+   {
+    "xl": "=DATEVALUE(\"2023-02-29\")",
+    "expect": {
+     "t": "e",
+     "v": "#VALUE!"
+    },
+    "ref": "exact case ex.date.0030"
+   }
+  ]
+ },
+ {
+  "id": "FM-9",
+  "engine": "formulas",
+  "repo": "vinci1it2000/formulas",
+  "severity": "low",
+  "title": "UNICHAR returns a lone surrogate string for 0xD800 (Microsoft documents #N/A)",
+  "search": [
+   "UNICHAR"
+  ],
+  "items": [
+   {
+    "xl": "=UNICHAR(55296)",
+    "expect": {
+     "t": "e",
+     "v": "#N/A"
+    },
+    "ref": "Microsoft UNICHAR docs (xl.text.0081)"
+   }
+  ]
+ },
+ {
+  "id": "FM-10",
+  "engine": "formulas",
+  "repo": "vinci1it2000/formulas",
+  "severity": "medium",
+  "title": "FV/PMT lose accuracy for tiny non-zero rates (catastrophic cancellation)",
+  "search": [
+   "FV precision",
+   "PMT"
+  ],
+  "items": [
+   {
+    "xl": "=FV(1E-15,360,-100)",
+    "expect": {
+     "t": "n",
+     "v": 36000.00000000646
+    },
+    "ref": "exact (mpmath)"
+   },
+   {
+    "xl": "=PMT(1E-15,360,100000)",
+    "expect": {
+     "t": "n",
+     "v": -277.7777777778279
+    },
+    "ref": "exact case ex.financial.0027"
+   }
+  ]
+ },
+ {
+  "id": "PC-1",
+  "engine": "pycel",
+  "repo": "dgorissen/pycel",
+  "severity": "high",
+  "title": "TRIM does not remove leading and trailing spaces (TRIM(\" HI \") = \" HI \")",
+  "search": [
+   "TRIM"
+  ],
+  "items": [
+   {
+    "xl": "=TRIM(\" HI \")",
+    "expect": {
+     "t": "s",
+     "v": "HI"
+    },
+    "ref": "OpenFormula case of.text.1026"
+   }
+  ]
+ },
+ {
+  "id": "PC-2",
+  "engine": "pycel",
+  "repo": "dgorissen/pycel",
+  "severity": "high",
+  "title": "WEEKDAY(date, return_type) raises TypeError (only the 1-argument form works)",
+  "search": [
+   "WEEKDAY"
+  ],
+  "items": [
+   {
+    "xl": "=WEEKDAY(DATE(2008,2,14),2)",
+    "expect": {
+     "t": "n",
+     "v": 4.0
+    },
+    "ref": "Microsoft WEEKDAY docs example"
+   }
+  ]
+ },
+ {
+  "id": "PC-3",
+  "engine": "pycel",
+  "repo": "dgorissen/pycel",
+  "severity": "high",
+  "title": "EDATE overflows into the next month instead of clamping (EDATE(DATE(2024,1,31),1) = 2024-03-02)",
+  "search": [
+   "EDATE"
+  ],
+  "items": [
+   {
+    "xl": "=EDATE(DATE(2024,1,31),1)",
+    "expect": {
+     "t": "n",
+     "v": 45351.0
+    },
+    "ref": "exact case ex.date.0032"
+   }
+  ]
+ },
+ {
+  "id": "PC-4",
+  "engine": "pycel",
+  "repo": "dgorissen/pycel",
+  "severity": "medium",
+  "title": "DATE with fractional arguments raises TypeError instead of truncating",
+  "search": [
+   "DATE float"
+  ],
+  "items": [
+   {
+    "xl": "=DATE(2024.9,1.9,1.9)",
+    "expect": {
+     "t": "n",
+     "v": 45292.0
+    },
+    "ref": "exact case ex.date.0024"
+   }
+  ]
+ },
+ {
+  "id": "PC-5",
+  "engine": "pycel",
+  "repo": "dgorissen/pycel",
+  "severity": "low",
+  "title": "ERF(lower, upper) two-argument form raises TypeError",
+  "search": [
+   "ERF"
+  ],
+  "items": [
+   {
+    "xl": "=ERF(0,1)",
+    "expect": {
+     "t": "n",
+     "v": 0.8427007929497149
+    },
+    "ref": "exact case ex.stats.0415"
+   }
+  ]
+ },
+ {
+  "id": "PC-6",
+  "engine": "pycel",
+  "repo": "dgorissen/pycel",
+  "severity": "medium",
+  "title": "TEXT rounds exact .5 ties to even (TEXT(2.5,\"0\") = \"2\")",
+  "search": [
+   "TEXT rounding"
+  ],
+  "items": [
+   {
+    "xl": "=TEXT(2.5,\"0\")",
+    "expect": {
+     "t": "s",
+     "v": "3"
+    },
+    "ref": "number-format rounding is half away from zero"
+   },
+   {
+    "xl": "=TEXT(1234.5,\"#,##0\")",
+    "expect": {
+     "t": "s",
+     "v": "1,235"
+    },
+    "ref": "exact case ex.text.0119"
+   }
+  ]
+ },
+ {
+  "id": "PC-7",
+  "engine": "pycel",
+  "repo": "dgorissen/pycel",
+  "severity": "medium",
+  "title": "Text that looks like an error code is treated as an error (ISERROR(\"#DIV/0!\") = TRUE)",
+  "search": [
+   "error string",
+   "ISERROR"
+  ],
+  "items": [
+   {
+    "xl": "=ISERROR(\"#DIV/0!\")",
+    "expect": {
+     "t": "b",
+     "v": false
+    },
+    "ref": "a string literal is text, not an error value"
+   }
+  ]
+ },
+ {
+  "id": "PC-8",
+  "engine": "pycel",
+  "repo": "dgorissen/pycel",
+  "severity": "low",
+  "title": "Overflow is not reported: =1E+308*10 returns a 310-digit Python int instead of #NUM!",
+  "search": [
+   "overflow",
+   "#NUM"
+  ],
+  "items": [
+   {
+    "xl": "=1E+308*10",
+    "expect": {
+     "t": "e",
+     "v": "#NUM!"
+    },
+    "ref": "Microsoft-documented numeric limits (xl.numeric.0059)"
+   }
+  ]
+ },
+ {
+  "id": "XL-1",
+  "engine": "xlcalculator",
+  "repo": "bradbase/xlcalculator",
+  "severity": "high",
+  "title": "PMT ignores the type (payments at beginning of period) argument",
+  "search": [
+   "PMT type",
+   "PMT"
+  ],
+  "items": [
+   {
+    "xl": "=PMT(0.08/12,10,10000,0,1)",
+    "expect": {
+     "t": "n",
+     "v": -1030.1643271779658
+    },
+    "ref": "Microsoft PMT docs example (-1,030.16); exact case ex.financial.0019"
+   }
+  ]
+ },
+ {
+  "id": "XL-2",
+  "engine": "xlcalculator",
+  "repo": "bradbase/xlcalculator",
+  "severity": "high",
+  "title": "REPLACE with num_chars 0 interleaves new_text between every character",
+  "search": [
+   "REPLACE"
+  ],
+  "items": [
+   {
+    "xl": "=REPLACE(\"123456789\",5,0,\"Q\")",
+    "expect": {
+     "t": "s",
+     "v": "1234Q56789"
+    },
+    "ref": "OpenFormula case of.text.0995"
+   }
+  ]
+ },
+ {
+  "id": "XL-3",
+  "engine": "xlcalculator",
+  "repo": "bradbase/xlcalculator",
+  "severity": "low",
+  "title": "DATE(9999,12,31) returns #NUM! (the last valid Excel date)",
+  "search": [
+   "DATE 9999"
+  ],
+  "items": [
+   {
+    "xl": "=DATE(9999,12,31)",
+    "expect": {
+     "t": "n",
+     "v": 2958465.0
+    },
+    "ref": "Microsoft-documented date limit (ex.date.0012)"
+   }
+  ]
+ },
+ {
+  "id": "XL-4",
+  "engine": "xlcalculator",
+  "repo": "bradbase/xlcalculator",
+  "severity": "medium",
+  "title": "RIGHT(text,0) returns the whole text",
+  "search": [
+   "RIGHT"
+  ],
+  "items": [
+   {
+    "xl": "=RIGHT(\"Hello\",0)",
+    "expect": {
+     "t": "s",
+     "v": ""
+    },
+    "ref": "OpenFormula case of.text.1004"
+   }
+  ]
+ },
+ {
+  "id": "XL-5",
+  "engine": "xlcalculator",
+  "repo": "bradbase/xlcalculator",
+  "severity": "low",
+  "title": "FIND accepts start_num 0 (returns 1 instead of #VALUE!)",
+  "search": [
+   "FIND"
+  ],
+  "items": [
+   {
+    "xl": "=FIND(\"a\",\"abc\",0)",
+    "expect": {
+     "t": "e",
+     "v": "#VALUE!"
+    },
+    "ref": "Microsoft FIND docs"
+   }
+  ]
+ },
+ {
+  "id": "XL-6",
+  "engine": "xlcalculator",
+  "repo": "bradbase/xlcalculator",
+  "severity": "high",
+  "title": "SUM counts a TRUE stored in a referenced cell (SUM over {1.5, empty, TRUE} = 2.5)",
+  "search": [
+   "SUM boolean",
+   "SUM TRUE"
+  ],
+  "items": [
+   {
+    "xl": "=SUM(C1:C3)",
+    "cells": {
+     "C1": 1.5,
+     "C3": true
+    },
+    "expect": {
+     "t": "n",
+     "v": 1.5
+    },
+    "ref": "Microsoft SUM docs: logical values in references are ignored"
+   }
+  ]
+ },
+ {
+  "id": "XL-7",
+  "engine": "xlcalculator",
+  "repo": "bradbase/xlcalculator",
+  "severity": "high",
+  "title": "XIRR returns a non-root (0.10011) when the solver does not converge instead of the root or #NUM!",
+  "search": [
+   "XIRR"
+  ],
+  "items": [
+   {
+    "xl": "=XIRR(A1:A2,B1:B2)",
+    "cells": {
+     "A1": -1000,
+     "A2": 1,
+     "B1": 43831,
+     "B2": 47484
+    },
+    "expect": {
+     "t": "n",
+     "v": -0.49852836498042696
+    },
+    "ref": "exact case ex.financial.0090 (unique root); XNPV at 0.10011 is about -999.6, not 0"
+   }
+  ]
+ },
+ {
+  "id": "XL-8",
+  "engine": "xlcalculator",
+  "repo": "bradbase/xlcalculator",
+  "severity": "medium",
+  "title": "Python exceptions escape instead of error values: MAX(NA()) raises ValueError, NPV(-1,1,2) raises ZeroDivisionError",
+  "search": [
+   "MAX empty",
+   "NPV",
+   "ZeroDivisionError"
+  ],
+  "items": [
+   {
+    "xl": "=MAX(NA())",
+    "expect": {
+     "t": "e",
+     "v": "#N/A"
+    },
+    "ref": "errors propagate (of.stats.0764)"
+   },
+   {
+    "xl": "=NPV(-1,1,2)",
+    "expect": {
+     "t": "e",
+     "v": "Error"
+    },
+    "ref": "rate -1 divides by zero (ex.financial.0042)"
+   }
+  ]
+ },
+ {
+  "id": "XL-9",
+  "engine": "xlcalculator",
+  "repo": "bradbase/xlcalculator",
+  "severity": "medium",
+  "title": "WEEKDAY(DATE(1900,1,1)) returns #NUM! (serial 1 is a valid date)",
+  "search": [
+   "WEEKDAY"
+  ],
+  "items": [
+   {
+    "xl": "=WEEKDAY(DATE(1900,1,1))",
+    "expect": {
+     "t": "n",
+     "v": 1.0
+    },
+    "ref": "Microsoft-documented (xl.date.0019)"
+   }
+  ]
+ },
+ {
+  "id": "XL-10",
+  "engine": "xlcalculator",
+  "repo": "bradbase/xlcalculator",
+  "severity": "medium",
+  "title": "TRIM does not collapse runs of inner spaces",
+  "search": [
+   "TRIM"
+  ],
+  "items": [
+   {
+    "xl": "=LEN(TRIM(\"H  I\"))",
+    "expect": {
+     "t": "n",
+     "v": 3.0
+    },
+    "ref": "OpenFormula case of.text.1027"
+   }
+  ]
+ },
+ {
+  "id": "SC-1",
+  "engine": "socialcalc",
+  "repo": "audreyt/socialcalc",
+  "severity": "high",
+  "title": "SUBSTITUTE(text,\"\",new) never terminates: recalculation loops while memory grows until the process dies",
+  "search": [
+   "SUBSTITUTE",
+   "infinite loop"
+  ],
+  "items": [
+   {
+    "xl": "=SUBSTITUTE(\"abc\",\"\",\"x\")",
+    "expect": {
+     "t": "s",
+     "v": "abc"
+    },
+    "ref": "exact case ex.text.0076"
+   }
+  ]
+ },
+ {
+  "id": "SC-2",
+  "engine": "socialcalc",
+  "repo": "audreyt/socialcalc",
+  "severity": "high",
+  "title": "IRR returns the next secant probe, not the converged rate (1.1 x guess when the guess is the root)",
+  "search": [
+   "IRR"
+  ],
+  "items": [
+   {
+    "xl": "=IRR(A1:A5)",
+    "cells": {
+     "A1": -1000,
+     "A2": 100,
+     "A3": 100,
+     "A4": 100,
+     "A5": 1100
+    },
+    "expect": {
+     "t": "n",
+     "v": 0.1
+    },
+    "ref": "exact case ex.financial.0053"
+   }
+  ]
+ },
+ {
+  "id": "SC-3",
+  "engine": "socialcalc",
+  "repo": "audreyt/socialcalc",
+  "severity": "medium",
+  "title": "ROUND rounds negative halves toward +infinity (ROUND(-2.5,0) = -2)",
+  "search": [
+   "ROUND negative"
+  ],
+  "items": [
+   {
+    "xl": "=ROUND(-2.5,0)",
+    "expect": {
+     "t": "n",
+     "v": -3.0
+    },
+    "ref": "exact case ex.rounding.0002 (ODF and Excel: half away from zero)"
+   },
+   {
+    "xl": "=ROUND(-1.25,1)",
+    "expect": {
+     "t": "n",
+     "v": -1.3
+    },
+    "ref": "1.25 is exact in binary"
+   }
+  ]
+ },
+ {
+  "id": "SC-4",
+  "engine": "socialcalc",
+  "repo": "audreyt/socialcalc",
+  "severity": "medium",
+  "title": "DATE with month > 24 lands on the wrong day (DATE(2024,25,1) = 2026-01-03)",
+  "search": [
+   "DATE month overflow"
+  ],
+  "items": [
+   {
+    "xl": "=DATE(2024,25,1)",
+    "expect": {
+     "t": "n",
+     "v": 46023.0
+    },
+    "ref": "exact case ex.date.0017 (2026-01-01)"
+   }
+  ]
+ },
+ {
+  "id": "SC-5",
+  "engine": "socialcalc",
+  "repo": "audreyt/socialcalc",
+  "severity": "medium",
+  "title": "RIGHT(text,0) returns the whole text",
+  "search": [
+   "RIGHT"
+  ],
+  "items": [
+   {
+    "xl": "=RIGHT(\"Hello\",0)",
+    "expect": {
+     "t": "s",
+     "v": ""
+    },
+    "ref": "OpenFormula case of.text.1004"
+   }
+  ]
+ },
+ {
+  "id": "SC-6",
+  "engine": "socialcalc",
+  "repo": "audreyt/socialcalc",
+  "severity": "low",
+  "title": "PROPER does not lower-case the rest of each word (PROPER(\"HELLO THERE\") unchanged)",
+  "search": [
+   "PROPER"
+  ],
+  "items": [
+   {
+    "xl": "=PROPER(\"HELLO THERE\")",
+    "expect": {
+     "t": "s",
+     "v": "Hello There"
+    },
+    "ref": "OpenFormula case of.text.0990"
+   }
+  ]
+ },
+ {
+  "id": "SC-7",
+  "engine": "socialcalc",
+  "repo": "audreyt/socialcalc",
+  "severity": "low",
+  "title": "ROUNDUP/ROUNDDOWN snap values within 1e-9 to the integer (ROUNDUP(4.0000000001,0) = 4) (possibly an intentional fuzz; Excel and the exact basis do not snap)",
+  "search": [
+   "ROUNDUP"
+  ],
+  "items": [
+   {
+    "xl": "=ROUNDUP(4.0000000001,0)",
+    "expect": {
+     "t": "n",
+     "v": 5.0
+    },
+    "ref": "exact case ex.rounding.0042"
+   },
+   {
+    "xl": "=ROUNDDOWN(1.9999999999,0)",
+    "expect": {
+     "t": "n",
+     "v": 1.0
+    },
+    "ref": "exact case ex.rounding.0053"
+   }
+  ]
+ }
+]

@@ -1,0 +1,1251 @@
+{
+ "IC-1": [
+  {
+   "formula": "=STDEV(1000000001,1000000002,1000000003)",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "socialcalc"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=VAR(100000001,100000002,100000003)",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "socialcalc"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=STDEV(10000000001,10000000002,10000000003,10000000004,10000000005,10000000006,10000000007,10000000008,10000000009,10000000010)",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "IC-2": [
+  {
+   "formula": "=TEXT(2.5,\"0\")",
+   "others": [
+    "ffp",
+    "hyperformula",
+    "socialcalc"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=TEXT(1234.5,\"#,##0\")",
+   "others": [
+    "ffp",
+    "socialcalc"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=TEXT(0.125,\"0.00\")",
+   "others": [
+    "ffp",
+    "hyperformula",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "IC-3": [
+  {
+   "formula": "=STDEVA(TRUE,FALSE)",
+   "others": [
+    "formulas"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=STDEVPA(TRUE,FALSE)",
+   "others": [
+    "formulas"
+   ],
+   "reproduces": true
+  }
+ ],
+ "IC-4": [
+  {
+   "formula": "=MAXA(-1,B7)",
+   "others": [
+    "formulas",
+    "hyperformula"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=MINA(1,B7)",
+   "others": [
+    "formulas",
+    "hyperformula"
+   ],
+   "reproduces": true
+  }
+ ],
+ "IC-5": [
+  {
+   "formula": "=T.TEST({1,2,4,8,16},{32,64,128,256,512,1024},1,1)",
+   "others": [
+    "formulas",
+    "hyperformula"
+   ],
+   "reproduces": true
+  }
+ ],
+ "IC-6": [
+  {
+   "formula": "=FV(1E-15,360,-100)",
+   "others": [],
+   "reproduces": true
+  },
+  {
+   "formula": "=PMT(1E-15,360,100000)",
+   "others": [],
+   "reproduces": true
+  },
+  {
+   "formula": "=FV(1E-12,120,-1,0,0)",
+   "others": [],
+   "reproduces": true
+  }
+ ],
+ "IC-7": [
+  {
+   "formula": "=T.INV.2T(1E-12,4)",
+   "others": [
+    "ffp"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=CHISQ.INV.RT(1E-10,3)",
+   "others": [
+    "formulas"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=T.DIST(1E-8,4,TRUE)",
+   "others": [
+    "ffp",
+    "formulas"
+   ],
+   "reproduces": true
+  }
+ ],
+ "IC-8": [
+  {
+   "formula": "=UNICHAR(55296)",
+   "others": [],
+   "reproduces": true
+  }
+ ],
+ "HF-1": [
+  {
+   "formula": "=INT(-8.9)",
+   "others": [
+    "ffp",
+    "formulas",
+    "ironcalc",
+    "pycel",
+    "socialcalc",
+    "xlcalculator"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=INT(-0.5)",
+   "others": [
+    "ffp",
+    "formulas",
+    "ironcalc",
+    "pycel",
+    "socialcalc",
+    "xlcalculator"
+   ],
+   "reproduces": true
+  }
+ ],
+ "HF-2": [
+  {
+   "formula": "=EDATE(DATE(2024,1,31),1)",
+   "others": [
+    "formulas",
+    "ironcalc",
+    "socialcalc"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=EDATE(DATE(2024,3,31),-1)",
+   "others": [
+    "formulas",
+    "ironcalc",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "HF-3": [
+  {
+   "formula": "=ISOWEEKNUM(DATE(2024,12,30))",
+   "others": [
+    "ffp",
+    "formulas",
+    "ironcalc",
+    "socialcalc",
+    "xlcalculator"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=WEEKNUM(DATE(2024,12,30),21)",
+   "others": [
+    "ffp",
+    "formulas",
+    "ironcalc",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "HF-4": [
+  {
+   "formula": "=FIND(\"b\",\"bbbb\",2.9)",
+   "others": [
+    "ffp",
+    "formulas",
+    "ironcalc",
+    "socialcalc",
+    "xlcalculator"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=ROUND(1/3,2.9)",
+   "others": [
+    "formulas",
+    "ironcalc",
+    "pycel",
+    "socialcalc",
+    "xlcalculator"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=EOMONTH(DATE(2024,1,15),2.7)",
+   "others": [
+    "ffp",
+    "formulas",
+    "ironcalc",
+    "socialcalc",
+    "xlcalculator"
+   ],
+   "reproduces": true
+  }
+ ],
+ "HF-5": [
+  {
+   "formula": "=NORMSDIST(-0.5)",
+   "others": [
+    "formulas",
+    "ironcalc"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=LOGNORMDIST(1,1,4)",
+   "others": [
+    "formulas",
+    "ironcalc"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=HYPGEOMDIST(2,3,3,6)",
+   "others": [
+    "formulas",
+    "ironcalc"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=BETADIST(0.5,3,4)",
+   "others": [
+    "formulas",
+    "ironcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "HF-6": [
+  {
+   "formula": "=SUBSTITUTE(\"abc\",\"\",\"x\")",
+   "others": [
+    "ironcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "HF-7": [
+  {
+   "formula": "=TEXT(1234.567,\"#,##0.00\")",
+   "others": [
+    "ffp",
+    "formulas",
+    "ironcalc",
+    "pycel",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "HF-8": [
+  {
+   "formula": "=1E-10",
+   "others": [
+    "ffp",
+    "formulas",
+    "ironcalc",
+    "pycel",
+    "socialcalc",
+    "xlcalculator"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=NORM.S.INV(1E-3)",
+   "others": [
+    "ffp",
+    "formulas",
+    "ironcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "HF-9": [
+  {
+   "formula": "=EFFECT(0,12)",
+   "others": [
+    "formulas",
+    "ironcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "JSTAT-1": [
+  {
+   "formula": "=NORM.S.INV(1e-20)",
+   "others": [
+    "formulas",
+    "ironcalc"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=ERF(1e-300)",
+   "others": [
+    "formulas",
+    "ironcalc",
+    "pycel"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=CHISQ.DIST.RT(100,3)",
+   "others": [
+    "formulas",
+    "ironcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FJ-1": [
+  {
+   "formula": "=NORMSDIST(-0.5)",
+   "others": [
+    "formulas",
+    "ironcalc"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=CHIDIST(0.5,1)",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "ironcalc"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=CHIINV(0.93,1)",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "ironcalc"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=TINV(0.546449,60)",
+   "others": [
+    "formulas",
+    "ironcalc"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=LOGNORMDIST(1,1,4)",
+   "others": [
+    "formulas",
+    "ironcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FJ-2": [
+  {
+   "formula": "=T.DIST(0.5,1,TRUE)",
+   "others": [
+    "formulas",
+    "ironcalc"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=T.DIST(0.5,1,FALSE)",
+   "others": [
+    "formulas",
+    "ironcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FJ-3": [
+  {
+   "formula": "=SUBSTITUTE(\"aaa\",\"a\",\"b\",2)",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "pycel",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FJ-4": [
+  {
+   "formula": "=VALUE(\".5\")",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "pycel",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FJ-5": [
+  {
+   "formula": "=TEXT(42,\"000000\")",
+   "others": [
+    "ffp",
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "pycel",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FJ-6": [
+  {
+   "formula": "=DATE(108,1,2)",
+   "others": [
+    "ffp",
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "pycel"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FJ-7": [
+  {
+   "formula": "=MID(\"abc\",1,0)",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "pycel",
+    "xlcalculator"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FJ-8": [
+  {
+   "formula": "=UNICHAR(128512)",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "ironcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FJ-9": [
+  {
+   "formula": "=NETWORKDAYS(DATE(2024,1,31),DATE(2024,1,1))",
+   "others": [
+    "ffp",
+    "hyperformula",
+    "ironcalc",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FJ-10": [
+  {
+   "formula": "=PROPER(\"HELLO.THERE\")",
+   "others": [
+    "ffp",
+    "formulas",
+    "hyperformula",
+    "ironcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FJ-11": [
+  {
+   "formula": "=HYPGEOMDIST(4,3,3,6)",
+   "others": [
+    "ironcalc"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=PERMUT(-4,2)",
+   "others": [
+    "formulas",
+    "ironcalc"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=REPT(\"X\",2.9)",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "ironcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FJ-12": [
+  {
+   "formula": "=MIRR({100,200,-50,300,-200},5%,6%)",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "ironcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FJ-13": [
+  {
+   "formula": "=WEEKNUM(DATE(2012,3,9),11)",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FJ-14": [
+  {
+   "formula": "=YEARFRAC(DATE(2024,1,31),DATE(2024,2,29),4)",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "pycel",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FJ-15": [
+  {
+   "formula": "=TBILLPRICE(DATE(1996,1,1),DATE(1996,2,1),5%)",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "ironcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FJ-16": [
+  {
+   "formula": "=FIND(\"a\",\"abc\",0)",
+   "others": [
+    "ffp",
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "pycel",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FFP-1": [
+  {
+   "formula": "=TRUNC(0.45,2)",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "pycel",
+    "socialcalc",
+    "xlcalculator"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=TRUNC(1.45,2)",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "pycel",
+    "socialcalc",
+    "xlcalculator"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FFP-2": [
+  {
+   "formula": "=ROUNDUP(0.3,1)",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "pycel",
+    "socialcalc",
+    "xlcalculator"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FFP-3": [
+  {
+   "formula": "=SEARCH(\"B\",\"abc\")",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FFP-4": [
+  {
+   "formula": "=EDATE(DATE(2024,1,31),1)",
+   "others": [
+    "formulas",
+    "ironcalc",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FFP-5": [
+  {
+   "formula": "=ISOWEEKNUM(DATE(2021,1,3))",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "socialcalc",
+    "xlcalculator"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FFP-6": [
+  {
+   "formula": "=REPT(\"X\",2.9)",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "ironcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FFP-7": [
+  {
+   "formula": "=MID(\"abc\",1,0)",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "pycel",
+    "xlcalculator"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FFP-8": [
+  {
+   "formula": "=LEN(TRIM(\"H  I\"))",
+   "others": [
+    "hyperformula",
+    "ironcalc",
+    "pycel",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FFP-9": [
+  {
+   "formula": "=WEEKNUM(DATE(2012,3,9),11)",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FFP-10": [
+  {
+   "formula": "=UNICHAR(128512)",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "ironcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FM-1": [
+  {
+   "formula": "=MROUND(2.5,1)",
+   "others": [
+    "ffp",
+    "hyperformula",
+    "ironcalc",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FM-2": [
+  {
+   "formula": "=1+01",
+   "others": [
+    "ffp",
+    "hyperformula",
+    "ironcalc",
+    "socialcalc",
+    "xlcalculator"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=DATE(2005,01,01)",
+   "others": [
+    "ffp",
+    "hyperformula",
+    "ironcalc",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FM-3": [
+  {
+   "formula": "=SEARCH(\"m?r\",\"Profit Margin\")",
+   "others": [
+    "ffp",
+    "hyperformula",
+    "ironcalc"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=SEARCH(\"p*t\",\"Profit Margin\")",
+   "others": [
+    "ffp",
+    "hyperformula",
+    "ironcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FM-4": [
+  {
+   "formula": "=TEXT(2.5,\"0\")",
+   "others": [
+    "ffp",
+    "hyperformula",
+    "socialcalc"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=TEXT(1234.5,\"#,##0\")",
+   "others": [
+    "ffp",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FM-5": [
+  {
+   "formula": "=TRIM(\"a   b\")",
+   "others": [
+    "hyperformula",
+    "ironcalc",
+    "pycel",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FM-6": [
+  {
+   "formula": "=SUBSTITUTE(\"abc\",\"\",\"x\")",
+   "others": [
+    "ironcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FM-7": [
+  {
+   "formula": "=VALUE(\"$1,000\")",
+   "others": [
+    "ironcalc",
+    "socialcalc"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=VALUE(\"50%\")",
+   "others": [
+    "hyperformula",
+    "ironcalc",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FM-8": [
+  {
+   "formula": "=DATEVALUE(\"2023-02-29\")",
+   "others": [
+    "hyperformula",
+    "ironcalc",
+    "pycel"
+   ],
+   "reproduces": true
+  }
+ ],
+ "FM-9": [
+  {
+   "formula": "=UNICHAR(55296)",
+   "others": [],
+   "reproduces": true
+  }
+ ],
+ "FM-10": [
+  {
+   "formula": "=FV(1E-15,360,-100)",
+   "others": [],
+   "reproduces": true
+  },
+  {
+   "formula": "=PMT(1E-15,360,100000)",
+   "others": [],
+   "reproduces": true
+  }
+ ],
+ "PC-1": [
+  {
+   "formula": "=TRIM(\" HI \")",
+   "others": [
+    "ffp",
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "socialcalc",
+    "xlcalculator"
+   ],
+   "reproduces": true
+  }
+ ],
+ "PC-2": [
+  {
+   "formula": "=WEEKDAY(DATE(2008,2,14),2)",
+   "others": [
+    "ffp",
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "socialcalc",
+    "xlcalculator"
+   ],
+   "reproduces": true
+  }
+ ],
+ "PC-3": [
+  {
+   "formula": "=EDATE(DATE(2024,1,31),1)",
+   "others": [
+    "formulas",
+    "ironcalc",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "PC-4": [
+  {
+   "formula": "=DATE(2024.9,1.9,1.9)",
+   "others": [
+    "ffp",
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "PC-5": [
+  {
+   "formula": "=ERF(0,1)",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "ironcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "PC-6": [
+  {
+   "formula": "=TEXT(2.5,\"0\")",
+   "others": [
+    "ffp",
+    "hyperformula",
+    "socialcalc"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=TEXT(1234.5,\"#,##0\")",
+   "others": [
+    "ffp",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "PC-7": [
+  {
+   "formula": "=ISERROR(\"#DIV/0!\")",
+   "others": [
+    "ffp",
+    "hyperformula",
+    "ironcalc",
+    "xlcalculator"
+   ],
+   "reproduces": true
+  }
+ ],
+ "PC-8": [
+  {
+   "formula": "=1E+308*10",
+   "others": [
+    "ffp",
+    "formulas",
+    "ironcalc",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "XL-1": [
+  {
+   "formula": "=PMT(0.08/12,10,10000,0,1)",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "XL-2": [
+  {
+   "formula": "=REPLACE(\"123456789\",5,0,\"Q\")",
+   "others": [
+    "ffp",
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "pycel",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "XL-3": [
+  {
+   "formula": "=DATE(9999,12,31)",
+   "others": [
+    "ffp",
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "pycel",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "XL-4": [
+  {
+   "formula": "=RIGHT(\"Hello\",0)",
+   "others": [
+    "ffp",
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "pycel"
+   ],
+   "reproduces": true
+  }
+ ],
+ "XL-5": [
+  {
+   "formula": "=FIND(\"a\",\"abc\",0)",
+   "others": [
+    "ffp",
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "pycel",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "XL-6": [
+  {
+   "formula": "=SUM(C1:C3)",
+   "others": [
+    "ffp",
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "pycel"
+   ],
+   "reproduces": true
+  }
+ ],
+ "XL-7": [
+  {
+   "formula": "=XIRR(A1:A2,B1:B2)",
+   "others": [
+    "hyperformula",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "XL-8": [
+  {
+   "formula": "=MAX(NA())",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "pycel",
+    "socialcalc"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=NPV(-1,1,2)",
+   "others": [
+    "hyperformula",
+    "ironcalc",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "XL-9": [
+  {
+   "formula": "=WEEKDAY(DATE(1900,1,1))",
+   "others": [
+    "formulas",
+    "pycel"
+   ],
+   "reproduces": true
+  }
+ ],
+ "XL-10": [
+  {
+   "formula": "=LEN(TRIM(\"H  I\"))",
+   "others": [
+    "hyperformula",
+    "ironcalc",
+    "pycel",
+    "socialcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "SC-1": [
+  {
+   "formula": "=SUBSTITUTE(\"abc\",\"\",\"x\")",
+   "others": [
+    "ironcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "SC-2": [
+  {
+   "formula": "=IRR(A1:A5)",
+   "others": [
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "xlcalculator"
+   ],
+   "reproduces": true
+  }
+ ],
+ "SC-3": [
+  {
+   "formula": "=ROUND(-2.5,0)",
+   "others": [
+    "ffp",
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "pycel",
+    "xlcalculator"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=ROUND(-1.25,1)",
+   "others": [
+    "ffp",
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "pycel",
+    "xlcalculator"
+   ],
+   "reproduces": true
+  }
+ ],
+ "SC-4": [
+  {
+   "formula": "=DATE(2024,25,1)",
+   "others": [
+    "ffp",
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "pycel"
+   ],
+   "reproduces": true
+  }
+ ],
+ "SC-5": [
+  {
+   "formula": "=RIGHT(\"Hello\",0)",
+   "others": [
+    "ffp",
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "pycel"
+   ],
+   "reproduces": true
+  }
+ ],
+ "SC-6": [
+  {
+   "formula": "=PROPER(\"HELLO THERE\")",
+   "others": [
+    "ffp",
+    "formulas",
+    "hyperformula",
+    "ironcalc"
+   ],
+   "reproduces": true
+  }
+ ],
+ "SC-7": [
+  {
+   "formula": "=ROUNDUP(4.0000000001,0)",
+   "others": [
+    "ffp",
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "pycel",
+    "xlcalculator"
+   ],
+   "reproduces": true
+  },
+  {
+   "formula": "=ROUNDDOWN(1.9999999999,0)",
+   "others": [
+    "ffp",
+    "formulas",
+    "hyperformula",
+    "ironcalc",
+    "pycel",
+    "xlcalculator"
+   ],
+   "reproduces": true
+  }
+ ]
+}

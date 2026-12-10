@@ -1,0 +1,71 @@
+# formula-conformance
+
+**Spreadsheet formula engine conformance, v1.0.0 (2026-12-10).**  How closely do open-source
+spreadsheet engines reproduce spreadsheet semantics, and where they differ, is it a missing function,
+a deliberate dialect choice, a contested point of the specification, or a bug?
+
+## What was measured
+
+* **2,233 cases** in six families (statistics 800, financial 441, date 529, text 265, rounding 187,
+  numeric model 11), each with an expected value from one of three bases kept apart:
+  the OpenFormula test-case tables (ODF 1.2 Part 2 editor draft, 1,032 cases), exact recomputation
+  with mpmath / fractions on the binary64 inputs (1,119), and Microsoft-documented behaviour (82,
+  one URL per row).  100 cases are flagged **contested** (spec errata, binary-vs-decimal rounding,
+  code points vs UTF-16 units, full vs simple case mapping, dates before 1904 ...).
+* **Ten configurations of eight engines**, latest releases: IronCalc 0.9.1 (Node and Python bindings),
+  formulas 1.3.4, HyperFormula 3.5.0 (default and full-precision), Formula.js 4.6.1,
+  fast-formula-parser 1.0.19, SocialCalc 3.2.0, xlcalculator 0.5.0, pycel 1.0b30.
+* Each engine is judged against the basis matching the dialect it claims, and the same answers are
+  re-judged under every other basis order.
+
+## Headline matrix (PASS share of judged cases, claimed dialect)
+
+| engine | stats | financial | rounding | date | text | all |
+|---|---|---|---|---|---|---|
+| IronCalc 0.9.1 | 74% | 81% | 77% | 96% | 83% | 82% |
+| formulas 1.3.4 | 84% | 64% | 74% | 93% | 75% | 80% |
+| HyperFormula 3.5.0 (full precision) | 60% | 43% | 74% | 89% | 75% | 66% |
+| Formula.js 4.6.1 | 52% | 41% | 80% | 80% | 67% | 60% |
+| fast-formula-parser 1.0.19 | 35% | 7% | 72% | 79% | 65% | 46% |
+| SocialCalc 3.2.0 | 13% | 31% | 66% | 77% | 60% | 41% |
+| xlcalculator 0.5.0 | 8% | 22% | 71% | 49% | 35% | 29% |
+| pycel 1.0b30 | 12% | 11% | 70% | 41% | 46% | 27% |
+
+Full tables: [`results/SUMMARY.md`](../results/SUMMARY.md).  Low scores are mostly unsupported functions.
+
+## Bugs
+
+79 candidate bugs survived triage; each was re-run on a fresh install of the latest release through the
+engine's public API, compared with the exact reference and with at least one other engine, and looked up
+in the engine's issue tracker: **47 new, 3 partly known, 25 already known or fixed upstream, 4 unconfirmed**.
+See [`findings/CLASSIFICATION.md`](../findings/CLASSIFICATION.md) and the per-engine pages
+([IronCalc](../findings/ironcalc.md), [HyperFormula](../findings/hyperformula.md),
+[Formula.js](../findings/formulajs.md), [fast-formula-parser](../findings/ffp.md),
+[formulas](../findings/formulas.md), [pycel](../findings/pycel.md),
+[xlcalculator](../findings/xlcalculator.md), [SocialCalc](../findings/socialcalc.md)).
+
+A few examples:
+
+| engine | formula | result | expected |
+|---|---|---|---|
+| HyperFormula 3.5.0 | `=INT(-8.9)` | -8 | -9 (Microsoft's own example) |
+| IronCalc 0.9.1 | `=STDEV(1000000001,1000000002,1000000003)` | 0 | 1 (fixed on main, unreleased) |
+| IronCalc 0.9.1 / formulas / pycel | `=TEXT(2.5,"0")` | "2" | "3" |
+| Formula.js 4.6.1 | `T.DIST(0.5,1,true)` | #NUM! | 0.6476 |
+| fast-formula-parser 1.0.19 | `=TRUNC(0.45,2)` | 0 | 0.45 |
+| xlcalculator 0.5.0 | `=REPLACE("123456789",5,0,"Q")` | "Q1Q2Q3Q4Q5Q6Q7Q8Q9Q" | "1234Q56789" |
+| SocialCalc 3.2.0 | `=SUBSTITUTE("abc","","x")` | never returns (out of memory) | "abc" |
+| formulas 1.3.4 | `=1+01` | SyntaxError | 2 |
+
+## What is not a bug here
+
+Dialect choices (IronCalc and HyperFormula do not reproduce Excel's fictitious 1900-02-29;
+IronCalc counts code points in LEN; XNPV refusing rate <= 0 in imitation of Excel), configuration
+(HyperFormula's 10-digit smart rounding, date formats), OpenFormula-only call forms, and the 100
+contested cases are reported separately and never counted as defects.
+
+## Status and reuse
+
+Nothing has been filed upstream yet; [`OUTREACH.md`](../OUTREACH.md) holds the ready texts, venues and
+each project's AI-contribution policy.  MIT licence.  Cite via [`CITATION.cff`](../CITATION.cff)
+(James Byrne; Claude (Anthropic, claude-opus-5-5), autonomous agent).

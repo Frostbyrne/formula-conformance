@@ -1,0 +1,8 @@
+[
+  {"name": "hyperformula-3.5.0", "cmd": ["node", "main.js", "--engine", "hyperformula", "--config", "default"], "cwd": ".", "timeout": 120, "batch": 500},
+  {"name": "hyperformula-3.5.0-fullprec", "cmd": ["node", "main.js", "--engine", "hyperformula", "--config", "fullprec"], "cwd": ".", "timeout": 120, "batch": 500},
+  {"name": "formulajs-4.6.1", "cmd": ["node", "main.js", "--engine", "formulajs"], "cwd": ".", "timeout": 120, "batch": 500},
+  {"name": "fast-formula-parser-1.0.19", "cmd": ["node", "main.js", "--engine", "ffp"], "cwd": ".", "timeout": 120, "batch": 500},
+  {"name": "socialcalc-3.2.0", "cmd": ["node", "main.js", "--engine", "socialcalc"], "cwd": ".", "timeout": 180, "batch": 200},
+  {"name": "ironcalc-0.9.1", "cmd": ["node", "main.js", "--engine", "ironcalc"], "cwd": ".", "timeout": 120, "batch": 500}
+]

@@ -1,0 +1,470 @@
+{
+ "IC-1": {
+  "status": "KNOWN",
+  "links": [
+   "https://github.com/ironcalc/IronCalc/pull/1790"
+  ],
+  "note": "Fixed on main by PR #1790 (merged 2026-11-26, after the v0.9.1 release of 2026-10-21); not yet released."
+ },
+ "IC-2": {
+  "status": "KNOWN",
+  "links": [
+   "https://github.com/ironcalc/IronCalc/issues/1885",
+   "https://github.com/ironcalc/IronCalc/pull/1754",
+   "https://github.com/ironcalc/IronCalc/pull/1697"
+  ],
+  "note": "Open issue #1885 reports exactly TEXT(1234.5,\"#,##0\"); fix PRs open."
+ },
+ "IC-3": {
+  "status": "KNOWN",
+  "links": [
+   "https://github.com/ironcalc/IronCalc/issues/1605",
+   "https://github.com/ironcalc/IronCalc/pull/1672"
+  ],
+  "note": "Same root cause as open #1605 (booleans typed as arguments are not counted); STDEVA/STDEVPA are not listed there, so a comment on #1605 is the venue, not a new issue."
+ },
+ "IC-4": {
+  "status": "NEW",
+  "links": [],
+  "note": "No issue or PR mentions MAXA/MINA with a text single-cell reference."
+ },
+ "IC-5": {
+  "status": "NEW",
+  "links": [],
+  "note": "No issue mentions T.TEST/TTEST paired-length validation."
+ },
+ "IC-6": {
+  "status": "UNCONFIRMED",
+  "links": [],
+  "note": "Every engine that implements FV/PMT (8 of 8) returns the same cancelled value; Excel very probably does too. Kept as a numerical note, not a bug."
+ },
+ "IC-7": {
+  "status": "NEW",
+  "links": [
+   "https://github.com/ironcalc/IronCalc/issues/1320",
+   "https://github.com/ironcalc/IronCalc/issues/1321"
+  ],
+  "note": "Related umbrella #1320 / #1321 cover large degrees of freedom and p>1, not small-probability tails; report as a comment on #1320."
+ },
+ "IC-8": {
+  "status": "UNCONFIRMED",
+  "links": [],
+  "note": "Only Microsoft documentation says #N/A; no engine returns it. Not reported."
+ },
+ "HF-1": {
+  "status": "KNOWN",
+  "links": [
+   "https://github.com/handsontable/hyperformula/issues/1881"
+  ],
+  "note": "Open issue #1881."
+ },
+ "HF-2": {
+  "status": "KNOWN",
+  "links": [
+   "https://github.com/handsontable/hyperformula/pull/1781"
+  ],
+  "note": "Fixed by PR #1781, shipped in 4.0.0 (proprietary)."
+ },
+ "HF-3": {
+  "status": "KNOWN",
+  "links": [
+   "https://github.com/handsontable/hyperformula/issues/1882",
+   "https://github.com/handsontable/hyperformula/issues/1884"
+  ],
+  "note": "Open issues #1882 and #1884."
+ },
+ "HF-4": {
+  "status": "PARTLY KNOWN",
+  "links": [
+   "https://github.com/handsontable/hyperformula/issues/1880"
+  ],
+  "note": "EOMONTH/EDATE with fractional months is open #1880; FIND start_num 2.9 returning 2.9 and ROUND/TRUNC with fractional num_digits are not reported (NEW)."
+ },
+ "HF-5": {
+  "status": "KNOWN",
+  "links": [
+   "https://github.com/handsontable/hyperformula/issues/692"
+  ],
+  "note": "#692 (NORMSDIST(1) gives #N/A) was closed in 2021 with the explanation that the Excel version needs two arguments; Microsoft's NORMSDIST reference has one argument, so the closure rests on a mix-up with NORM.S.DIST. LOGNORMDIST/HYPGEOMDIST/BETADIST arity not reported."
+ },
+ "HF-6": {
+  "status": "KNOWN",
+  "links": [
+   "https://github.com/handsontable/hyperformula/issues/1895",
+   "https://github.com/handsontable/hyperformula/issues/1887"
+  ],
+  "note": "Open issues #1895 and #1887."
+ },
+ "HF-7": {
+  "status": "KNOWN",
+  "links": [
+   "https://github.com/handsontable/hyperformula/pull/1716"
+  ],
+  "note": "Fixed by PR #1716 (thousands grouping in TEXT), shipped in 4.0.0."
+ },
+ "HF-8": {
+  "status": "KNOWN",
+  "links": [
+   "https://github.com/handsontable/hyperformula/pull/1835"
+  ],
+  "note": "Fixed by PR #1835 (uppercase exponent), shipped in 4.0.0."
+ },
+ "HF-9": {
+  "status": "NEW",
+  "links": [],
+  "note": "No issue mentions EFFECT."
+ },
+ "JSTAT-1": {
+  "status": "KNOWN",
+  "links": [
+   "https://github.com/jstat/jstat/issues/302",
+   "https://github.com/jstat/jstat/pull/305",
+   "https://github.com/handsontable/hyperformula/pull/1795"
+  ],
+  "note": "Root cause is jStat (open jstat #302 and PR #305); HyperFormula PR #1795 (open) fixes ERF/ERFC; normal-inverse tail not yet fixed in any engine release."
+ },
+ "FJ-1": {
+  "status": "PARTLY KNOWN",
+  "links": [
+   "https://github.com/formulajs/formulajs/pull/255",
+   "https://github.com/formulajs/formulajs/issues/120"
+  ],
+  "note": "Open PR #255 fixes CHIDIST, CHIINV and TINV (issue #120 for TINV); NORMSDIST(z) and LOGNORMDIST(x,m,s) returning densities are not mentioned anywhere (NEW)."
+ },
+ "FJ-2": {
+  "status": "KNOWN",
+  "links": [
+   "https://github.com/formulajs/formulajs/pull/255"
+  ],
+  "note": "Open PR #255 (T.DIST third argument is cumulative)."
+ },
+ "FJ-3": {
+  "status": "KNOWN",
+  "links": [
+   "https://github.com/formulajs/formulajs/pull/274"
+  ],
+  "note": "Open PR #274."
+ },
+ "FJ-4": {
+  "status": "NEW",
+  "links": [],
+  "note": ""
+ },
+ "FJ-5": {
+  "status": "NEW",
+  "links": [],
+  "note": ""
+ },
+ "FJ-6": {
+  "status": "NEW",
+  "links": [],
+  "note": ""
+ },
+ "FJ-7": {
+  "status": "KNOWN",
+  "links": [
+   "https://github.com/formulajs/formulajs/issues/268",
+   "https://github.com/formulajs/formulajs/pull/272"
+  ],
+  "note": "Open issue #268 and PR #272."
+ },
+ "FJ-8": {
+  "status": "NEW",
+  "links": [],
+  "note": ""
+ },
+ "FJ-9": {
+  "status": "KNOWN",
+  "links": [
+   "https://github.com/formulajs/formulajs/pull/263"
+  ],
+  "note": "Open PR #263."
+ },
+ "FJ-10": {
+  "status": "KNOWN",
+  "links": [
+   "https://github.com/formulajs/formulajs/pull/275"
+  ],
+  "note": "Open PR #275."
+ },
+ "FJ-11": {
+  "status": "PARTLY KNOWN",
+  "links": [
+   "https://github.com/formulajs/formulajs/issues/267",
+   "https://github.com/formulajs/formulajs/pull/271"
+  ],
+  "note": "Stack overflow in FACT of a negative number is open #267 / PR #271 (PERMUT(-4,2) and HYPGEOMDIST(4,3,3,6) reach it); REPT(\"X\",2.9) throwing RangeError is NEW."
+ },
+ "FJ-12": {
+  "status": "KNOWN",
+  "links": [
+   "https://github.com/formulajs/formulajs/pull/253"
+  ],
+  "note": "PR #253 fixed MIRR timing but was closed without merge."
+ },
+ "FJ-13": {
+  "status": "KNOWN",
+  "links": [
+   "https://github.com/formulajs/formulajs/pull/261"
+  ],
+  "note": "Open PR #261."
+ },
+ "FJ-14": {
+  "status": "KNOWN",
+  "links": [
+   "https://github.com/formulajs/formulajs/pull/262"
+  ],
+  "note": "Open PR #262 (European 30/360 clamp)."
+ },
+ "FJ-15": {
+  "status": "KNOWN",
+  "links": [
+   "https://github.com/formulajs/formulajs/pull/256"
+  ],
+  "note": "Open PR #256 (TBILL functions count actual days)."
+ },
+ "FJ-16": {
+  "status": "NEW",
+  "links": [],
+  "note": ""
+ },
+ "FM-1": {
+  "status": "NEW",
+  "links": [
+   "https://github.com/vinci1it2000/formulas/issues/37"
+  ],
+  "note": "Related closed #37 (ROUND half up) did not cover MROUND."
+ },
+ "FM-2": {
+  "status": "NEW",
+  "links": [],
+  "note": ""
+ },
+ "FM-3": {
+  "status": "NEW",
+  "links": [],
+  "note": ""
+ },
+ "FM-4": {
+  "status": "NEW",
+  "links": [
+   "https://github.com/vinci1it2000/formulas/issues/37"
+  ],
+  "note": "Related closed #37 did not cover TEXT."
+ },
+ "FM-5": {
+  "status": "KNOWN",
+  "links": [
+   "https://github.com/vinci1it2000/formulas/issues/191"
+  ],
+  "note": "Item 4 of open issue #191."
+ },
+ "FM-6": {
+  "status": "NEW",
+  "links": [],
+  "note": ""
+ },
+ "FM-7": {
+  "status": "NEW",
+  "links": [],
+  "note": ""
+ },
+ "FM-8": {
+  "status": "NEW",
+  "links": [],
+  "note": ""
+ },
+ "FM-9": {
+  "status": "UNCONFIRMED",
+  "links": [],
+  "note": "Documentation only; no engine returns #N/A. Not reported."
+ },
+ "FM-10": {
+  "status": "UNCONFIRMED",
+  "links": [],
+  "note": "Same universal cancellation as IC-6. Not reported."
+ },
+ "PC-1": {
+  "status": "KNOWN",
+  "links": [
+   "https://github.com/dgorissen/pycel/pull/171"
+  ],
+  "note": "Fixed on master by PR #171 (2026-10-23); last PyPI release 1.0b30 is from 2021-10-13. Verified fixed on master 8c24ca5030."
+ },
+ "PC-2": {
+  "status": "KNOWN",
+  "links": [
+   "https://github.com/dgorissen/pycel/pull/180"
+  ],
+  "note": "Fixed on master by PR #180; verified on master 8c24ca5030; unreleased."
+ },
+ "PC-3": {
+  "status": "KNOWN",
+  "links": [
+   "https://github.com/dgorissen/pycel/pull/172"
+  ],
+  "note": "Fixed on master by PR #172; verified on master; unreleased."
+ },
+ "PC-4": {
+  "status": "KNOWN",
+  "links": [
+   "https://github.com/dgorissen/pycel/pull/197"
+  ],
+  "note": "Fixed on master (verified on 8c24ca5030; PR #197 touched DATE); unreleased."
+ },
+ "PC-5": {
+  "status": "NEW",
+  "links": [],
+  "note": "Still present on master 8c24ca5030."
+ },
+ "PC-6": {
+  "status": "NEW",
+  "links": [],
+  "note": "Still present on master 8c24ca5030."
+ },
+ "PC-7": {
+  "status": "NEW",
+  "links": [],
+  "note": "Still present on master 8c24ca5030."
+ },
+ "PC-8": {
+  "status": "NEW",
+  "links": [],
+  "note": "Still present on master 8c24ca5030."
+ },
+ "FFP-1": {
+  "status": "NEW",
+  "links": [],
+  "note": "fast-formula-parser has 10 open issues and no release since 1.0.19 (2023-10-12); none match."
+ },
+ "FFP-2": {
+  "status": "NEW",
+  "links": [],
+  "note": "fast-formula-parser has 10 open issues and no release since 1.0.19 (2023-10-12); none match."
+ },
+ "FFP-3": {
+  "status": "NEW",
+  "links": [],
+  "note": "fast-formula-parser has 10 open issues and no release since 1.0.19 (2023-10-12); none match."
+ },
+ "FFP-4": {
+  "status": "NEW",
+  "links": [],
+  "note": "fast-formula-parser has 10 open issues and no release since 1.0.19 (2023-10-12); none match."
+ },
+ "FFP-5": {
+  "status": "NEW",
+  "links": [],
+  "note": "fast-formula-parser has 10 open issues and no release since 1.0.19 (2023-10-12); none match."
+ },
+ "FFP-6": {
+  "status": "NEW",
+  "links": [],
+  "note": "fast-formula-parser has 10 open issues and no release since 1.0.19 (2023-10-12); none match."
+ },
+ "FFP-7": {
+  "status": "NEW",
+  "links": [],
+  "note": "fast-formula-parser has 10 open issues and no release since 1.0.19 (2023-10-12); none match."
+ },
+ "FFP-8": {
+  "status": "NEW",
+  "links": [],
+  "note": "fast-formula-parser has 10 open issues and no release since 1.0.19 (2023-10-12); none match."
+ },
+ "FFP-9": {
+  "status": "NEW",
+  "links": [],
+  "note": "fast-formula-parser has 10 open issues and no release since 1.0.19 (2023-10-12); none match."
+ },
+ "FFP-10": {
+  "status": "NEW",
+  "links": [],
+  "note": "fast-formula-parser has 10 open issues and no release since 1.0.19 (2023-10-12); none match."
+ },
+ "XL-1": {
+  "status": "NEW",
+  "links": [],
+  "note": "No matching issue or PR among the 37 open / all closed items."
+ },
+ "XL-2": {
+  "status": "NEW",
+  "links": [],
+  "note": "No matching issue or PR among the 37 open / all closed items."
+ },
+ "XL-3": {
+  "status": "NEW",
+  "links": [],
+  "note": "No matching issue or PR among the 37 open / all closed items."
+ },
+ "XL-4": {
+  "status": "NEW",
+  "links": [],
+  "note": "No matching issue or PR among the 37 open / all closed items."
+ },
+ "XL-5": {
+  "status": "NEW",
+  "links": [],
+  "note": "No matching issue or PR among the 37 open / all closed items."
+ },
+ "XL-6": {
+  "status": "NEW",
+  "links": [],
+  "note": "No matching issue or PR among the 37 open / all closed items."
+ },
+ "XL-7": {
+  "status": "NEW",
+  "links": [],
+  "note": "No matching issue or PR among the 37 open / all closed items."
+ },
+ "XL-8": {
+  "status": "NEW",
+  "links": [],
+  "note": "No matching issue or PR among the 37 open / all closed items."
+ },
+ "XL-9": {
+  "status": "NEW",
+  "links": [],
+  "note": "No matching issue or PR among the 37 open / all closed items."
+ },
+ "XL-10": {
+  "status": "NEW",
+  "links": [],
+  "note": "No matching issue or PR among the 37 open / all closed items."
+ },
+ "SC-1": {
+  "status": "NEW",
+  "links": [],
+  "note": "The repository has no issues filed at all."
+ },
+ "SC-2": {
+  "status": "NEW",
+  "links": [],
+  "note": "The repository has no issues filed at all."
+ },
+ "SC-3": {
+  "status": "NEW",
+  "links": [],
+  "note": "The repository has no issues filed at all."
+ },
+ "SC-4": {
+  "status": "NEW",
+  "links": [],
+  "note": "The repository has no issues filed at all."
+ },
+ "SC-5": {
+  "status": "NEW",
+  "links": [],
+  "note": "The repository has no issues filed at all."
+ },
+ "SC-6": {
+  "status": "NEW",
+  "links": [],
+  "note": "The repository has no issues filed at all."
+ },
+ "SC-7": {
+  "status": "NEW",
+  "links": [],
+  "note": "The repository has no issues filed at all."
+ }
+}

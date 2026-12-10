@@ -1,0 +1,6 @@
+[
+ {"name": "mock-exact", "cmd": ["python3", "-I", "mock_harness.py", "exact"]},
+ {"name": "mock-excel", "cmd": ["python3", "-I", "mock_harness.py", "excel"]},
+ {"name": "mock-of", "cmd": ["python3", "-I", "mock_harness.py", "of"]},
+ {"name": "mock-broken", "cmd": ["python3", "-I", "mock_harness.py", "broken"], "timeout": 10, "batch": 400}
+]

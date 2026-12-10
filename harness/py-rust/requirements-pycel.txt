@@ -1,0 +1,8 @@
+et_xmlfile==2.0.0
+networkx==2.6.3
+numpy==2.5.5
+openpyxl==3.0.10
+pycel==1.0b30
+python-dateutil==4.0.0
+ruamel.yaml==0.19.1
+tzdata==2026.6

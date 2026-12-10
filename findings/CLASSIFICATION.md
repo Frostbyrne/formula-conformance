@@ -1,0 +1,132 @@
+# Classification of non-PASS results
+
+Ten configurations of eight engines were run on all 2,233 cases (`results/SUMMARY.md`).  Every non-PASS result falls in one
+of three classes.  Only class (c) items that survived verification are called bugs.
+
+* **(a) Unsupported** - the engine returns #NAME? (function missing).  Listed per engine in `findings/<engine>.md`.
+  CHISQDIST, CHISQINV and LEGACY.* are OpenFormula-only names and are expected to be missing in Excel-dialect engines.
+* **(b) Dialect / Excel-compatibility choices and CONTESTED spec points** - never called bugs: DIALECT_DIFF rows, CONTESTED rows,
+  OpenFormula-only call forms (one-argument ROUND, FLOOR/CEILING with mode, 4-argument LOGNORMDIST ...), configuration choices,
+  and rows where the exact basis encodes an ODF reading that Excel does not share (listed below).
+* **(c) Candidate bugs** - a wrong value beyond tolerance, wrong error, exception, hang or crash for a supported function under the
+  engine's own claimed dialect, where (1) the expected value is the exact reference or Microsoft-documented behaviour, (2) at least
+  one other engine returns the expected value, (3) it reproduces through the engine's public API on a fresh install of the latest
+  release, and (4) the tracker was searched (read-only) for duplicates.
+
+## (c) Verified candidate bugs
+
+Status counts: KNOWN 25, NEW 47, PARTLY KNOWN 3, UNCONFIRMED 4.  UNCONFIRMED items failed the second-engine test and are not reported upstream.
+
+| id | engine | status | severity | summary | second engine(s) with expected value |
+|---|---|---|---|---|---|
+| IC-1 | ironcalc | KNOWN [1790](https://github.com/ironcalc/IronCalc/pull/1790) | high | VAR/STDEV lose all precision for data with a large common offset (one-pass sum-of-squares) | formulas, hyperformula, socialcalc |
+| IC-2 | ironcalc | KNOWN [1885](https://github.com/ironcalc/IronCalc/issues/1885) [1754](https://github.com/ironcalc/IronCalc/pull/1754) [1697](https://github.com/ironcalc/IronCalc/pull/1697) | medium | TEXT() / number formats round exact .5 ties to even (TEXT(2.5,"0") = "2") | ffp, hyperformula, socialcalc |
+| IC-3 | ironcalc | KNOWN [1605](https://github.com/ironcalc/IronCalc/issues/1605) [1672](https://github.com/ironcalc/IronCalc/pull/1672) | medium | STDEVA/STDEVPA ignore logical values typed directly as arguments (#DIV/0!) | formulas |
+| IC-4 | ironcalc | NEW | low | MAXA/MINA skip a text value in a single-cell reference (a range containing the same cell counts it as 0) | formulas, hyperformula |
+| IC-5 | ironcalc | NEW | low | T.TEST/TTEST paired (type 1) with arrays of different length returns a value instead of #N/A | formulas, hyperformula |
+| IC-6 | ironcalc | UNCONFIRMED | medium | FV/PMT/PV lose accuracy for tiny non-zero rates (catastrophic cancellation in (1+r)^n-1) | - |
+| IC-7 | ironcalc | NEW | low | Student-t and chi-square tails: T.INV.2T(1E-12,4) off by 2.2e-5 relative, T.DIST near 0 loses the O(x) term | ffp, formulas |
+| IC-8 | ironcalc | UNCONFIRMED | low | UNICHAR of a lone surrogate code point returns #VALUE! (Microsoft documents #N/A) | - |
+| HF-1 | hyperformula | KNOWN [1881](https://github.com/handsontable/hyperformula/issues/1881) | high | INT truncates toward zero for negative numbers (INT(-8.9) = -8) | ffp, formulas, ironcalc, pycel, socialcalc, xlcalculator |
+| HF-2 | hyperformula | KNOWN [1781](https://github.com/handsontable/hyperformula/pull/1781) | high | EDATE clamps to day 28 in February of leap years (EDATE(DATE(2024,1,31),1) = 2024-02-28) | formulas, ironcalc, socialcalc |
+| HF-3 | hyperformula | KNOWN [1882](https://github.com/handsontable/hyperformula/issues/1882) [1884](https://github.com/handsontable/hyperformula/issues/1884) | medium | ISOWEEKNUM and WEEKNUM(...,21) return 53 for 2024-12-30 (ISO week 1 of 2025) | ffp, formulas, ironcalc, socialcalc, xlcalculator |
+| HF-4 | hyperformula | PARTLY KNOWN [1880](https://github.com/handsontable/hyperformula/issues/1880) | medium | Integer arguments are not truncated: FIND start 2.9 returns 2.9, ROUND(1/3,2.9) = 0.3336, EOMONTH months 2.7 gives #NUM! | ffp, formulas, ironcalc, pycel, socialcalc, xlcalculator |
+| HF-5 | hyperformula | KNOWN [692](https://github.com/handsontable/hyperformula/issues/692) | medium | Legacy compatibility functions require the new-style arity (NORMSDIST(z), LOGNORMDIST(x,m,s), HYPGEOMDIST(4 args), BETADIST(3 args) return #N/A) | formulas, ironcalc |
+| HF-6 | hyperformula | KNOWN [1895](https://github.com/handsontable/hyperformula/issues/1895) [1887](https://github.com/handsontable/hyperformula/issues/1887) | low | SUBSTITUTE with empty old_text inserts new_text between every character | ironcalc |
+| HF-7 | hyperformula | KNOWN [1716](https://github.com/handsontable/hyperformula/pull/1716) | medium | TEXT does not understand the thousands separator: TEXT(1234.567,"#,##0.00") = "1235,##0.00" | ffp, formulas, ironcalc, pycel, socialcalc |
+| HF-8 | hyperformula | KNOWN [1835](https://github.com/handsontable/hyperformula/pull/1835) | high | Number literals with an upper-case exponent (1E-10) are a parse error | ffp, formulas, ironcalc, pycel, socialcalc, xlcalculator |
+| HF-9 | hyperformula | NEW | low | EFFECT(0,npery) returns 0 instead of #NUM! | formulas, ironcalc |
+| JSTAT-1 | hyperformula | KNOWN [302](https://github.com/jstat/jstat/issues/302) [305](https://github.com/jstat/jstat/pull/305) [1795](https://github.com/handsontable/hyperformula/pull/1795) | medium | Normal inverse and erf inaccurate in the tails (jStat): NORM.S.INV(1e-20) = -9.1469 (true -9.2623), ERF(1e-300) = 1.1e-16 | formulas, ironcalc, pycel |
+| FJ-1 | formulajs | PARTLY KNOWN [255](https://github.com/formulajs/formulajs/pull/255) [120](https://github.com/formulajs/formulajs/issues/120) | high | Legacy compatibility functions alias the 2010 functions with different meaning: NORMSDIST, CHIDIST, LOGNORMDIST return densities; CHIINV and TINV use the wrong tail | formulas, hyperformula, ironcalc |
+| FJ-2 | formulajs | KNOWN [255](https://github.com/formulajs/formulajs/pull/255) | high | T.DIST(x,df,cumulative) is implemented as legacy TDIST(x,df,tails): T.DIST(0.5,1,TRUE) gives #NUM! | formulas, ironcalc |
+| FJ-3 | formulajs | KNOWN [274](https://github.com/formulajs/formulajs/pull/274) | medium | SUBSTITUTE with instance_num replaces the wrong occurrence | formulas, hyperformula, ironcalc, pycel, socialcalc |
+| FJ-4 | formulajs | NEW | medium | VALUE(".5") returns 5 | formulas, hyperformula, ironcalc, pycel, socialcalc |
+| FJ-5 | formulajs | NEW | medium | TEXT ignores zero-padding format codes (TEXT(42,"000000") = "42") | ffp, formulas, hyperformula, ironcalc, pycel, socialcalc |
+| FJ-6 | formulajs | NEW | medium | DATE does not add 1900 to years 0-1899 (DATE(108,1,2) is year 108, Excel gives 2008-01-02) | ffp, formulas, hyperformula, ironcalc, pycel |
+| FJ-7 | formulajs | KNOWN [268](https://github.com/formulajs/formulajs/issues/268) [272](https://github.com/formulajs/formulajs/pull/272) | medium | MID with num_chars 0 returns #VALUE! instead of "" | formulas, hyperformula, ironcalc, pycel, xlcalculator |
+| FJ-8 | formulajs | NEW | low | UNICHAR truncates code points above U+FFFF to 16 bits (UNICHAR(128512) gives U+F600) | formulas, hyperformula, ironcalc |
+| FJ-9 | formulajs | KNOWN [263](https://github.com/formulajs/formulajs/pull/263) | medium | NETWORKDAYS with start_date after end_date returns -29 for January 2024 (23 working days) | ffp, hyperformula, ironcalc, socialcalc |
+| FJ-10 | formulajs | KNOWN [275](https://github.com/formulajs/formulajs/pull/275) | low | PROPER does not capitalise a letter that follows punctuation | ffp, formulas, hyperformula, ironcalc |
+| FJ-11 | formulajs | PARTLY KNOWN [267](https://github.com/formulajs/formulajs/issues/267) [271](https://github.com/formulajs/formulajs/pull/271) | high | Uncaught exceptions: HYPGEOMDIST(4,3,3,6) and PERMUT(-4,2) overflow the stack, REPT("X",2.9) throws RangeError | formulas, hyperformula, ironcalc |
+| FJ-12 | formulajs | KNOWN [253](https://github.com/formulajs/formulajs/pull/253) | medium | MIRR wrong when negative flows are not all at the start: MIRR({100,200,-50,300,-200},5%,6%) = 0.288 (true 0.3428) | formulas, hyperformula, ironcalc |
+| FJ-13 | formulajs | KNOWN [261](https://github.com/formulajs/formulajs/pull/261) | medium | WEEKNUM return types 11-17 and 21 are not implemented (returns null/NaN) | formulas, hyperformula, ironcalc, socialcalc |
+| FJ-14 | formulajs | KNOWN [262](https://github.com/formulajs/formulajs/pull/262) | low | YEARFRAC basis 4 (European 30/360) treats Feb 29 end date as 28 | formulas, hyperformula, ironcalc, pycel, socialcalc |
+| FJ-15 | formulajs | KNOWN [256](https://github.com/formulajs/formulajs/pull/256) | medium | TBILLPRICE/TBILLEQ/TBILLYIELD use the wrong day count (31-day bill treated as 30 days) | formulas, hyperformula, ironcalc |
+| FJ-16 | formulajs | NEW | low | FIND/SEARCH accept start_num 0 (returns 1 instead of #VALUE!) | ffp, formulas, hyperformula, ironcalc, pycel, socialcalc |
+| FFP-1 | ffp | NEW | high | TRUNC with num_digits truncates to an integer (TRUNC(0.45,2) = 0) | formulas, hyperformula, ironcalc, pycel, socialcalc, xlcalculator |
+| FFP-2 | ffp | NEW | medium | ROUNDUP adds a unit for values that are already at the requested precision (ROUNDUP(0.3,1) = 0.4) | formulas, hyperformula, ironcalc, pycel, socialcalc, xlcalculator |
+| FFP-3 | ffp | NEW | high | SEARCH is case-sensitive (SEARCH("B","abc") = #VALUE!) | formulas, hyperformula, ironcalc, socialcalc |
+| FFP-4 | ffp | NEW | high | EDATE overflows into the next month instead of clamping (EDATE(DATE(2024,1,31),1) = 2024-03-02) | formulas, ironcalc, socialcalc |
+| FFP-5 | ffp | NEW | medium | ISOWEEKNUM depends on the process time zone (2021-01-03 gives 1 under TZ=UTC, 53 under America/New_York) | formulas, hyperformula, ironcalc, socialcalc, xlcalculator |
+| FFP-6 | ffp | NEW | low | REPT rounds a fractional count instead of truncating (REPT("X",2.9) = "XXX") | formulas, hyperformula, ironcalc |
+| FFP-7 | ffp | NEW | medium | MID with num_chars 0 returns #VALUE! instead of "" | formulas, hyperformula, ironcalc, pycel, xlcalculator |
+| FFP-8 | ffp | NEW | medium | TRIM does not collapse runs of inner spaces | hyperformula, ironcalc, pycel, socialcalc |
+| FFP-9 | ffp | NEW | medium | WEEKNUM return type 11 (Monday start) gives 10 for 2012-03-09 (Excel 11) | formulas, hyperformula, ironcalc, socialcalc |
+| FFP-10 | ffp | NEW | low | UNICHAR returns "" for code points above U+FFFF | formulas, hyperformula, ironcalc |
+| FM-1 | formulas | NEW | medium | MROUND rounds an exact half down (MROUND(2.5,1) = 2; Microsoft documents rounding away from zero, ODF gives 3 too) | ffp, hyperformula, ironcalc, socialcalc |
+| FM-2 | formulas | NEW | high | Number literals with leading zeros raise SyntaxError (=1+01, =DATE(2005,01,01)) | ffp, hyperformula, ironcalc, socialcalc, xlcalculator |
+| FM-3 | formulas | NEW | medium | SEARCH ignores the ? and * wildcards | ffp, hyperformula, ironcalc |
+| FM-4 | formulas | NEW | medium | TEXT rounds exact .5 ties to even (TEXT(2.5,"0") = "2") | ffp, hyperformula, socialcalc |
+| FM-5 | formulas | KNOWN [191](https://github.com/vinci1it2000/formulas/issues/191) | medium | TRIM does not collapse runs of inner spaces | hyperformula, ironcalc, pycel, socialcalc |
+| FM-6 | formulas | NEW | low | SUBSTITUTE with empty old_text inserts new_text between every character | ironcalc |
+| FM-7 | formulas | NEW | medium | VALUE rejects currency, thousands separators and percentages (VALUE("$1,000") = #VALUE!) | hyperformula, ironcalc, socialcalc |
+| FM-8 | formulas | NEW | low | DATEVALUE accepts an impossible date ("2023-02-29" becomes 2023-03-01) | hyperformula, ironcalc, pycel |
+| FM-9 | formulas | UNCONFIRMED | low | UNICHAR returns a lone surrogate string for 0xD800 (Microsoft documents #N/A) | - |
+| FM-10 | formulas | UNCONFIRMED | medium | FV/PMT lose accuracy for tiny non-zero rates (catastrophic cancellation) | - |
+| PC-1 | pycel | KNOWN [171](https://github.com/dgorissen/pycel/pull/171) | high | TRIM does not remove leading and trailing spaces (TRIM(" HI ") = " HI ") | ffp, formulas, hyperformula, ironcalc, socialcalc, xlcalculator |
+| PC-2 | pycel | KNOWN [180](https://github.com/dgorissen/pycel/pull/180) | high | WEEKDAY(date, return_type) raises TypeError (only the 1-argument form works) | ffp, formulas, hyperformula, ironcalc, socialcalc, xlcalculator |
+| PC-3 | pycel | KNOWN [172](https://github.com/dgorissen/pycel/pull/172) | high | EDATE overflows into the next month instead of clamping (EDATE(DATE(2024,1,31),1) = 2024-03-02) | formulas, ironcalc, socialcalc |
+| PC-4 | pycel | KNOWN [197](https://github.com/dgorissen/pycel/pull/197) | medium | DATE with fractional arguments raises TypeError instead of truncating | ffp, formulas, hyperformula, ironcalc, socialcalc |
+| PC-5 | pycel | NEW | low | ERF(lower, upper) two-argument form raises TypeError | formulas, hyperformula, ironcalc |
+| PC-6 | pycel | NEW | medium | TEXT rounds exact .5 ties to even (TEXT(2.5,"0") = "2") | ffp, hyperformula, socialcalc |
+| PC-7 | pycel | NEW | medium | Text that looks like an error code is treated as an error (ISERROR("#DIV/0!") = TRUE) | ffp, hyperformula, ironcalc, xlcalculator |
+| PC-8 | pycel | NEW | low | Overflow is not reported: =1E+308*10 returns a 310-digit Python int instead of #NUM! | ffp, formulas, ironcalc, socialcalc |
+| XL-1 | xlcalculator | NEW | high | PMT ignores the type (payments at beginning of period) argument | formulas, hyperformula, ironcalc, socialcalc |
+| XL-2 | xlcalculator | NEW | high | REPLACE with num_chars 0 interleaves new_text between every character | ffp, formulas, hyperformula, ironcalc, pycel, socialcalc |
+| XL-3 | xlcalculator | NEW | low | DATE(9999,12,31) returns #NUM! (the last valid Excel date) | ffp, formulas, hyperformula, ironcalc, pycel, socialcalc |
+| XL-4 | xlcalculator | NEW | medium | RIGHT(text,0) returns the whole text | ffp, formulas, hyperformula, ironcalc, pycel |
+| XL-5 | xlcalculator | NEW | low | FIND accepts start_num 0 (returns 1 instead of #VALUE!) | ffp, formulas, hyperformula, ironcalc, pycel, socialcalc |
+| XL-6 | xlcalculator | NEW | high | SUM counts a TRUE stored in a referenced cell (SUM over {1.5, empty, TRUE} = 2.5) | ffp, formulas, hyperformula, ironcalc, pycel |
+| XL-7 | xlcalculator | NEW | high | XIRR returns a non-root (0.10011) when the solver does not converge instead of the root or #NUM! | hyperformula, socialcalc |
+| XL-8 | xlcalculator | NEW | medium | Python exceptions escape instead of error values: MAX(NA()) raises ValueError, NPV(-1,1,2) raises ZeroDivisionError | formulas, hyperformula, ironcalc, pycel, socialcalc |
+| XL-9 | xlcalculator | NEW | medium | WEEKDAY(DATE(1900,1,1)) returns #NUM! (serial 1 is a valid date) | formulas, pycel |
+| XL-10 | xlcalculator | NEW | medium | TRIM does not collapse runs of inner spaces | hyperformula, ironcalc, pycel, socialcalc |
+| SC-1 | socialcalc | NEW | high | SUBSTITUTE(text,"",new) never terminates: recalculation loops while memory grows until the process dies | ironcalc |
+| SC-2 | socialcalc | NEW | high | IRR returns the next secant probe, not the converged rate (1.1 x guess when the guess is the root) | formulas, hyperformula, ironcalc, xlcalculator |
+| SC-3 | socialcalc | NEW | medium | ROUND rounds negative halves toward +infinity (ROUND(-2.5,0) = -2) | ffp, formulas, hyperformula, ironcalc, pycel, xlcalculator |
+| SC-4 | socialcalc | NEW | medium | DATE with month > 24 lands on the wrong day (DATE(2024,25,1) = 2026-01-03) | ffp, formulas, hyperformula, ironcalc, pycel |
+| SC-5 | socialcalc | NEW | medium | RIGHT(text,0) returns the whole text | ffp, formulas, hyperformula, ironcalc, pycel |
+| SC-6 | socialcalc | NEW | low | PROPER does not lower-case the rest of each word (PROPER("HELLO THERE") unchanged) | ffp, formulas, hyperformula, ironcalc |
+| SC-7 | socialcalc | NEW | low | ROUNDUP/ROUNDDOWN snap values within 1e-9 to the integer (ROUNDUP(4.0000000001,0) = 4) (possibly an intentional fuzz; Excel and the exact basis do not snap) | ffp, formulas, hyperformula, ironcalc, pycel, xlcalculator |
+
+## (b) Rows where the exact basis and Excel legitimately differ (judged DIALECT or excluded, not bugs)
+
+| formula | exact basis (ODF reading) | Excel / engines | note |
+|---|---|---|---|
+| `FLOOR(-2.5,-2)` | -4 | -2 (Microsoft FLOOR example) | no excel-documented row exists for it yet: oracle gap, reported below |
+| `XNPV(0,...)` | plain sum | #NUM! (IronCalc source comment; formulas agrees) | Excel-compatibility choice |
+| `NPER(0.05,-50,-1000,0,0)` | error | -14.2067 (five engines) | sign-inconsistent inputs; Excel returns the negative period count |
+| `DAYS360(DATE(2011,2,28),DATE(2011,3,31))`, YEARFRAC basis 0 with Feb 28/29 | NASD February rule | 31 / 33 / 0.997 across engines | Excel's February handling is undocumented; not judged |
+| `DB(0,500,4,2)`, `CUMIPMT(...,61,...)` with end > nper, `CEILING(7,0)` | error / 0 | engines differ | Microsoft does not document these edges |
+| `TBILLEQ` for maturities > 182 days | Excel's long-bill formula | IronCalc and formulas use the short-bill formula | Microsoft documents only the short formula |
+| `SECOND(1/(24*60*60*2))` | 1 (round) | 0 in five engines | Excel's rounding of half seconds is undocumented |
+| `ROUND(0.49999999999999994,0)` | 0 | 1 in all engines | Excel works on 15 significant digits; treated as binary/decimal CONTESTED |
+
+## Remaining non-PASS rows not triaged as bugs
+
+* WRONG_VALUE rows with relative error below about 1e-9 (ERF/NORM/T-distribution approximations accurate to 1e-11 .. 1e-9): reported as
+  accuracy notes in the per-engine files only when large (IC-7, JSTAT-1).
+* OpenFormula-basis rows whose formulas carry spec typos (of.date.0028/0081/0083, of.financial.0438/0479/0481, of.stats.0773/0788/0845)
+  or whose data cells lose their date type: oracle issues, not engine issues.
+* Harness artefacts: formulas' compiled-function API receives single-cell references as values (text-in-reference rows);
+  UNICHAR(55296) crashes the py-rust harness when writing a lone surrogate (engine returns it; see FM-9); SocialCalc SUBSTITUTE hang
+  is caught by the worker watchdog and reported as ERROR.
+* Rows in families an engine barely implements (pycel, xlcalculator, SocialCalc): many WRONG_ERROR rows are argument-validation
+  differences on unsupported argument forms; only clear-cut ones were promoted to (c).
+
+## Oracle issues found while triaging (for the oracle owner)
+
+* Nine OpenFormula rows are malformed (spec typos: unclosed parentheses, a space before '(' that Excel rejects, '.' as array separator).
+* `FLOOR(-2.5,-2)`: add the Microsoft example (-2) as an excel-documented row so Excel-dialect engines are not judged against -4.
+* `MROUND(-2.5,-1)` is already contested between bases; `MROUND(2.5,1)` = 3 in both and was kept as a bug (FM-1).
+

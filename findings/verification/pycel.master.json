@@ -1,0 +1,149 @@
+{
+ "engine": "pycel 1.0b30 (Python 3.12.12)",
+ "rows": [
+  {
+   "bug": "PC-1",
+   "own": true,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=TRIM(\" HI \")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "HI"
+   },
+   "got": {
+    "t": "s",
+    "v": "HI"
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "PC-2",
+   "own": true,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=WEEKDAY(DATE(2008,2,14),2)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 4.0
+   },
+   "got": {
+    "t": "n",
+    "v": 4.0
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "PC-3",
+   "own": true,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=EDATE(DATE(2024,1,31),1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 45351.0
+   },
+   "got": {
+    "t": "n",
+    "v": 45351.0
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "PC-4",
+   "own": true,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=DATE(2024.9,1.9,1.9)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 45292.0
+   },
+   "got": {
+    "t": "n",
+    "v": 45292.0
+   },
+   "matches_expected": true
+  },
+  {
+   "bug": "PC-5",
+   "own": true,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=ERF(0,1)",
+   "cells": null,
+   "expected": {
+    "t": "n",
+    "v": 0.8427007929497149
+   },
+   "got": {
+    "t": "raises",
+    "v": "FormulaEvalError: Eval: Sheet1!Z100: erf(0, 1)"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "PC-6",
+   "own": true,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=TEXT(2.5,\"0\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "3"
+   },
+   "got": {
+    "t": "s",
+    "v": "2"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "PC-6",
+   "own": true,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=TEXT(1234.5,\"#,##0\")",
+   "cells": null,
+   "expected": {
+    "t": "s",
+    "v": "1,235"
+   },
+   "got": {
+    "t": "s",
+    "v": "1,234"
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "PC-7",
+   "own": true,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=ISERROR(\"#DIV/0!\")",
+   "cells": null,
+   "expected": {
+    "t": "b",
+    "v": false
+   },
+   "got": {
+    "t": "b",
+    "v": true
+   },
+   "matches_expected": false
+  },
+  {
+   "bug": "PC-8",
+   "own": true,
+   "engine": "pycel 1.0b30 (Python 3.12.12)",
+   "formula": "=1E+308*10",
+   "cells": null,
+   "expected": {
+    "t": "e",
+    "v": "#NUM!"
+   },
+   "got": {
+    "t": "n",
+    "v": "int with 310 digits"
+   },
+   "matches_expected": false
+  }
+ ]
+}
