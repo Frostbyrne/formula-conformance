@@ -1,0 +1,19 @@
+POI 6.0.0, Java 26.0.2
+=NORMSINV(1E-20)
+    POI 6.0.0: NUMERIC -Infinity
+    expected:  -9.262340089798407
+=NORMINV(1E-20,0,1)
+    POI 6.0.0: NUMERIC -Infinity
+    expected:  -9.262340089798407
+=ISNUMBER(NORMSINV(1E-20))
+    POI 6.0.0: BOOLEAN TRUE
+    expected:  TRUE but with a finite value (POI returns -Infinity as a number)
+=NORMSINV(1E-16)
+    POI 6.0.0: NUMERIC -8.209536151601387
+    expected:  -8.222082216130435
+=NORM.S.INV(0.9999999999999999)
+    POI 6.0.0: ERROR #NUM!
+    expected:  8.209536151601387
+=NORMSINV(1E-10)
+    POI 6.0.0: NUMERIC -6.361340889697421
+    expected:  -6.361340902404056

@@ -1,0 +1,4 @@
+=1E+308*10 -> THROWS ArgumentException: Value can't be NaN or infinity. (Parameter 'number')
+=10^400 -> THROWS ArgumentException: Value can't be NaN or infinity. (Parameter 'number')
+=IFERROR(1E+308*10,"overflow") -> THROWS ArgumentException: Value can't be NaN or infinity. (Parameter 'number')
+=POWER(10,400) -> Error #NUM!

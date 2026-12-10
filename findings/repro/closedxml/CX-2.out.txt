@@ -1,0 +1,3 @@
+=SEARCH("a*c","abc") -> Number 1
+=SEARCH("a*c","abcd") -> Error #VALUE!
+=SEARCH("p*t","Profit Margin") -> Error #VALUE!

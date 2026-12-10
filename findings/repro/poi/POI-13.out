@@ -1,0 +1,7 @@
+POI 6.0.0, Java 26.0.2
+=DATE(1900,3,0)
+    POI 6.0.0: NUMERIC 59.0
+    expected:  60
+=DATE(1900,2,29)
+    POI 6.0.0: NUMERIC 60.0
+    expected:  60 (POI agrees here)

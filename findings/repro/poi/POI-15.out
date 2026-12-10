@@ -1,0 +1,7 @@
+POI 6.0.0, Java 26.0.2
+=FIXED(125.45,-1.1)
+    POI 6.0.0: STRING "100"
+    expected:  "130" (decimals truncated to -1, as ROUND(125.45,-1.1) does in POI)
+=ROUND(125.45,-1.1)
+    POI 6.0.0: NUMERIC 130.0
+    expected:  130

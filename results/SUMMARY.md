@@ -15,6 +15,9 @@ CONTESTED cases are counted in the denominator but never as PASS). See driver/ru
 | fast-formula-parser-1.0.19 (fast-formula-parser 1.0.19) | excel | 277/793 | 29/439 | 118/164 | 399/506 | 161/248 | 3/6 | 987/2156 |
 | socialcalc-3.2.0 (SocialCalc 3.2.0 (npm socialcalc, headless)) | own | 106/793 | 135/439 | 109/164 | 390/506 | 147/247 | 4/7 | 891/2156 |
 | ironcalc-0.9.1 (IronCalc 0.9.1 (@ironcalc/nodejs 0.9.1, locale en, tz UTC)) | excel | 584/793 | 356/439 | 126/164 | 484/506 | 206/248 | 3/6 | 1759/2156 |
+| poi-6.0.0 (Apache POI 6.0.0 (XSSFWorkbook + XSSFFormulaEvaluator; Java 26.0.2)) | excel | 266/793 | 80/439 | 126/164 | 456/506 | 169/248 | 5/6 | 1102/2156 |
+| excelize-2.11.1 (excelize v2.11.1 (Go 1.26.5-X:nodwarf5, CalcCellValue RawCellValue)) | excel | 532/793 | 282/439 | 121/164 | 475/506 | 182/248 | 2/6 | 1594/2156 |
+| closedxml-0.105.1 (ClosedXML 0.105.1) | excel | 163/793 | 48/439 | 122/164 | 471/506 | 185/248 | 2/6 | 991/2156 |
 
 ## Status totals
 
@@ -30,6 +33,9 @@ CONTESTED cases are counted in the denominator but never as PASS). See driver/ru
 | fast-formula-parser-1.0.19 | 987 | 196 | 38 | 855 | 5 | 75 | 0 | 0 | 0 |
 | socialcalc-3.2.0 | 891 | 47 | 68 | 1048 | 4 | 95 | 3 | 0 | 0 |
 | ironcalc-0.9.1 | 1759 | 168 | 100 | 46 | 8 | 75 | 0 | 0 | 0 |
+| poi-6.0.0 | 1102 | 79 | 77 | 1 | 1 | 62 | 834 | 0 | 0 |
+| excelize-2.11.1 | 1594 | 245 | 159 | 23 | 2 | 72 | 61 | 0 | 0 |
+| closedxml-0.105.1 | 991 | 32 | 20 | 995 | 3 | 66 | 49 | 0 | 0 |
 
 ## Engine x family x status
 
@@ -183,6 +189,51 @@ Top non-PASS functions: NORM.S.DIST WRONG_VALUE x14; NORMSDIST WRONG_VALUE x14; 
 
 Contested cases matched: decimal: 13; exact: 36; excel-documented: 1; no-feb29-365: 1; no-feb29-365,openformula: 2; none: 16; openformula: 6
 
+### poi-6.0.0
+
+| family | PASS | WRONG_VALUE | WRONG_ERROR | UNSUPPORTED | DIALECT_DIFF | CONTESTED | ERROR | CRASH | TIMEOUT |
+|---|---|---|---|---|---|---|---|---|---|
+| stats | 266 | 34 | 53 | 0 | 0 | 0 | 440 | 0 | 0 |
+| financial | 80 | 20 | 4 | 0 | 0 | 2 | 333 | 0 | 0 |
+| rounding | 126 | 4 | 3 | 0 | 0 | 18 | 13 | 0 | 0 |
+| date | 456 | 12 | 4 | 1 | 1 | 10 | 22 | 0 | 0 |
+| text | 169 | 9 | 13 | 0 | 0 | 31 | 26 | 0 | 0 |
+| numeric | 5 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+
+Top non-PASS functions: NORM.S.DIST WRONG_ERROR x37; BINOMDIST ERROR x24; BINOM.DIST ERROR x22; XNPV ERROR x21; CHISQ.DIST ERROR x21; ERF ERROR x20; GAMMALN ERROR x19; ODDLPRICE ERROR x16; ODDLYIELD ERROR x16; YIELD ERROR x16; GAMMALN.PRECISE ERROR x15; ODDFPRICE ERROR x15
+
+Contested cases matched: decimal: 16; exact: 16; no-feb29-365: 1; no-feb29-365,openformula: 2; none: 9; openformula: 5; utf16: 13
+
+### excelize-2.11.1
+
+| family | PASS | WRONG_VALUE | WRONG_ERROR | UNSUPPORTED | DIALECT_DIFF | CONTESTED | ERROR | CRASH | TIMEOUT |
+|---|---|---|---|---|---|---|---|---|---|
+| stats | 532 | 120 | 82 | 6 | 0 | 0 | 53 | 0 | 0 |
+| financial | 282 | 89 | 45 | 16 | 0 | 5 | 2 | 0 | 0 |
+| rounding | 121 | 7 | 14 | 0 | 0 | 22 | 0 | 0 | 0 |
+| date | 475 | 14 | 3 | 1 | 1 | 11 | 1 | 0 | 0 |
+| text | 182 | 14 | 15 | 0 | 0 | 33 | 4 | 0 | 0 |
+| numeric | 2 | 1 | 0 | 0 | 1 | 1 | 1 | 0 | 0 |
+
+Top non-PASS functions: NORM.S.INV WRONG_VALUE x28; NORMSINV WRONG_VALUE x24; YIELD UNSUPPORTED x14; ODDFPRICE WRONG_VALUE x12; LOGNORMDIST WRONG_ERROR x12; ODDFYIELD WRONG_ERROR x11; LEGACY.CHIINV ERROR x11; CHISQINV ERROR x11; LOGINV WRONG_ERROR x11; IRR WRONG_VALUE x10; AMORLINC WRONG_ERROR x9; VDB WRONG_VALUE x9
+
+Contested cases matched: decimal: 7; exact: 23; excel-documented: 2; no-feb29-365: 1; no-feb29-365,openformula: 2; none: 20; openformula: 6; simple-case-mapping: 6; utf16: 5
+
+### closedxml-0.105.1
+
+| family | PASS | WRONG_VALUE | WRONG_ERROR | UNSUPPORTED | DIALECT_DIFF | CONTESTED | ERROR | CRASH | TIMEOUT |
+|---|---|---|---|---|---|---|---|---|---|
+| stats | 163 | 4 | 4 | 611 | 0 | 1 | 10 | 0 | 0 |
+| financial | 48 | 6 | 0 | 363 | 0 | 3 | 19 | 0 | 0 |
+| rounding | 122 | 5 | 4 | 0 | 2 | 18 | 13 | 0 | 0 |
+| date | 471 | 13 | 6 | 0 | 0 | 10 | 6 | 0 | 0 |
+| text | 185 | 3 | 6 | 21 | 0 | 33 | 0 | 0 | 0 |
+| numeric | 2 | 1 | 0 | 0 | 1 | 1 | 1 | 0 | 0 |
+
+Top non-PASS functions: NORM.S.DIST UNSUPPORTED x37; NORM.S.INV UNSUPPORTED x29; NORMSDIST UNSUPPORTED x27; NORMSINV UNSUPPORTED x25; T.DIST UNSUPPORTED x24; XNPV UNSUPPORTED x21; TDIST UNSUPPORTED x20; CHISQ.DIST UNSUPPORTED x20; ERF UNSUPPORTED x20; GAMMALN UNSUPPORTED x17; NORMDIST UNSUPPORTED x16; ODDLPRICE UNSUPPORTED x16
+
+Contested cases matched: decimal: 7; exact: 23; none: 24; openformula-alt: 1; simple-case-mapping: 5; utf16: 6
+
 ## Judged under every basis order
 
 The same answers re-judged under each dialect's basis order (`scripts/analyze.py`; `results/rescored.json`).
@@ -191,6 +242,8 @@ The same answers re-judged under each dialect's basis order (`scripts/analyze.py
 
 | engine | claimed dialect | stats | financial | rounding | date | text | numeric | all |
 |---|---|---|---|---|---|---|---|---|
+| closedxml-0.105.1 | excel | 163/793 (21%) | 48/439 (11%) | 122/164 (74%) | 471/506 (93%) | 185/248 (75%) | 2/6 (33%) | 991/2156 (46%) |
+| excelize-2.11.1 | excel | 532/793 (67%) | 282/439 (64%) | 121/164 (74%) | 475/506 (94%) | 182/248 (73%) | 2/6 (33%) | 1594/2156 (74%) |
 | fast-formula-parser-1.0.19 | excel | 277/793 (35%) | 29/439 (7%) | 118/164 (72%) | 399/506 (79%) | 161/248 (65%) | 3/6 (50%) | 987/2156 (46%) |
 | formulajs-4.6.1 | excel | 409/793 (52%) | 180/439 (41%) | 131/164 (80%) | 403/506 (80%) | 167/248 (67%) | 3/6 (50%) | 1293/2156 (60%) |
 | formulas-1.3.4 | excel | 670/793 (84%) | 280/439 (64%) | 121/164 (74%) | 470/506 (93%) | 186/248 (75%) | 3/6 (50%) | 1730/2156 (80%) |
@@ -198,6 +251,7 @@ The same answers re-judged under each dialect's basis order (`scripts/analyze.py
 | hyperformula-3.5.0 | excel | 253/793 (32%) | 150/439 (34%) | 114/164 (70%) | 383/506 (76%) | 184/248 (74%) | 3/6 (50%) | 1087/2156 (50%) |
 | ironcalc-0.9.1-py | excel | 584/793 (74%) | 356/439 (81%) | 126/164 (77%) | 484/506 (96%) | 206/248 (83%) | 3/6 (50%) | 1759/2156 (82%) |
 | ironcalc-0.9.1 | excel | 584/793 (74%) | 356/439 (81%) | 126/164 (77%) | 484/506 (96%) | 206/248 (83%) | 3/6 (50%) | 1759/2156 (82%) |
+| poi-6.0.0 | excel | 266/793 (34%) | 80/439 (18%) | 126/164 (77%) | 456/506 (90%) | 169/248 (68%) | 5/6 (83%) | 1102/2156 (51%) |
 | pycel-1.0b30 | excel | 98/793 (12%) | 48/439 (11%) | 115/164 (70%) | 208/506 (41%) | 114/248 (46%) | 1/6 (17%) | 584/2156 (27%) |
 | socialcalc-3.2.0 | own | 106/793 (13%) | 135/439 (31%) | 117/164 (71%) | 391/506 (77%) | 145/248 (58%) | 3/6 (50%) | 897/2156 (42%) |
 | xlcalculator-0.5.0 | excel | 63/793 (8%) | 98/439 (22%) | 117/164 (71%) | 249/506 (49%) | 88/248 (35%) | 2/6 (33%) | 617/2156 (29%) |
@@ -206,6 +260,8 @@ The same answers re-judged under each dialect's basis order (`scripts/analyze.py
 
 | engine | claimed dialect | stats | financial | rounding | date | text | numeric | all |
 |---|---|---|---|---|---|---|---|---|
+| closedxml-0.105.1 | excel | 163/793 (21%) | 49/439 (11%) | 113/164 (69%) | 465/506 (92%) | 181/247 (73%) | 3/7 (43%) | 974/2156 (45%) |
+| excelize-2.11.1 | excel | 532/793 (67%) | 282/439 (64%) | 110/164 (67%) | 470/506 (93%) | 177/247 (72%) | 1/7 (14%) | 1572/2156 (73%) |
 | fast-formula-parser-1.0.19 | excel | 278/793 (35%) | 30/439 (7%) | 109/164 (66%) | 395/506 (78%) | 156/247 (63%) | 3/7 (43%) | 971/2156 (45%) |
 | formulajs-4.6.1 | excel | 410/793 (52%) | 180/439 (41%) | 120/164 (73%) | 399/506 (79%) | 168/247 (68%) | 4/7 (57%) | 1281/2156 (59%) |
 | formulas-1.3.4 | excel | 670/793 (84%) | 280/439 (64%) | 115/164 (70%) | 464/506 (92%) | 187/247 (76%) | 4/7 (57%) | 1720/2156 (80%) |
@@ -213,6 +269,7 @@ The same answers re-judged under each dialect's basis order (`scripts/analyze.py
 | hyperformula-3.5.0 | excel | 257/793 (32%) | 150/439 (34%) | 105/164 (64%) | 380/506 (75%) | 177/247 (72%) | 1/7 (14%) | 1070/2156 (50%) |
 | ironcalc-0.9.1-py | excel | 586/793 (74%) | 356/439 (81%) | 115/164 (70%) | 483/506 (95%) | 200/247 (81%) | 4/7 (57%) | 1744/2156 (81%) |
 | ironcalc-0.9.1 | excel | 586/793 (74%) | 356/439 (81%) | 115/164 (70%) | 483/506 (95%) | 200/247 (81%) | 4/7 (57%) | 1744/2156 (81%) |
+| poi-6.0.0 | excel | 266/793 (34%) | 80/439 (18%) | 115/164 (70%) | 451/506 (89%) | 170/247 (69%) | 4/7 (57%) | 1086/2156 (50%) |
 | pycel-1.0b30 | excel | 98/793 (12%) | 49/439 (11%) | 108/164 (66%) | 202/506 (40%) | 116/247 (47%) | 3/7 (43%) | 576/2156 (27%) |
 | socialcalc-3.2.0 | own | 106/793 (13%) | 135/439 (31%) | 109/164 (66%) | 390/506 (77%) | 147/247 (60%) | 4/7 (57%) | 891/2156 (41%) |
 | xlcalculator-0.5.0 | excel | 63/793 (8%) | 98/439 (22%) | 110/164 (67%) | 247/506 (49%) | 89/247 (36%) | 2/7 (29%) | 609/2156 (28%) |
@@ -221,6 +278,8 @@ The same answers re-judged under each dialect's basis order (`scripts/analyze.py
 
 | engine | claimed dialect | stats | financial | rounding | date | text | numeric | all |
 |---|---|---|---|---|---|---|---|---|
+| closedxml-0.105.1 | excel | 163/793 (21%) | 49/439 (11%) | 113/164 (69%) | 465/506 (92%) | 181/247 (73%) | 3/7 (43%) | 974/2156 (45%) |
+| excelize-2.11.1 | excel | 532/793 (67%) | 282/439 (64%) | 110/164 (67%) | 470/506 (93%) | 177/247 (72%) | 1/7 (14%) | 1572/2156 (73%) |
 | fast-formula-parser-1.0.19 | excel | 277/793 (35%) | 30/439 (7%) | 109/164 (66%) | 395/506 (78%) | 156/247 (63%) | 3/7 (43%) | 970/2156 (45%) |
 | formulajs-4.6.1 | excel | 409/793 (52%) | 180/439 (41%) | 120/164 (73%) | 399/506 (79%) | 168/247 (68%) | 4/7 (57%) | 1280/2156 (59%) |
 | formulas-1.3.4 | excel | 670/793 (84%) | 280/439 (64%) | 115/164 (70%) | 464/506 (92%) | 187/247 (76%) | 4/7 (57%) | 1720/2156 (80%) |
@@ -228,6 +287,7 @@ The same answers re-judged under each dialect's basis order (`scripts/analyze.py
 | hyperformula-3.5.0 | excel | 253/793 (32%) | 150/439 (34%) | 105/164 (64%) | 380/506 (75%) | 177/247 (72%) | 1/7 (14%) | 1066/2156 (49%) |
 | ironcalc-0.9.1-py | excel | 584/793 (74%) | 356/439 (81%) | 115/164 (70%) | 483/506 (95%) | 200/247 (81%) | 4/7 (57%) | 1742/2156 (81%) |
 | ironcalc-0.9.1 | excel | 584/793 (74%) | 356/439 (81%) | 115/164 (70%) | 483/506 (95%) | 200/247 (81%) | 4/7 (57%) | 1742/2156 (81%) |
+| poi-6.0.0 | excel | 266/793 (34%) | 80/439 (18%) | 115/164 (70%) | 451/506 (89%) | 170/247 (69%) | 4/7 (57%) | 1086/2156 (50%) |
 | pycel-1.0b30 | excel | 98/793 (12%) | 49/439 (11%) | 108/164 (66%) | 202/506 (40%) | 116/247 (47%) | 3/7 (43%) | 576/2156 (27%) |
 | socialcalc-3.2.0 | own | 106/793 (13%) | 135/439 (31%) | 109/164 (66%) | 390/506 (77%) | 147/247 (60%) | 4/7 (57%) | 891/2156 (41%) |
 | xlcalculator-0.5.0 | excel | 63/793 (8%) | 98/439 (22%) | 110/164 (67%) | 247/506 (49%) | 89/247 (36%) | 2/7 (29%) | 609/2156 (28%) |
@@ -244,3 +304,6 @@ The same answers re-judged under each dialect's basis order (`scripts/analyze.py
 | pycel | 4 | 0 | 4 | 0 |
 | xlcalculator | 10 | 0 | 0 | 0 |
 | socialcalc | 7 | 0 | 0 | 0 |
+| poi | 18 | 0 | 1 | 1 |
+| excelize | 22 | 4 | 4 | 2 |
+| closedxml | 10 | 0 | 2 | 1 |

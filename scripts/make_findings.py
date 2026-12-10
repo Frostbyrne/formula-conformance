@@ -204,9 +204,12 @@ for eng, E in ENG.items():
     open(os.path.join(FD, "%s.md" % eng), "w").write("\n".join(L) + "\n")
 
 # ------------------------------------------------------------------ CLASSIFICATION.md
-cnt = collections.Counter(t["status"] for t in triage.values())
+# Engines added in v1.1.0 (POI, excelize, ClosedXML) were triaged by hand: their findings/<engine>.md files are hand-written
+# and their (c) rows come from findings/verification/added_engines.json (id, engine, status, severity, title, second, links).
+added = json.load(open(os.path.join(FD, "verification", "added_engines.json")))
+cnt = collections.Counter(t["status"] for t in triage.values()) + collections.Counter(b["status"] for b in added)
 L = ["# Classification of non-PASS results", "",
-     "Ten configurations of eight engines were run on all 2,233 cases (`results/SUMMARY.md`).  Every non-PASS result falls in one",
+     "Thirteen configurations of eleven engines were run on all 2,233 cases (`results/SUMMARY.md`).  Every non-PASS result falls in one",
      "of three classes.  Only class (c) items that survived verification are called bugs.", "",
      "* **(a) Unsupported** - the engine returns #NAME? (function missing).  Listed per engine in `findings/<engine>.md`.",
      "  CHISQDIST, CHISQINV and LEGACY.* are OpenFormula-only names and are expected to be missing in Excel-dialect engines.",
@@ -225,6 +228,9 @@ for b in bugs:
     t = triage[b["id"]]
     st = t["status"] + ((" " + " ".join("[%s](%s)" % (l.rstrip("/").split("/")[-1], l) for l in t["links"])) if t["links"] and t["status"] != "NEW" else "")
     L.append("| %s | %s | %s | %s | %s | %s |" % (b["id"], b["engine"], st, b["severity"], esc(b["title"]), ", ".join(others) or "-"))
+for b in added:
+    st = b["status"] + ((" " + " ".join("[%s](%s)" % (l.rstrip("/").split("/")[-1], l) for l in b["links"])) if b["links"] and b["status"] != "NEW" else "")
+    L.append("| %s | %s | %s | %s | %s | %s |" % (b["id"], b["engine"], st, b["severity"], b["title"], b["second"] or "-"))
 L += ["", "## (b) Rows where the exact basis and Excel legitimately differ (judged DIALECT or excluded, not bugs)", "",
       "| formula | exact basis (ODF reading) | Excel / engines | note |", "|---|---|---|---|",
       "| `FLOOR(-2.5,-2)` | -4 | -2 (Microsoft FLOOR example) | no excel-documented row exists for it yet: oracle gap, reported below |",
@@ -248,6 +254,9 @@ L += ["", "## (b) Rows where the exact basis and Excel legitimately differ (judg
       "## Oracle issues found while triaging (for the oracle owner)", "",
       "* Nine OpenFormula rows are malformed (spec typos: unclosed parentheses, a space before '(' that Excel rejects, '.' as array separator).",
       "* `FLOOR(-2.5,-2)`: add the Microsoft example (-2) as an excel-documented row so Excel-dialect engines are not judged against -4.",
-      "* `MROUND(-2.5,-1)` is already contested between bases; `MROUND(2.5,1)` = 3 in both and was kept as a bug (FM-1).", ""]
+      "* `MROUND(-2.5,-1)` is already contested between bases; `MROUND(2.5,1)` = 3 in both and was kept as a bug (FM-1).",
+      "* Found while triaging POI, excelize and ClosedXML (v1.1.0): the OpenFormula VARA/VARPA expected values match no engine;",
+      "  PERMUT(2,2) = 4, NOMINAL(1%,2) and a GAMMADIST density (0.000296) look wrong; the ASC(\"\u30a2\u30a4\u30a6\") spec example disagrees with",
+      "  every engine that implements ASC; 23 OpenFormula rows that give #NAME? use a space before '(' or '.' as the array separator.", ""]
 open(os.path.join(FD, "CLASSIFICATION.md"), "w").write("\n".join(L) + "\n")
 print("wrote", len(ENG), "engine files and CLASSIFICATION.md;", cnt)

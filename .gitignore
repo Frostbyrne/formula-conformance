@@ -12,3 +12,18 @@ __pycache__/
 .specdl/
 # driver self-test output
 driver/selftest/results/
+# go-excelize harness: in-tree Go module/build caches and binary (regenerable via build.sh)
+harness/go-excelize/.gopath/
+harness/go-excelize/.gocache/
+harness/go-excelize/harness-excelize
+harness/dotnet-closedxml/.nuget/
+harness/dotnet-closedxml/.dotnet-home/
+harness/dotnet-closedxml/obj/
+harness/dotnet-closedxml/bin/
+harness/java-poi/lib/
+harness/java-poi/classes/
+# closedxml standalone repro: fresh NuGet cache + file-based app build outputs (regenerable)
+harness/dotnet-closedxml/.repro-nuget/
+harness/dotnet-closedxml/.repro-home/
+harness/dotnet-closedxml/.repro-artifacts/
+findings/repro/poi/lib/

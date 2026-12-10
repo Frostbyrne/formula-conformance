@@ -1,0 +1,147 @@
+# excelize repro run 2026-12-10T21:47:45Z; go version go1.26.5-X:nodwarf5 linux/amd64; fresh module, github.com/xuri/excelize/v2 v2.11.2-0.20261210022150-fa765efa569b // indirect
+== EX-1
+=SUM({1,-2,3}) -> "2" (err: <nil>); expected 2
+=AVERAGE({10,-20,30}) -> "6.66666666666667" (err: <nil>); expected 6.66666666666667
+=MIRR({100,200,-50,300,-200},5%,6%) -> "0.342823387842177" (err: <nil>); expected 0.342823387842177 (same cash flows from cells give this)
+=MIRR(A1:A5,5%,6%) -> "0.342823387842177" (err: <nil>); expected 0.342823387842177 (control: same data from a range)
+== EX-2
+=NPV(0.1,A1:A3) -> "13.0277986476334" (err: <nil>); expected 13.0277986476334
+=NPV(0.1,A1,A2,A3) -> "13.0277986476334" (err: <nil>); expected 13.0277986476334 (control)
+=NPV(0.1,{4,5,7}) -> "13.0277986476334" (err: <nil>); expected 13.0277986476334
+== EX-3
+=HARMEAN(A1:A3) -> "1.71428571428571" (err: <nil>); expected 1.71428571428571
+=HARMEAN({1,2,4}) -> "1.71428571428571" (err: <nil>); expected 1.71428571428571
+=HARMEAN(1,2,4) -> "1.71428571428571" (err: <nil>); expected 1.71428571428571 (control)
+== EX-4
+=TRUNC(1E+20) -> "-9.22337203685478E+18" (err: <nil>); expected 1E+20
+=TRUNC(1E+20,0) -> "-9.22337203685478E+18" (err: <nil>); expected 1E+20
+=TRUNC(-1E+19) -> "-9.22337203685478E+18" (err: <nil>); expected -1E+19
+=INT(1E+20) -> "1E+20" (err: <nil>); expected 1E+20 (control)
+== EX-5
+=AMORLINC(2400,39679,39813,300,1,0.15,1) -> "#VALUE!" (err: #VALUE!); expected 360 (Microsoft AMORLINC example)
+=AMORLINC(2400,B1,B2,300,1,0.15,1) -> "#VALUE!" (err: #VALUE!); expected 360
+=AMORLINC(2400,DATE(2008,8,19),DATE(2008,12,31),300,1,0.15,1) -> "#VALUE!" (err: #VALUE!); expected 360
+=AMORDEGRC(2400,39679,39813,300,1,0.15,1) -> "#VALUE!" (err: #VALUE!); expected 776 (Microsoft AMORDEGRC example)
+=AMORLINC(2400,"2008-08-19","2008-12-31",300,1,0.15,1) -> "360" (err: <nil>); expected 360 (control: text dates work)
+== EX-6
+=CHIINV(0.01,1) -> "5" (err: <nil>); expected 6.63489660102121 (the 1% critical value for 1 df)
+=CHISQ.INV.RT(0.5,100) -> "500" (err: <nil>); expected 99.3341292359885
+=CHIINV(0.5,50) -> "250" (err: <nil>); expected 49.3349367339768
+=CHISQ.INV.RT(1E-10,3) -> "15" (err: <nil>); expected 49.5421559275237
+=CHISQ.INV(0.5,100) -> "99.3341292359887" (err: <nil>); expected 99.3341292359885 (control: left-tail inverse is right)
+== EX-7
+=BINOM.DIST(1,1000,0.001,FALSE) -> "#NUM!" (err: #NUM!); expected 0.368063488259223
+=BINOMDIST(500,1030,0.5,TRUE) -> "#NUM!" (err: #NUM!); expected 0.183105608899959
+=BINOM.DIST(1,171,0.5,FALSE) -> "#NUM!" (err: #NUM!); expected 5.71303456782207E-50
+=BINOM.DIST(1,170,0.5,FALSE) -> "1.13592500178918E-49" (err: <nil>); expected 1.13592500178918E-49 (control)
+== EX-8
+=GAMMALN(200) -> "#NUM!" (err: #NUM!); expected 857.933669825857
+=GAMMALN(1000000) -> "#NUM!" (err: #NUM!); expected 12815504.5691476
+=GAMMALN.PRECISE(200) -> "857.933669825857" (err: <nil>); expected 857.933669825857 (control)
+== EX-9
+=NORM.S.DIST(-10,TRUE) -> "0" (err: <nil>); expected 7.61985302416053E-24
+=NORMSDIST(-8) -> "6.10622663543836E-16" (err: <nil>); expected 6.22096057427178E-16
+=NORM.DIST(-3,2,0.5,TRUE) -> "0" (err: <nil>); expected 7.61985302416053E-24
+=1-NORM.S.DIST(10,TRUE) -> "0" (err: <nil>); expected 0 (control; upper tail cannot resolve it)
+== EX-10
+=T.INV(1E-30,5) -> "0" (err: <nil>); expected -1568392.55909797
+=T.INV(1E-10,3) -> "-2225.76943527446" (err: <nil>); expected -2225.76928468309
+== EX-11
+=DATE(108,1,2) -> "-654511" (err: <nil>); expected 39449 (Microsoft: 2008-01-02)
+=DATE(1899,12,31) -> "1" (err: <nil>); expected 693962 (year 3799)
+=DATE(-1,1,1) -> "-694323" (err: <nil>); expected #NUM!
+=DATE(10000,1,1) -> "2958466" (err: <nil>); expected #NUM!
+== EX-12
+=YEARFRAC(DATE(2023,3,31),DATE(2023,1,30)) -> "-0.166666666666667" (err: <nil>); expected 0.166666666666667
+=YEARFRAC(DATE(2023,3,31),DATE(2023,1,30),1) -> "-0.164383561643836" (err: <nil>); expected 0.164383561643836
+=YEARFRAC(DATE(2023,1,30),DATE(2023,3,31),1) -> "0.164383561643836" (err: <nil>); expected 0.164383561643836 (control)
+== EX-13
+=FIXED(12345,3,FALSE) -> "12345.000" (err: <nil>); expected 12,345.000
+=FIXED(1234567.891,2,FALSE) -> "1234567.89" (err: <nil>); expected 1,234,567.89
+=FIXED(12345,3) -> "12,345.000" (err: <nil>); expected 12,345.000 (control)
+== EX-14
+=DOLLARDE(-1.1,10) -> "-2.1" (err: <nil>); expected -1.1
+=DOLLARDE(-1.02,16) -> "-2.125" (err: <nil>); expected -1.125
+=DOLLARFR(-1.125,16) -> "-2.02" (err: <nil>); expected -1.02
+=DOLLARDE(1.02,16) -> "1.125" (err: <nil>); expected 1.125 (control)
+== EX-15
+=FIND("?","a?b") -> "1" (err: <nil>); expected 2
+=FIND("*","a*b") -> "1" (err: <nil>); expected 2
+=SEARCH("~?","a?b") -> "#VALUE!" (err: #VALUE!); expected 2
+=SEARCH("~*","a*b") -> "#VALUE!" (err: #VALUE!); expected 2
+== EX-16
+=FIND("a","abc",0) -> "1" (err: <nil>); expected #VALUE!
+=SEARCH("a","abc",0) -> "1" (err: <nil>); expected #VALUE!
+== EX-17
+=UNICODE("é") -> "233" (err: <nil>); expected 233
+=UNICODE("€") -> "8364" (err: <nil>); expected 8364
+=UNICODE("中") -> "20013" (err: <nil>); expected 20013
+== EX-18
+=CODE(CHAR(200)) -> "195" (err: <nil>); expected 200
+=CODE(CHAR(128)) -> "194" (err: <nil>); expected 128
+=CODE("é") -> "195" (err: <nil>); expected 233
+=CHAR(200) -> "È" (err: <nil>); expected È (control)
+== EX-19
+=UNICHAR(128512) -> "#VALUE!" (err: #VALUE!); expected U+1F600
+=UNICHAR(131072) -> "#VALUE!" (err: #VALUE!); expected U+20000
+=UNICHAR(233) -> "é" (err: <nil>); expected é (control)
+== EX-20
+=WEEKNUM(DATE(2024,12,30),21) -> "53" (err: <nil>); expected 1
+=WEEKNUM(DATE(2027,1,1),21) -> "52" (err: <nil>); expected 53
+=ISOWEEKNUM(DATE(2024,12,30)) -> "1" (err: <nil>); expected 1 (control)
+=ISOWEEKNUM(DATE(2027,1,1)) -> "53" (err: <nil>); expected 53 (control)
+== EX-21
+=NETWORKDAYS(DATE(2024,1,1),DATE(2024,1,31),H1:H2) -> "21" (err: <nil>); expected 22
+=NETWORKDAYS.INTL(DATE(2024,1,1),DATE(2024,1,31),1,H1:H2) -> "21" (err: <nil>); expected 22
+=NETWORKDAYS(DATE(2024,1,1),DATE(2024,1,31),H1) -> "22" (err: <nil>); expected 22 (control)
+== EX-22
+=AVERAGE(B3:B5) -> "4" (err: <nil>); expected 2.5
+=VAR(B3:B5) -> "7" (err: <nil>); expected 0.5
+=STDEV(B3:B5) -> "2.64575131106459" (err: <nil>); expected 0.707106781186548
+=VARP(B3:B5) -> "4.66666666666667" (err: <nil>); expected 0.25
+=MIN(B3) -> "7" (err: <nil>); expected 0
+=SUM(B3:B5) -> "5" (err: <nil>); expected 5 (control: SUM ignores the text)
+=COUNT(B3:B5) -> "2" (err: <nil>); expected 2 (control)
+== EX-23
+=MAXA(-1,B7) -> "-1" (err: <nil>); expected 0
+=MINA(1,B7) -> "1" (err: <nil>); expected 0
+=MINA(B3:B5) -> "2" (err: <nil>); expected 0
+== EX-24
+=SUBSTITUTE("abc","","x") -> "abc" (err: <nil>); expected abc
+=SUBSTITUTE("","","ab") -> "" (err: <nil>); expected (empty string)
+== EX-25
+=TREND(A1:A3,C1:C3,4) -> "1" (err: <nil>); expected 4
+=GROWTH(G1:G3,C1:C3,4) -> "2" (err: <nil>); expected 16
+=TREND(E1:E3,F1:F3) -> "#NUM!" (err: #NUM!); expected 2.02631578947368 (fitted value at x=0)
+=GROWTH(E1:E3,F1:F3) -> "#NUM!" (err: #NUM!); expected 1.54925964226666 (fitted value at x=0)
+=SLOPE(E1:E3,F1:F3) -> "0.131578947368421" (err: <nil>); expected 0.131578947368421 (control)
+== EX-26
+=1E+308*10 -> "#NUM!" (err: #NUM!); expected #NUM!
+=NPV(-1,1,2) -> "#NUM!" (err: #NUM!); expected #DIV/0! or #NUM!
+=GAMMALN(200) -> "#NUM!" (err: #NUM!); expected 857.933669825857 (see EX-8)
+== EX-27
+=VALUE("$1,000") -> "#VALUE!" (err: #VALUE!); expected 1000
+=VALUE("$100") -> "#VALUE!" (err: #VALUE!); expected 100
+=VALUE("1,000") -> "1000" (err: <nil>); expected 1000 (control)
+== EX-28
+=ROUND(1/3,2.9) -> "0.333615234125454" (err: <nil>); expected 0.33
+=ROUNDUP(1/3,2.9) -> "0.333615234125454" (err: <nil>); expected 0.34
+=ROUNDDOWN(1/3,2.9) -> "0.33235630871366" (err: <nil>); expected 0.33
+== EX-29
+=NORM.DIST(1,0,0,TRUE) -> "1" (err: <nil>); expected #NUM! (standard_dev <= 0)
+=WEIBULL(-1,3,4,FALSE) -> "0.0476131738400009" (err: <nil>); expected #NUM! (x < 0)
+=PERMUT(4,-2) -> "0" (err: <nil>); expected #NUM! (number_chosen < 0)
+=CODE("") -> "0" (err: <nil>); expected #VALUE!
+=MIN("a") -> "0" (err: <nil>); expected #VALUE! (text argument that is not a number)
+== EX-30
+=TBILLPRICE(DATE(1996,1,1),DATE(1997,1,1),5%) -> "#NUM!" (err: #NUM!); expected 94.9166666666667
+=TBILLYIELD(DATE(1996,1,1),DATE(1997,1,1),94.92) -> "#NUM!" (err: #NUM!); expected 0.0526413960332428
+=TBILLPRICE(DATE(1997,1,1),DATE(1998,1,1),5%) -> "94.9305555555556" (err: <nil>); expected 94.9305555555556 (control: 365-day year)
+== EX-31
+=NORM.S.INV(0.025) -> "-1.95996398612019" (err: <nil>); expected -1.95996398454005
+=NORM.S.INV(1E-50) -> "-14.9333375266289" (err: <nil>); expected -14.9333375347885
+=NORMSINV(0.9) -> "1.28155156414016" (err: <nil>); expected 1.2815515655446
+== EX-32
+=FV(1E-15,360,-100) -> "39968.0288865056" (err: <nil>); expected 36000.0000000065
+=PMT(1E-15,360,100000) -> "-250.199979298461" (err: <nil>); expected -277.777777777828
+=FV(0,360,-100) -> "36000" (err: <nil>); expected 36000 (control)

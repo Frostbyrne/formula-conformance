@@ -1,0 +1,619 @@
+[
+ {
+  "id": "POI-1",
+  "engine": "poi",
+  "status": "NEW",
+  "severity": "high",
+  "title": "NORM.S.DIST(z,cumulative) always returns #VALUE!: only the 1-argument NORMSDIST form is implemented (NormSDist.evaluate returns VALUE_INVALID for 2 args)",
+  "second": "excelize, fast-formula-parser, formulajs, formulas, ironcalc",
+  "links": []
+ },
+ {
+  "id": "POI-2",
+  "engine": "poi",
+  "status": "NEW",
+  "severity": "high",
+  "title": "NORMSDIST(z) returns #NUM! for every negative z (explicit `xval < 0` -> NUM_ERROR guard in NormSDist)",
+  "second": "excelize, formulas, ironcalc",
+  "links": []
+ },
+ {
+  "id": "POI-3",
+  "engine": "poi",
+  "status": "NEW",
+  "severity": "medium",
+  "title": "FormulaParser rejects function names whose dotted parts both look like column letters: VAR.P, VAR.S, T.INV, T.INV.2T, F.INV, F.INV.RT throw \"Dotted range ... must have exactly 2 dots\" from setCellFormula; VAR.P/VAR.S are implemented and work as _xlfn.VAR.P",
+  "second": "excelize, formulas, ironcalc (T.INV rows)",
+  "links": []
+ },
+ {
+  "id": "POI-4",
+  "engine": "poi",
+  "status": "NEW",
+  "severity": "medium",
+  "title": "CODE returns its result as a text string (\"65\"), so ISNUMBER(CODE(\"A\")) is FALSE",
+  "second": "closedxml, excelize, fast-formula-parser, formulajs, formulas, hyperformula, ironcalc",
+  "links": []
+ },
+ {
+  "id": "POI-5",
+  "engine": "poi",
+  "status": "KNOWN",
+  "severity": "medium",
+  "title": "SEARCH ignores the ? and * wildcards and the ~ escape (#VALUE!)",
+  "second": "closedxml, excelize, fast-formula-parser, hyperformula, ironcalc, socialcalc",
+  "links": [
+   "https://github.com/apache/poi/pull/1640"
+  ]
+ },
+ {
+  "id": "POI-6",
+  "engine": "poi",
+  "status": "NEW",
+  "severity": "medium",
+  "title": "WEEKNUM(date,21) is not the ISO week: it uses WeekFields.ISO.weekOfYear() (0 for days before the first Monday) instead of weekOfWeekBasedYear()",
+  "second": "closedxml, formulajs, formulas, ironcalc, socialcalc",
+  "links": []
+ },
+ {
+  "id": "POI-7",
+  "engine": "poi",
+  "status": "NEW",
+  "severity": "medium",
+  "title": "NETWORKDAYS returns #NAME? when start_date is after end_date (explicit `start > end` -> NAME_INVALID); Excel returns the negative count",
+  "second": "closedxml, excelize, fast-formula-parser, formulas, hyperformula, ironcalc, socialcalc",
+  "links": []
+ },
+ {
+  "id": "POI-8",
+  "engine": "poi",
+  "status": "NEW",
+  "severity": "low",
+  "title": "NETWORKDAYS subtracts a holiday once per occurrence when the holiday list contains the same date twice",
+  "second": "closedxml, fast-formula-parser, formulajs, formulas, hyperformula, ironcalc, socialcalc",
+  "links": []
+ },
+ {
+  "id": "POI-9",
+  "engine": "poi",
+  "status": "NEW",
+  "severity": "high",
+  "title": "PPMT silently ignores fv and type (always the 4-argument result); IPMT with fv/type returns #VALUE! (only 4 arguments accepted)",
+  "second": "excelize, formulajs, formulas, hyperformula, ironcalc, socialcalc",
+  "links": []
+ },
+ {
+  "id": "POI-10",
+  "engine": "poi",
+  "status": "NEW",
+  "severity": "medium",
+  "title": "STDEVP/VARP/STDEVPA/VARPA of a single value return #NUM! (StatsLib needs n > 1); Excel returns 0. STDEV/VAR of one value give #NUM! instead of #DIV/0!",
+  "second": "closedxml, excelize, formulajs, formulas, hyperformula, ironcalc",
+  "links": []
+ },
+ {
+  "id": "POI-11",
+  "engine": "poi",
+  "status": "NEW",
+  "severity": "medium",
+  "title": "NORMSINV/NORM.S.INV/NORMINV/NORM.INV lose the tails (commons-math3 inverseCumulativeProbability): -Infinity returned as a number for p <= 1E-17, #NUM! for p = 1-2^-53, NORMSINV(1E-16) off in the 3rd digit, 1E-10 off by 2e-9 relative",
+  "second": "formulas, ironcalc",
+  "links": []
+ },
+ {
+  "id": "POI-12",
+  "engine": "poi",
+  "status": "NEW",
+  "severity": "low",
+  "title": "DATE year range: DATE(10000,1,1) returns serial 2958466 instead of #NUM!; DATE(-1,1,1) returns #VALUE! instead of #NUM!",
+  "second": "fast-formula-parser, formulas, hyperformula, ironcalc, pycel, xlcalculator (and closedxml for year < 0)",
+  "links": []
+ },
+ {
+  "id": "POI-13",
+  "engine": "poi",
+  "status": "NEW",
+  "severity": "low",
+  "title": "DATE(1900,3,0) returns 59; Excel returns 60 (its fictitious 1900-02-29, which POI emulates for DATE(1900,2,29))",
+  "second": "closedxml, excelize, formulas, hyperformula, ironcalc, socialcalc",
+  "links": []
+ },
+ {
+  "id": "POI-14",
+  "engine": "poi",
+  "status": "NEW",
+  "severity": "low",
+  "title": "DOLLARDE/DOLLARFR use the digit count of fraction instead of ceil(log10(fraction)), so a power-of-ten fraction is wrong: DOLLARDE(1.1,10)=2, DOLLARFR(1.1,10)=1.01",
+  "second": "formulajs, formulas, hyperformula, ironcalc (DOLLARDE); excelize, formulajs, hyperformula, ironcalc (DOLLARFR)",
+  "links": []
+ },
+ {
+  "id": "POI-15",
+  "engine": "poi",
+  "status": "NEW",
+  "severity": "low",
+  "title": "FIXED floors a negative fractional decimals argument (FIXED(125.45,-1.1)=\"100\") instead of truncating it like ROUND does (\"130\")",
+  "second": "closedxml, excelize, formulas",
+  "links": []
+ },
+ {
+  "id": "POI-16",
+  "engine": "poi",
+  "status": "NEW",
+  "severity": "low",
+  "title": "VALUE does not recognise date text (VALUE(\"2024-03-05\") and VALUE(\"3/5/2024\") are #VALUE!) although DATEVALUE parses the same string",
+  "second": "excelize, formulas, ironcalc, socialcalc",
+  "links": []
+ },
+ {
+  "id": "POI-17",
+  "engine": "poi",
+  "status": "NEW",
+  "severity": "low",
+  "title": "MAXA/MINA ignore text in references (MinaMaxa does not treat strings as zero, unlike AVERAGEA)",
+  "second": "closedxml, formulajs, hyperformula (MAXA/MINA single cell); closedxml, formulas, hyperformula, ironcalc (MINA range)",
+  "links": []
+ },
+ {
+  "id": "POI-18",
+  "engine": "poi",
+  "status": "NEW",
+  "severity": "medium",
+  "title": "FREQUENCY gives wrong counts when bins_array is not sorted ascending (Arrays.binarySearch on unsorted bins; source comment \"can bins be not sorted?\")",
+  "second": "excelize, ironcalc",
+  "links": []
+ },
+ {
+  "id": "POI-19",
+  "engine": "poi",
+  "status": "NEW",
+  "severity": "low",
+  "title": "TREND rejects a numeric const argument (TREND(y,x,new_x,0) is #VALUE!; FALSE works) - Trend requires a BoolEval",
+  "second": "ironcalc, pycel, socialcalc",
+  "links": []
+ },
+ {
+  "id": "POI-20",
+  "engine": "poi",
+  "status": "UNCONFIRMED",
+  "severity": "medium",
+  "title": "PMT/FV/PV lose accuracy for tiny non-zero rates (cancellation in 1-(1+r)^n): PMT(1E-15,360,100000) = -250.2 (true -277.78)",
+  "second": "none (same class as IC-6/FM-10: every engine returns the cancelled value)",
+  "links": []
+ },
+ {
+  "id": "EX-1",
+  "engine": "excelize",
+  "status": "PARTLY KNOWN",
+  "severity": "high",
+  "title": "Negative numbers inside array constants: the minus sign is dropped or the formula is rejected",
+  "second": "formulas, hyperformula, ironcalc (MIRR row)",
+  "links": [
+   "https://github.com/qax-os/excelize/pull/2484",
+   "https://github.com/qax-os/excelize/commit/417741907"
+  ]
+ },
+ {
+  "id": "EX-2",
+  "engine": "excelize",
+  "status": "KNOWN",
+  "severity": "high",
+  "title": "NPV discounts only the first cell of a range or array argument",
+  "second": "formulajs, formulas, hyperformula, ironcalc, pycel, socialcalc, xlcalculator",
+  "links": [
+   "https://github.com/qax-os/excelize/issues/2483",
+   "https://github.com/qax-os/excelize/pull/2484"
+  ]
+ },
+ {
+  "id": "EX-3",
+  "engine": "excelize",
+  "status": "KNOWN",
+  "severity": "medium",
+  "title": "HARMEAN returns #N/A for a range or array argument",
+  "second": "ffp, formulajs, formulas, hyperformula, ironcalc",
+  "links": [
+   "https://github.com/qax-os/excelize/issues/2495",
+   "https://github.com/qax-os/excelize/pull/2496"
+  ]
+ },
+ {
+  "id": "EX-4",
+  "engine": "excelize",
+  "status": "NEW",
+  "severity": "high",
+  "title": "TRUNC overflows its int conversion for abs(x) >= 2^63 (returns -9.22E+18 on amd64)",
+  "second": "ffp, formulajs, formulas, hyperformula, ironcalc, pycel, socialcalc, xlcalculator",
+  "links": []
+ },
+ {
+  "id": "EX-5",
+  "engine": "excelize",
+  "status": "NEW",
+  "severity": "medium",
+  "title": "AMORLINC and AMORDEGRC reject date serial numbers (Microsoft's own examples return #VALUE!)",
+  "second": "formulas, ironcalc (AMORLINC rows with DATE())",
+  "links": []
+ },
+ {
+  "id": "EX-6",
+  "engine": "excelize",
+  "status": "NEW",
+  "severity": "high",
+  "title": "CHISQ.INV.RT / CHIINV return 5*df whenever the true quantile is above 5*df",
+  "second": "formulas, ironcalc",
+  "links": []
+ },
+ {
+  "id": "EX-7",
+  "engine": "excelize",
+  "status": "NEW",
+  "severity": "medium",
+  "title": "BINOM.DIST / BINOMDIST overflow for n > 170 (factorials): +INF at n=171, #NUM! at n=1000",
+  "second": "ffp, formulajs, formulas, hyperformula (fullprec), ironcalc",
+  "links": []
+ },
+ {
+  "id": "EX-8",
+  "engine": "excelize",
+  "status": "PARTLY KNOWN",
+  "severity": "medium",
+  "title": "GAMMALN overflows for x > 171.6 (+INF on v2.11.1; #NUM! on master) although GAMMALN.PRECISE is fine",
+  "second": "ffp, formulajs, formulas, hyperformula (fullprec), ironcalc",
+  "links": [
+   "https://github.com/qax-os/excelize/issues/2509",
+   "https://github.com/qax-os/excelize/pull/2515"
+  ]
+ },
+ {
+  "id": "EX-9",
+  "engine": "excelize",
+  "status": "NEW",
+  "severity": "medium",
+  "title": "NORM.S.DIST / NORMSDIST / NORM.DIST lower tail underflows to 0 below z = -8.3 and is 1.8% off at z = -8",
+  "second": "formulas",
+  "links": []
+ },
+ {
+  "id": "EX-10",
+  "engine": "excelize",
+  "status": "NEW",
+  "severity": "low",
+  "title": "T.INV returns 0 for very small probabilities",
+  "second": "ffp, formulajs, formulas, hyperformula (fullprec)",
+  "links": []
+ },
+ {
+  "id": "EX-11",
+  "engine": "excelize",
+  "status": "NEW",
+  "severity": "medium",
+  "title": "DATE does not add 1900 to years 0-1899 and does not reject years < 0 or > 9999",
+  "second": "ffp, formulas, hyperformula, ironcalc, pycel, xlcalculator",
+  "links": []
+ },
+ {
+  "id": "EX-12",
+  "engine": "excelize",
+  "status": "NEW",
+  "severity": "medium",
+  "title": "YEARFRAC returns a negative fraction when start_date is after end_date",
+  "second": "ffp, formulas, hyperformula (fullprec), ironcalc, pycel, socialcalc, xlcalculator",
+  "links": []
+ },
+ {
+  "id": "EX-13",
+  "engine": "excelize",
+  "status": "NEW",
+  "severity": "medium",
+  "title": "FIXED ignores no_commas = FALSE (no thousands separators)",
+  "second": "ffp, formulajs, formulas, ironcalc",
+  "links": []
+ },
+ {
+  "id": "EX-14",
+  "engine": "excelize",
+  "status": "NEW",
+  "severity": "low",
+  "title": "DOLLARDE / DOLLARFR are wrong for negative prices",
+  "second": "formulajs, formulas, hyperformula, ironcalc",
+  "links": []
+ },
+ {
+  "id": "EX-15",
+  "engine": "excelize",
+  "status": "NEW",
+  "severity": "medium",
+  "title": "FIND treats ? and * as wildcards; SEARCH ignores the ~ escape",
+  "second": "FIND: ffp, formulajs, formulas, hyperformula, ironcalc, pycel, socialcalc, xlcalculator; SEARCH ~: hyperformula, ironcalc",
+  "links": []
+ },
+ {
+  "id": "EX-16",
+  "engine": "excelize",
+  "status": "NEW",
+  "severity": "low",
+  "title": "FIND / SEARCH accept start_num 0 (Microsoft: #VALUE! if start_num is not greater than zero)",
+  "second": "ffp, formulas, hyperformula, ironcalc, pycel, socialcalc",
+  "links": []
+ },
+ {
+  "id": "EX-17",
+  "engine": "excelize",
+  "status": "KNOWN",
+  "severity": "medium",
+  "title": "UNICODE returns the first UTF-8 byte instead of the code point",
+  "second": "ffp, formulajs, formulas, hyperformula, ironcalc",
+  "links": [
+   "https://github.com/qax-os/excelize/issues/2528",
+   "https://github.com/qax-os/excelize/pull/2529"
+  ]
+ },
+ {
+  "id": "EX-18",
+  "engine": "excelize",
+  "status": "NEW",
+  "severity": "low",
+  "title": "CODE returns the first UTF-8 byte: CODE(CHAR(200)) = 195",
+  "second": "ffp, formulajs, formulas, hyperformula, ironcalc",
+  "links": []
+ },
+ {
+  "id": "EX-19",
+  "engine": "excelize",
+  "status": "NEW",
+  "severity": "low",
+  "title": "UNICHAR rejects code points above U+FFFF",
+  "second": "formulas, hyperformula, ironcalc",
+  "links": []
+ },
+ {
+  "id": "EX-20",
+  "engine": "excelize",
+  "status": "NEW",
+  "severity": "medium",
+  "title": "WEEKNUM with return_type 21 (ISO 8601) disagrees with ISOWEEKNUM at year boundaries",
+  "second": "ffp, formulajs, formulas, ironcalc, socialcalc",
+  "links": []
+ },
+ {
+  "id": "EX-21",
+  "engine": "excelize",
+  "status": "NEW",
+  "severity": "medium",
+  "title": "NETWORKDAYS / NETWORKDAYS.INTL subtract a holiday twice when it is listed twice",
+  "second": "ffp, formulajs, formulas, hyperformula, ironcalc, socialcalc",
+  "links": []
+ },
+ {
+  "id": "EX-22",
+  "engine": "excelize",
+  "status": "PARTLY KNOWN",
+  "severity": "medium",
+  "title": "AVERAGE, VAR, STDEV, VARP, STDEVP (ranges) and MIN (single cell) count numeric text stored in referenced cells",
+  "second": "hyperformula, ironcalc, socialcalc (MIN(B3) also formulajs, pycel)",
+  "links": [
+   "https://github.com/qax-os/excelize/issues/2436",
+   "https://github.com/qax-os/excelize/issues/2439",
+   "https://github.com/qax-os/excelize/issues/2441"
+  ]
+ },
+ {
+  "id": "EX-23",
+  "engine": "excelize",
+  "status": "NEW",
+  "severity": "low",
+  "title": "MAXA / MINA ignore text in referenced cells (Microsoft: text counts as 0)",
+  "second": "formulajs, hyperformula (MAXA(-1,B7)); formulas, hyperformula, ironcalc (MINA(B3:B5))",
+  "links": []
+ },
+ {
+  "id": "EX-24",
+  "engine": "excelize",
+  "status": "PARTLY KNOWN",
+  "severity": "low",
+  "title": "SUBSTITUTE with an empty old_text inserts new_text around every character",
+  "second": "formulajs, ironcalc",
+  "links": [
+   "https://github.com/qax-os/excelize/commit/ed31f427c"
+  ]
+ },
+ {
+  "id": "EX-25",
+  "engine": "excelize",
+  "status": "NEW",
+  "severity": "medium",
+  "title": "TREND / GROWTH: a scalar new_x is ignored, and a 0 in known_x gives #NUM!",
+  "second": "formulajs, ironcalc, pycel, socialcalc (TREND); ffp, formulajs, ironcalc, socialcalc (GROWTH)",
+  "links": []
+ },
+ {
+  "id": "EX-26",
+  "engine": "excelize",
+  "status": "KNOWN",
+  "severity": "low",
+  "title": "Non-finite results are returned as the text +INF with no error (fixed on master by #2515)",
+  "second": "ffp, formulajs, formulas, hyperformula, ironcalc, socialcalc",
+  "links": [
+   "https://github.com/qax-os/excelize/issues/2509",
+   "https://github.com/qax-os/excelize/pull/2515"
+  ]
+ },
+ {
+  "id": "EX-27",
+  "engine": "excelize",
+  "status": "NEW",
+  "severity": "low",
+  "title": "VALUE rejects a currency symbol",
+  "second": "formulajs, ironcalc, socialcalc",
+  "links": []
+ },
+ {
+  "id": "EX-28",
+  "engine": "excelize",
+  "status": "NEW",
+  "severity": "low",
+  "title": "ROUND / ROUNDUP / ROUNDDOWN do not truncate a fractional num_digits",
+  "second": "formulas, ironcalc, pycel, socialcalc, xlcalculator",
+  "links": []
+ },
+ {
+  "id": "EX-29",
+  "engine": "excelize",
+  "status": "NEW",
+  "severity": "low",
+  "title": "Missing argument validation: NORM.DIST sd=0, WEIBULL x<0, PERMUT k<0, CODE(\"\"), MIN(\"a\") return numbers",
+  "second": "NORM.DIST, WEIBULL, PERMUT, CODE(\"\"): ffp, formulas, hyperformula, ironcalc, pycel, socialcalc, xlcalculator (and formulajs for most); MIN(\"a\"): ffp, formulas, hyperformula, ironcalc",
+  "links": []
+ },
+ {
+  "id": "EX-30",
+  "engine": "excelize",
+  "status": "NEW",
+  "severity": "low",
+  "title": "TBILLPRICE / TBILLEQ / TBILLYIELD reject a bill of exactly one year when that year has 366 days",
+  "second": "formulas, hyperformula, ironcalc (TBILLPRICE); hyperformula (TBILLEQ/TBILLYIELD)",
+  "links": []
+ },
+ {
+  "id": "EX-31",
+  "engine": "excelize",
+  "status": "UNCONFIRMED",
+  "severity": "low",
+  "title": "NORM.S.INV / NORMSINV / NORM.INV relative error about 1e-9 (rational approximation without refinement)",
+  "second": "ffp, formulajs, formulas, hyperformula (fullprec), ironcalc (not decisive, see status)",
+  "links": []
+ },
+ {
+  "id": "EX-32",
+  "engine": "excelize",
+  "status": "UNCONFIRMED",
+  "severity": "low",
+  "title": "FV / PMT / PV lose accuracy for tiny non-zero rates",
+  "second": "none",
+  "links": []
+ },
+ {
+  "id": "CX-1",
+  "engine": "closedxml",
+  "status": "NEW",
+  "severity": "high",
+  "title": "TEXT() returns #VALUE! for every positive number >= 2958466, whatever the format (TEXT(3000000,\"#,##0.00\") = #VALUE!)",
+  "second": "ffp, formulajs, formulas, hyperformula (fullprec), ironcalc, pycel, socialcalc (ex.text.0122)",
+  "links": []
+ },
+ {
+  "id": "CX-2",
+  "engine": "closedxml",
+  "status": "NEW",
+  "severity": "high",
+  "title": "SEARCH with a `*` wildcard returns #VALUE! unless the match runs to the end of the text (SEARCH(\"a*c\",\"abcd\") = #VALUE!)",
+  "second": "ffp, hyperformula, ironcalc (xl.text.0070)",
+  "links": []
+ },
+ {
+  "id": "CX-3",
+  "engine": "closedxml",
+  "status": "KNOWN",
+  "severity": "medium",
+  "title": "TEXT() rounds exact .5 ties to even (TEXT(2.5,\"0\") = \"2\", TEXT(1234.5,\"#,##0\") = \"1,234\")",
+  "second": "ffp, formulajs, socialcalc (ex.text.0119)",
+  "links": [
+   "https://github.com/ClosedXML/ClosedXML/issues/2898",
+   "https://github.com/andersnm/ExcelNumberFormat/pull/49"
+  ]
+ },
+ {
+  "id": "CX-4",
+  "engine": "closedxml",
+  "status": "KNOWN",
+  "severity": "low",
+  "title": "MROUND(0, multiple) returns #NUM! instead of 0",
+  "second": "ffp, formulajs, formulas, hyperformula, ironcalc, socialcalc",
+  "links": [
+   "https://github.com/ClosedXML/ClosedXML/issues/2763",
+   "https://github.com/ClosedXML/ClosedXML/pull/2764"
+  ]
+ },
+ {
+  "id": "CX-5",
+  "engine": "closedxml",
+  "status": "NEW",
+  "severity": "low",
+  "title": "TRUNC does not truncate a fractional num_digits (TRUNC(1/3,2.9) = 0.33235630871366023)",
+  "second": "formulas, ironcalc, pycel, socialcalc, xlcalculator",
+  "links": []
+ },
+ {
+  "id": "CX-6",
+  "engine": "closedxml",
+  "status": "NEW",
+  "severity": "low",
+  "title": "BINOM.DIST/BINOMDIST return #NUM! once COMBIN(n,k) overflows a double (n around 1030)",
+  "second": "formulas, ironcalc (pmf); ffp, formulajs, formulas, hyperformula (fullprec), ironcalc (cdf)",
+  "links": []
+ },
+ {
+  "id": "CX-7",
+  "engine": "closedxml",
+  "status": "NEW",
+  "severity": "medium",
+  "title": "YEARFRAC basis 1 divides by the average year length even for periods of at most one year that cross a year boundary (YEARFRAC(DATE(2000,1,1),DATE(2001,1,1),1) = 1.00137)",
+  "second": "ffp, formulajs, hyperformula, ironcalc, xlcalculator (of.date.0105); also pycel (ex.date.0292)",
+  "links": []
+ },
+ {
+  "id": "CX-8",
+  "engine": "closedxml",
+  "status": "NEW",
+  "severity": "low",
+  "title": "YEARFRAC basis 0 of two identical end-of-February dates is non-zero (YEARFRAC(DATE(2019,2,28),DATE(2019,2,28)) = 0.00556)",
+  "second": "ffp, formulajs, hyperformula, ironcalc, pycel, socialcalc",
+  "links": []
+ },
+ {
+  "id": "CX-9",
+  "engine": "closedxml",
+  "status": "NEW",
+  "severity": "medium",
+  "title": "DATE with a year that reaches 10000 throws ArgumentOutOfRangeException out of IXLCell.Value instead of returning #NUM! (not catchable by ISERROR/IFERROR)",
+  "second": "ffp, formulas, hyperformula, ironcalc, pycel, xlcalculator",
+  "links": []
+ },
+ {
+  "id": "CX-10",
+  "engine": "closedxml",
+  "status": "NEW",
+  "severity": "medium",
+  "title": "Arithmetic-operator overflow throws ArgumentException ('Value can't be NaN or infinity') instead of #NUM! (=1E+308*10, =10^400; also inside IFERROR)",
+  "second": "ffp, formulajs, formulas, hyperformula (fullprec), ironcalc, socialcalc",
+  "links": []
+ },
+ {
+  "id": "CX-11",
+  "engine": "closedxml",
+  "status": "NEW",
+  "severity": "low",
+  "title": "DATEVALUE/TIMEVALUE reject date-time text with seconds or an ISO date (DATEVALUE(\"2024-03-05 13:45:00\") and TIMEVALUE(\"1999-11-22 06:05:07\") = #VALUE!)",
+  "second": "DATEVALUE: ffp, formulas, ironcalc, pycel (ex.date.0028); TIMEVALUE: ffp, formulajs, formulas, ironcalc (of.date.0068)",
+  "links": []
+ },
+ {
+  "id": "CX-12",
+  "engine": "closedxml",
+  "status": "NEW",
+  "severity": "low",
+  "title": "VALUE rejects ISO date text that DATEVALUE and arithmetic coercion accept (VALUE(\"2024-03-05\") = #VALUE!, \"2024-03-05\"+0 = 45356)",
+  "second": "formulas, ironcalc, socialcalc",
+  "links": []
+ },
+ {
+  "id": "CX-U1",
+  "engine": "closedxml",
+  "status": "UNCONFIRMED",
+  "severity": "medium",
+  "title": "FV/PMT lose accuracy for tiny non-zero rates (PMT(1E-15,360,100000) = -250.2, true -277.78); harness result only, no standalone repro",
+  "second": "none (same class as IC-6/FM-10)",
+  "links": []
+ }
+]

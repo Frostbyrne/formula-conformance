@@ -1,0 +1,13 @@
+POI 6.0.0, Java 26.0.2
+=NORM.S.DIST(1,TRUE)
+    POI 6.0.0: ERROR #VALUE!
+    expected:  0.841344746068543
+=NORM.S.DIST(1.333333,TRUE)
+    POI 6.0.0: ERROR #VALUE!
+    expected:  0.908788726 (Microsoft NORM.S.DIST example)
+=NORM.S.DIST(1.333333,FALSE)
+    POI 6.0.0: ERROR #VALUE!
+    expected:  0.164010148 (Microsoft NORM.S.DIST example)
+=NORM.S.DIST(0,FALSE)
+    POI 6.0.0: ERROR #VALUE!
+    expected:  0.398942280401433 (1/sqrt(2*pi))

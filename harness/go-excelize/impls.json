@@ -1,0 +1,3 @@
+[
+ {"name": "excelize-2.11.1", "cmd": ["./harness-excelize"], "cwd": ".", "timeout": 300, "batch": 500}
+]

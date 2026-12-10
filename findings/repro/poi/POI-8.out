@@ -1,0 +1,7 @@
+POI 6.0.0, Java 26.0.2
+=NETWORKDAYS(DATE(2024,1,1),DATE(2024,1,31),H1:H2)   cells [H1, 45306.0, H2, 45306.0]
+    POI 6.0.0: NUMERIC 21.0
+    expected:  22 (2024-01-15 is one working day, listed twice)
+=NETWORKDAYS(DATE(2024,1,1),DATE(2024,1,31),H1)   cells [H1, 45306.0]
+    POI 6.0.0: NUMERIC 22.0
+    expected:  22

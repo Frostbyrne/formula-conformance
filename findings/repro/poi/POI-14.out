@@ -1,0 +1,13 @@
+POI 6.0.0, Java 26.0.2
+=DOLLARDE(1.1,10)
+    POI 6.0.0: NUMERIC 2.000000000000001
+    expected:  1.1
+=DOLLARDE(-1.1,10)
+    POI 6.0.0: NUMERIC -2.000000000000001
+    expected:  -1.1
+=DOLLARFR(1.1,10)
+    POI 6.0.0: NUMERIC 1.01
+    expected:  1.1
+=DOLLARDE(1.02,16)
+    POI 6.0.0: NUMERIC 1.125
+    expected:  1.125 (Microsoft example; non-power-of-10 fractions are right)

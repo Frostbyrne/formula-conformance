@@ -1,0 +1,10 @@
+POI 6.0.0, Java 26.0.2
+=DATE(10000,1,1)
+    POI 6.0.0: NUMERIC 2958466.0
+    expected:  #NUM! (Microsoft: year >= 10000 returns #NUM!)
+=DATE(-1,1,1)
+    POI 6.0.0: ERROR #VALUE!
+    expected:  #NUM! (Microsoft: year < 0 returns #NUM!)
+=DATE(9999,12,31)
+    POI 6.0.0: NUMERIC 2958465.0
+    expected:  2958465

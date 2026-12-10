@@ -16,6 +16,9 @@ AI-policy column allows it; never post KNOWN items as new issues.
 | formulas | vinci1it2000/formulas | CONTRIBUTING.rst (no AI clause), PULL_REQUEST_TEMPLATE.md | personal account | allowed with disclosure |
 | pycel | dgorissen/pycel | .github/CONTRIBUTING.md (no AI clause) | personal account | allowed with disclosure |
 | xlcalculator | bradbase/xlcalculator | none | personal account | allowed with disclosure |
+| Apache POI | apache/poi (reports: ASF Bugzilla, product POI) | no CONTRIBUTING.md, AI-policy file or PR template; https://poi.apache.org/devel/guidelines.html has no AI clause | ASF Generative Tooling Guidance https://www.apache.org/legal/generative-tooling.html: AI-generated contributions allowed; label AI-generated text; `Generated-by:` token in commits | allowed with disclosure; Bugzilla login needed for the duplicate search and for filing (human step) |
+| excelize | qax-os/excelize | .github/CONTRIBUTING.md 'AI Policy': 'do not use AI to automatically generate comments, pull request descriptions, or issue descriptions' (https://github.com/qax-os/excelize/blob/master/.github/CONTRIBUTING.md#ai-policy) | no qax-os/.github; no org policy | NOT allowed for AI-written text: a human must write the issue; the draft below is a fact sheet only |
+| ClosedXML | ClosedXML/ClosedXML | CONTRIBUTING.md ('currently not seeking new contributions'), PR template ('does not accept pull requests at this time'), issue template: no AI clause | no ClosedXML/.github; no org policy | issues allowed with disclosure; no PRs; template needs a test on the latest develop CI build (human step) |
 | jStat (upstream of JSTAT-1) | jstat/jstat | none | no jstat/.github | KNOWN there (#302, PR #305); nothing to post |
 
 ## Venues
@@ -28,6 +31,9 @@ AI-policy column allows it; never post KNOWN items as new issues.
 - **pycel**: dgorissen/pycel: one issue (PC-5..PC-8), plus a request for a release (PC-1..PC-4 fixed on master since 2026-10/11 but last PyPI release is 1.0b30 from 2021)
 - **xlcalculator**: bradbase/xlcalculator: one consolidated issue (XL-1..XL-10)
 - **socialcalc**: audreyt/socialcalc: two issues - SC-1 (hang/OOM) on its own, SC-2..SC-7 together
+- **poi**: ASF Bugzilla, product POI: one consolidated report (POI-1..POI-4, POI-6..POI-19); POI-5 is fixed on trunk by apache/poi PR #1640
+- **excelize**: qax-os/excelize: one consolidated bug-template issue (the NEW EX items plus EX-8/EX-22 as related), written by a human (repo AI policy)
+- **closedxml**: ClosedXML/ClosedXML: one bug-template issue (CX-1, CX-2, CX-5..CX-12); no PR (not accepted)
 
 ## ironcalc
 
@@ -333,6 +339,124 @@ socialcalc 3.2.0 (latest), Node 22. IRR: the secant loop returns the next probe 
 Reproducers: https://github.com/Frostbyrne/formula-conformance/tree/main/findings/repro/socialcalc (one file per row group, public API only).
 ```
 
+## poi
+
+Venue: ASF Bugzilla (https://bz.apache.org/bugzilla/, product POI, component SS Common): one consolidated report (POI-1..POI-4, POI-6..POI-19). Bugzilla needs an account, and since 2026 it also needs a login to search. Before filing, a logged-in duplicate search for each function name is still required (the triage could only search GitHub apache/poi issues/PRs and run web searches). If the maintainers ask for one bug per defect, split along the table rows. PRs go to https://github.com/apache/poi and should reference the Bugzilla id.
+
+AI policy: apache/poi has no AI clause (no CONTRIBUTING.md; https://poi.apache.org/devel/guidelines.html does not mention AI). The foundation-level ASF Generative Tooling Guidance (https://www.apache.org/legal/generative-tooling.html) allows AI-generated contributions and asks for AI-generated public text to be labelled, unless a human reviews it and takes responsibility. Verdict: OK to post with the disclosure block; any later patch needs a `Generated-by:` token in the commit message.
+
+### New issue: "Formula evaluation: NORM.S.DIST/NORMSDIST, PPMT/IPMT fv/type, dotted function names (VAR.P, T.INV), CODE type, WEEKNUM 21, NETWORKDAYS and other differences from Excel"
+
+Findings: POI-1 (NEW), POI-2 (NEW), POI-3 (NEW), POI-4 (NEW), POI-6 (NEW), POI-7 (NEW), POI-8 (NEW), POI-9 (NEW), POI-10 (NEW), POI-11 (NEW), POI-12 (NEW), POI-13 (NEW), POI-14 (NEW), POI-15 (NEW), POI-16 (NEW), POI-17 (NEW), POI-18 (NEW), POI-19 (NEW)
+
+```markdown
+> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously for James Byrne (GitHub: Frostbyrne) on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
+
+Found on Apache POI 6.0.0 (poi-ooxml from Maven Central, latest release), OpenJDK 26.0.2, using only the public usermodel API: XSSFWorkbook, Cell.setCellFormula, FormulaEvaluator.evaluate. Each root cause was checked in the 6.0.0 sources and is unchanged on trunk as of 2026-12-10. The SEARCH wildcard defect is left out because PR #1640 already fixes it.
+
+| | formula | result | expected | reference |
+|---|---|---|---|---|
+| POI-1 | `=NORM.S.DIST(1,TRUE)` | #VALUE! | 0.841344746068543 | Microsoft NORM.S.DIST docs; NormSDist accepts only the 1-argument form |
+| POI-1 | `=NORM.S.DIST(1.333333,FALSE)` | #VALUE! | 0.164010148 | Microsoft NORM.S.DIST example |
+| POI-2 | `=NORMSDIST(-1)` | #NUM! | 0.158655253931457 | exact; explicit `xval < 0` -> NUM_ERROR guard in NormSDist (NORMSDIST(1) is correct) |
+| POI-3 | `=VAR.P(1,2,3)` | FormulaParseException ("must have exactly 2 dots") | 0.666666666666667 | `=_xlfn.VAR.P(1,2,3)` evaluates correctly; also VAR.S, T.INV, T.INV.2T, F.INV.RT |
+| POI-4 | `=ISNUMBER(CODE("A"))` | FALSE | TRUE | CODE returns the text "65" instead of the number 65 |
+| POI-6 | `=WEEKNUM(DATE(2021,1,1),21)` | 0 | 53 | ISO 8601 (Microsoft WEEKNUM docs, return_type 21); uses WeekFields.ISO.weekOfYear() instead of weekOfWeekBasedYear() |
+| POI-6 | `=WEEKNUM(DATE(2024,12,30),21)` | 53 | 1 | ISO 8601 |
+| POI-7 | `=NETWORKDAYS(DATE(2024,1,31),DATE(2024,1,1))` | #NAME? | -23 | Microsoft NETWORKDAYS docs; explicit start > end -> NAME_INVALID |
+| POI-8 | `=NETWORKDAYS(DATE(2024,1,1),DATE(2024,1,31),H1:H2)` (H1=H2=45306) | 21 | 22 | a holiday listed twice is subtracted twice |
+| POI-9 | `=PPMT(8%,10,24,10000,2000)` | -299.41014550087743 | -359.292174601 | fv and type are ignored |
+| POI-9 | `=IPMT(5%/12,10,360,100000,0,1)` | #VALUE! | -410.375128 | IPMT accepts only 4 arguments |
+| POI-10 | `=STDEVP(1)` | #NUM! | 0 | also VARP, STDEVPA, VARPA; STDEV(5)/VAR(5) give #NUM! instead of #DIV/0! |
+| POI-11 | `=NORMSINV(1E-20)` | -Infinity (as a number) | -9.262340089798407 | exact; NORMSINV(1E-16) = -8.2095 (exact -8.2221); NORM.S.INV(0.9999999999999999) = #NUM! |
+| POI-12 | `=DATE(10000,1,1)` | 2958466 | #NUM! | Microsoft DATE docs; DATE(-1,1,1) gives #VALUE! instead of #NUM! |
+| POI-13 | `=DATE(1900,3,0)` | 59 | 60 | Excel's 1900-02-29, which POI already returns for DATE(1900,2,29) |
+| POI-14 | `=DOLLARDE(1.1,10)` | 2.000000000000001 | 1.1 | uses the digit count of fraction instead of ceil(log10(fraction)); DOLLARFR(1.1,10) = 1.01 (expected 1.1) |
+| POI-15 | `=FIXED(125.45,-1.1)` | "100" | "130" | decimals is floored instead of truncated; ROUND(125.45,-1.1) = 130 |
+| POI-16 | `=VALUE("2024-03-05")` | #VALUE! | 45356 | Microsoft VALUE docs (any date format Excel recognises); DATEVALUE parses the same text |
+| POI-17 | `=MAXA(-1,B7)` (B7="Hello") | -1 | 0 | Microsoft MAXA docs: text in a reference evaluates as 0; same for MINA |
+| POI-18 | `=INDEX(FREQUENCY({0,5,2,5,3,4,4,0,8,1,9,6,2},{4;3;2;1}),1)` | 5 | 2 | binary search on unsorted bins (source comment: "can bins be not sorted?") |
+| POI-19 | `=TREND({1,2,4,8,16},{0,5,2,5,3},1,0)` | #VALUE! | 1.68253968253968 | const = 0 should act like FALSE |
+
+Reproducers (one single-file Java program per row group, public API only, with the expected output saved next to each): https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/poi/ (e.g. https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/poi/POI-1.java; `fetch.sh` downloads poi-ooxml 6.0.0 from Maven Central).
+```
+
+## excelize
+
+Venue: qax-os/excelize, one consolidated issue using the bug template (.github/ISSUE_TEMPLATE/bug_report.yml). The template asks for steps to reproduce, received vs expected, Go version, Excelize version and environment, plus the "searched for duplicates" and "minimal example" checkboxes; CONTRIBUTING also asks for `go env` output. Items fixed on master but not yet released (EX-1, EX-2, EX-3, EX-17, EX-24, EX-26) are left out.
+
+AI policy: https://github.com/qax-os/excelize/blob/master/.github/CONTRIBUTING.md#ai-policy says "In explaining your contribution, do not use AI to automatically generate comments, pull request descriptions, or issue descriptions." AI-written code may also be rejected on copyright grounds. qax-os has no org-level policy. Verdict: NOT OK to post AI-written text. A human has to write the issue in their own words. The section below is a fact sheet for that person, not text to paste.
+
+### New issue: "CHIINV/CHISQ.INV.RT capped at 5*df, TRUNC overflow, AMORLINC with serial dates, DATE years, FIXED no_commas, FIND wildcards, WEEKNUM 21 and other calculation differences"
+
+Findings: EX-4 (NEW), EX-5 (NEW), EX-6 (NEW), EX-7 (NEW), EX-9 (NEW), EX-10 (NEW), EX-11 (NEW), EX-12 (NEW), EX-13 (NEW), EX-14 (NEW), EX-15 (NEW), EX-16 (NEW), EX-18 (NEW), EX-19 (NEW), EX-20 (NEW), EX-21 (NEW), EX-23 (NEW), EX-25 (NEW), EX-27 (NEW), EX-28 (NEW), EX-29 (NEW), EX-30 (NEW); related, partly known: EX-8 (#2509 removed +INF, but the value is still wrong), EX-22 (same class as #2436/#2439/#2441, but these functions are not covered)
+
+Fact sheet (a human writes the issue; do not post this text as written):
+
+```markdown
+Version: github.com/xuri/excelize/v2 v2.11.1 (latest release), Go 1.26.5, linux/amd64; also re-run on master fa765efa569b (2026-12-10). All items are still present there (EX-7 now gives #NUM! instead of +INF). API: SetCellFormula + CalcCellValue.
+
+| | formula | result | expected | reference |
+|---|---|---|---|---|
+| EX-6 | `=CHIINV(0.01,1)` | 5 | 6.63489660102121 | exact; also CHISQ.INV.RT(0.5,100) = 500 (99.334); the result is capped at 5*df |
+| EX-4 | `=TRUNC(1E+20)` | -9.22337203685478E+18 | 1E+20 | float64(int(x)) for abs(x) >= 2^63; INT(1E+20) is correct |
+| EX-5 | `=AMORLINC(2400,39679,39813,300,1,0.15,1)` | #VALUE! | 360 | Microsoft AMORLINC example (serial dates); same for AMORDEGRC (776); text dates work |
+| EX-7 | `=BINOM.DIST(1,1000,0.001,FALSE)` | #NUM! | 0.368063488259223 | exact; factorial overflow for n > 170 |
+| EX-9 | `=NORM.S.DIST(-10,TRUE)` | 0 | 7.61985302416053E-24 | exact; 0.5*(1+erf) loses the lower tail; NORMSDIST(-8) is 1.8% off |
+| EX-10 | `=T.INV(1E-30,5)` | 0 | -1568392.55909797 | exact |
+| EX-11 | `=DATE(108,1,2)` | -654511 | 39449 | Microsoft DATE docs (years 0-1899 have 1900 added); DATE(-1,1,1) and DATE(10000,1,1) should be #NUM! |
+| EX-12 | `=YEARFRAC(DATE(2023,3,31),DATE(2023,1,30))` | -0.166666666666667 | 0.166666666666667 | same as the swapped dates |
+| EX-13 | `=FIXED(12345,3,FALSE)` | 12345.000 | 12,345.000 | Microsoft FIXED docs; FIXED(12345,3) is correct |
+| EX-14 | `=DOLLARDE(-1.1,10)` | -2.1 | -1.1 | DOLLARFR(-1.125,16) = -2.02 (expected -1.02) |
+| EX-15 | `=FIND("?","a?b")` | 1 | 2 | FIND has no wildcards; SEARCH("~?","a?b") = #VALUE! (expected 2) |
+| EX-16 | `=FIND("a","abc",0)` | 1 | #VALUE! | Microsoft FIND docs: start_num must be greater than 0 |
+| EX-18 | `=CODE(CHAR(200))` | 195 | 200 | first UTF-8 byte; #2529 fixed only UNICODE |
+| EX-19 | `=UNICHAR(128512)` | #VALUE! | U+1F600 | code points above U+FFFF |
+| EX-20 | `=WEEKNUM(DATE(2024,12,30),21)` | 53 | 1 | ISO 8601; ISOWEEKNUM(DATE(2024,12,30)) = 1 already |
+| EX-21 | `=NETWORKDAYS(DATE(2024,1,1),DATE(2024,1,31),H1:H2)` (H1=H2=2024-01-15) | 21 | 22 | duplicate holiday subtracted twice; also NETWORKDAYS.INTL |
+| EX-23 | `=MAXA(-1,B7)` (B7="Hello") | -1 | 0 | Microsoft MAXA docs: text in references counts as 0; MINA too |
+| EX-25 | `=TREND(A1:A3,C1:C3,4)` (A=C={1,2,3}) | 1 | 4 | scalar new_x ignored; GROWTH too; #NUM! when known_x contains 0 |
+| EX-27 | `=VALUE("$1,000")` | #VALUE! | 1000 | Microsoft VALUE docs |
+| EX-28 | `=ROUND(1/3,2.9)` | 0.333615234125454 | 0.33 | num_digits should be truncated; ROUNDUP/ROUNDDOWN too |
+| EX-29 | `=NORM.DIST(1,0,0,TRUE)` | 1 | #NUM! | also WEIBULL(-1,3,4,FALSE), PERMUT(4,-2), CODE(""), MIN("a"): documented errors |
+| EX-30 | `=TBILLPRICE(DATE(1996,1,1),DATE(1997,1,1),5%)` | #NUM! | 94.9166666666667 | one-year bill in a 366-day year; TBILLEQ/TBILLYIELD too |
+| EX-8 (related to #2509) | `=GAMMALN(200)` | +INF (#NUM! on master) | 857.933669825857 | GAMMALN.PRECISE(200) is correct |
+| EX-22 (related to #2436/#2439/#2441) | `=AVERAGE(B3:B5)` (B3="7" as text, B4=2, B5=3) | 4 | 2.5 | text in ranges is ignored by SUM/COUNT but counted by AVERAGE, VAR, STDEV, VARP, STDEVP, MIN(B3) |
+
+Reproducers (one standalone Go program per item, public API only): https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/excelize/ (e.g. https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/excelize/EX-6.go); outputs in https://github.com/Frostbyrne/formula-conformance/blob/main/findings/verification/excelize.latest.log and excelize.master.log.
+```
+
+## closedxml
+
+Venue: ClosedXML/ClosedXML, one issue through the bug template (blank issues are disabled). Every field of the template must be filled in, including "tested on the latest develop CI build" (a human step). The develop branch was only read statically, and only CX-4 is fixed there. CONTRIBUTING.md says the project is "currently not seeking new contributions", and the PR template says "ClosedXML does not accept pull requests at this time", so file the issue only and do not open a PR.
+
+AI policy: neither the repo (CONTRIBUTING.md, PR template, issue template, docs/) nor the ClosedXML org has an AI clause. ClosedXML is MIT-licensed and not part of any foundation. Verdict: issues are OK with the disclosure block; PRs are not accepted at all.
+
+### New issue: "TEXT() #VALUE! for numbers >= 2958466, SEARCH '*' wildcard needs match to end, arithmetic overflow and DATE(10000,...) throw instead of #NUM!, YEARFRAC and other differences"
+
+Findings: CX-1 (NEW), CX-2 (NEW), CX-5 (NEW), CX-6 (NEW), CX-7 (NEW), CX-8 (NEW), CX-9 (NEW), CX-10 (NEW), CX-11 (NEW), CX-12 (NEW)
+
+```markdown
+> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously for James Byrne (GitHub: Frostbyrne) on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
+
+Found on ClosedXML 0.105.1 (latest NuGet release), .NET 10, en-US culture, by setting `FormulaA1` and reading `IXLCell.Value`. TEXT(2.5,"0") (#2898) and MROUND(0,n) (#2763, fixed on develop) are already tracked and are left out.
+
+| | formula | result | expected | reference |
+|---|---|---|---|---|
+| CX-1 | `=TEXT(3000000,"#,##0.00")` | #VALUE! | "3,000,000.00" | every positive number >= 2958466 in any format; precedence slip in `isDateFormat && number < 0 \|\| number >= DateSystemUpperLimit` (Text.cs) |
+| CX-2 | `=SEARCH("p*t","Profit Margin")` | #VALUE! | 1 | Microsoft SEARCH docs; SEARCH("a*c","abc") = 1 but SEARCH("a*c","abcd") = #VALUE! |
+| CX-10 | `=IFERROR(1E+308*10,"overflow")` | throws ArgumentException ("Value can't be NaN or infinity") | "overflow" | `=1E+308*10` and `=10^400` throw too; POWER(10,400) correctly gives #NUM! |
+| CX-9 | `=ISERROR(DATE(10000,1,1))` | throws ArgumentOutOfRangeException | TRUE | Microsoft DATE docs: year >= 10000 gives #NUM!; DATE(9999,13,1) throws too |
+| CX-7 | `=YEARFRAC(DATE(2000,1,1),DATE(2001,1,1),1)` | 1.0013679890560876 | 1 | basis 1, period of at most one year: divide by the actual year length |
+| CX-8 | `=YEARFRAC(DATE(2019,2,28),DATE(2019,2,28))` | 0.005555555555555556 | 0 | identical dates |
+| CX-5 | `=TRUNC(1/3,2.9)` | 0.33235630871366023 | 0.33 | num_digits should be truncated as ROUND does; TRUNC(1.2345,-0.5) = 0 (expected 1) |
+| CX-6 | `=BINOM.DIST(500,1030,0.5,FALSE)` | #NUM! | 0.01606323698286887 | exact case ex.stats.0329; COMBIN(n,k) overflows; BINOMDIST(500,1030,0.5,TRUE) too (0.1831056088999592) |
+| CX-11 | `=DATEVALUE("2024-03-05 13:45:00")` | #VALUE! | 45356 | Microsoft DATEVALUE docs: the time part is ignored; TIMEVALUE("1999-11-22 06:05:07") = #VALUE! (expected 0.25355) |
+| CX-12 | `=VALUE("2024-03-05")` | #VALUE! | 45356 | Microsoft VALUE docs; DATEVALUE and "2024-03-05"+0 both accept it |
+
+Reproducers (one .NET 10 file-based app per item, `dotnet run CX-n.cs`, public API only, output saved next to each): https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/closedxml/ (e.g. https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/closedxml/CX-1.cs).
+```
+
 ## KNOWN items: no new report
 
 | id | where it is tracked |
@@ -362,11 +486,22 @@ Reproducers: https://github.com/Frostbyrne/formula-conformance/tree/main/finding
 | PC-2 | https://github.com/dgorissen/pycel/pull/180 |
 | PC-3 | https://github.com/dgorissen/pycel/pull/172 |
 | PC-4 | https://github.com/dgorissen/pycel/pull/197 |
+| POI-5 | https://github.com/apache/poi/pull/1640 |
+| EX-1 | https://github.com/qax-os/excelize/pull/2484 https://github.com/qax-os/excelize/commit/417741907 (fixed on master, unreleased; no issue exists, do not file) |
+| EX-2 | https://github.com/qax-os/excelize/issues/2483 https://github.com/qax-os/excelize/pull/2484 |
+| EX-3 | https://github.com/qax-os/excelize/issues/2495 https://github.com/qax-os/excelize/pull/2496 |
+| EX-17 | https://github.com/qax-os/excelize/issues/2528 https://github.com/qax-os/excelize/pull/2529 |
+| EX-24 | https://github.com/qax-os/excelize/commit/ed31f427c (fixed on master as a side effect of GHSA-696p-p8vv-3jjf; do not file) |
+| EX-26 | https://github.com/qax-os/excelize/issues/2509 https://github.com/qax-os/excelize/pull/2515 |
+| CX-3 | https://github.com/ClosedXML/ClosedXML/issues/2898 https://github.com/andersnm/ExcelNumberFormat/pull/49 |
+| CX-4 | https://github.com/ClosedXML/ClosedXML/issues/2763 https://github.com/ClosedXML/ClosedXML/pull/2764 (fixed on develop, unreleased) |
 
 ## Not reported (UNCONFIRMED)
 
 IC-6 / FM-10 (FV/PMT cancellation at rates near 1e-15: every implementing engine agrees with each other, Excel very probably too) and
 IC-8 / FM-9 (UNICHAR of a lone surrogate: only Microsoft documentation says #N/A). Mentioned in the write-up as numerical/documentation notes.
+POI-20 / EX-32 / CX-U1 are the same FV/PMT/PV cancellation for tiny rates in POI, excelize and ClosedXML. EX-31 is excelize's
+NORM.S.INV relative error of about 1e-9, which is at the accuracy-note level.
 
 
 ## Log

@@ -1,0 +1,3 @@
+[
+ {"name": "poi-6.0.0", "cmd": ["./run.sh"], "cwd": ".", "timeout": 300, "batch": 500}
+]

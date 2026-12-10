@@ -1,0 +1,19 @@
+POI 6.0.0, Java 26.0.2
+=VAR.P(1,2,3)
+    POI 6.0.0: FormulaParseException: Dotted range (full row or column) expression 'VAR.P' must have exactly 2 dots.
+    expected:  0.666666666666667 (implemented in POI: _xlfn.VAR.P(1,2,3) evaluates)
+=VAR.S(1,2,3)
+    POI 6.0.0: FormulaParseException: Dotted range (full row or column) expression 'VAR.S' must have exactly 2 dots.
+    expected:  1
+=_xlfn.VAR.S(1,2,3)
+    POI 6.0.0: NUMERIC 1.0
+    expected:  1 (same function with the file-format prefix parses and evaluates)
+=STDEV.P(1,2,3)
+    POI 6.0.0: NUMERIC 0.816496580927726
+    expected:  0.816496580927726 (parses: STDEV is not a column name)
+=T.INV(0.75,2)
+    POI 6.0.0: FormulaParseException: Dotted range (full row or column) expression 'T.INV' must have exactly 2 dots.
+    expected:  0.816496580927726 (must parse; evaluation of T.INV is not implemented in POI)
+=F.INV.RT(0.5,2,3)
+    POI 6.0.0: FormulaParseException: Dotted range (full row or column) expression 'F.INV' must have exactly 2 dots.
+    expected:  0.881101577952299 (parse; F.INV.RT is not implemented in POI)

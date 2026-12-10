@@ -1,0 +1,2 @@
+=MROUND(0,5) -> Error #NUM!
+=MROUND(0,-5) -> Error #NUM!

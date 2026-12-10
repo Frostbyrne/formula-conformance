@@ -1,0 +1,10 @@
+POI 6.0.0, Java 26.0.2
+=CODE("A")
+    POI 6.0.0: STRING "65"
+    expected:  65 (number)
+=ISNUMBER(CODE("A"))
+    POI 6.0.0: BOOLEAN FALSE
+    expected:  TRUE
+=ISTEXT(CODE("A"))
+    POI 6.0.0: BOOLEAN TRUE
+    expected:  FALSE

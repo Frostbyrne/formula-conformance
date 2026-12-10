@@ -1,0 +1,7 @@
+POI 6.0.0, Java 26.0.2
+=INDEX(FREQUENCY({0,5,2,5,3,4,4,0,8,1,9,6,2},{4;3;2;1}),1)
+    POI 6.0.0: NUMERIC 5.0
+    expected:  2 (values in (3,4])
+=INDEX(FREQUENCY({0,5,2,5,3,4,4,0,8,1,9,6,2},{1;2;3;4}),4)
+    POI 6.0.0: NUMERIC 2.0
+    expected:  2 (same bin, sorted input: POI is right)

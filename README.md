@@ -2,12 +2,12 @@
 
 Cross-engine conformance lab for spreadsheet formula evaluation: an oracle of 2,233 expected values
 with three separately-kept bases, a JSON-lines harness protocol, a driver that classifies every
-engine result, and verified reproducers for the defects found in eight open-source engines.
-LibreOffice is out of scope.  Version 1.0.0 (2026-12-10).  Overview page: `docs/index.md`.
+engine result, and verified reproducers for the defects found in eleven open-source engines.
+LibreOffice is out of scope.  Version 1.1.0 (2026-12-10; 1.1.0 adds Apache POI, excelize and ClosedXML).  Overview page: `docs/index.md`.
 
-## Results (v1.0.0)
+## Results (v1.1.0)
 
-Ten configurations of eight engines, each judged against the basis matching its declared dialect
+Thirteen configurations of eleven engines, each judged against the basis matching its declared dialect
 (PASS / judged; full matrix, per-status and per-family tables in `results/SUMMARY.md`; the same answers
 re-judged under every basis order in `results/rescored.md`):
 
@@ -15,9 +15,12 @@ re-judged under every basis order in `results/rescored.md`):
 |---|---|---|---|---|---|---|---|
 | IronCalc 0.9.1 (Node and Python bindings, identical) | excel | 74% | 81% | 77% | 96% | 83% | **82%** |
 | formulas 1.3.4 | excel | 84% | 64% | 74% | 93% | 75% | **80%** |
+| excelize 2.11.1 (Go) | excel | 67% | 64% | 74% | 94% | 73% | **74%** |
 | HyperFormula 3.5.0, smartRounding off | excel | 60% | 43% | 74% | 89% | 75% | **66%** |
 | Formula.js 4.6.1 | excel | 52% | 41% | 80% | 80% | 67% | **60%** |
+| Apache POI 6.0.0 (Java) | excel | 34% | 18% | 77% | 90% | 68% | **51%** |
 | HyperFormula 3.5.0, default config | excel | 32% | 34% | 70% | 76% | 74% | **50%** |
+| ClosedXML 0.105.1 (.NET) | excel | 21% | 11% | 74% | 93% | 75% | **46%** |
 | fast-formula-parser 1.0.19 | excel | 35% | 7% | 72% | 79% | 65% | **46%** |
 | SocialCalc 3.2.0 | own | 13% | 31% | 66% | 77% | 60% | **41%** |
 | xlcalculator 0.5.0 | excel | 8% | 22% | 71% | 49% | 35% | **29%** |
@@ -25,19 +28,23 @@ re-judged under every basis order in `results/rescored.md`):
 
 Low scores are mostly missing functions (UNSUPPORTED), not wrong answers.  Non-PASS results are split
 in `findings/CLASSIFICATION.md` into (a) unsupported functions, (b) dialect / Excel-compatibility
-choices and contested spec points (never called bugs) and (c) candidate bugs.  79 candidate bugs were
+choices and contested spec points (never called bugs) and (c) candidate bugs.  144 candidate bugs were
 re-verified on fresh installs of each engine's latest release through its public API, checked
 against the exact reference and at least one other engine, and searched for in the engine's tracker
-(read-only): **47 NEW, 3 partly known, 25 KNOWN** (already reported or fixed upstream), 4 left
-UNCONFIRMED.  Per-engine write-ups: `findings/<engine>.md`; one reproducer per bug in
-`findings/repro/<engine>/`; filing plan with AI-policy check in `OUTREACH.md` (nothing has been filed).
+(read-only): **97 NEW, 7 partly known, 32 KNOWN** (already reported or fixed upstream), 8 left
+UNCONFIRMED (POI 18 NEW, excelize 22 NEW, ClosedXML 10 NEW in v1.1.0).  Per-engine write-ups: `findings/<engine>.md`; one reproducer per bug in
+`findings/repro/<engine>/`; filing plan with AI-policy check and filing log in `OUTREACH.md` (seven v1.0 issues filed; the v1.1.0 POI,
+excelize and ClosedXML reports are drafts only).
 
 Highlights: HyperFormula's `INT(-8.9)` is -8; IronCalc's `STDEV(1E9+1,1E9+2,1E9+3)` is 0 (fixed on main,
 unreleased); Formula.js's `T.DIST(x,df,TRUE)` is #NUM! and its legacy NORMSDIST/CHIDIST return
 densities; fast-formula-parser's `TRUNC(0.45,2)` is 0 and its ISOWEEKNUM depends on the time zone;
 xlcalculator's PMT ignores `type` and `REPLACE(s,5,0,"Q")` scrambles the string; SocialCalc's
 `SUBSTITUTE(s,"",x)` never terminates and its IRR returns 1.1 x guess; four pycel defects are fixed
-only on master (last release 2021).  HyperFormula 4.0.0 (2026-12-02) is proprietary and was not run;
+only on master (last release 2021).  New in v1.1.0: POI's `NORMSDIST(-1)` is #NUM! and `NORM.S.DIST` always
+#VALUE!, and its parser rejects `VAR.P`/`T.INV`; excelize's `CHIINV(0.01,1)` is 5 (true 6.635) and `TRUNC(1E+20)`
+is -9.22E+18; ClosedXML's `TEXT(3000000,"#,##0.00")` is #VALUE! and `=1E+308*10` throws instead of
+returning #NUM!.  HyperFormula 4.0.0 (2026-12-02) is proprietary and was not run;
 its shipped code was read to tell which 3.5.0 defects it fixes.
 
 ## Layout
@@ -58,11 +65,14 @@ harness/README.md       harness protocol + impls.json schema (engine harnesses l
 docs/TOLERANCES.md      tolerance policy
 harness/js/             HyperFormula, Formula.js, fast-formula-parser, SocialCalc, IronCalc (Node)
 harness/py-rust/        formulas, pycel, xlcalculator, IronCalc (Python binding)
+harness/java-poi/       Apache POI (Java);  harness/go-excelize/  excelize (Go);  harness/dotnet-closedxml/  ClosedXML (.NET)
 results/                <impl>.jsonl (all rows, run with --all), <impl>.summary.json, SUMMARY.md,
                         rescored.md/.json (every basis order), outliers.json (cross-engine agreement),
                         crosscheck.md / crosscheck.json
 findings/               CLASSIFICATION.md, <engine>.md, bugs.json (bug registry), repro/<engine>/<bug>.*,
-                        verification/ (latest-release runs, second-engine table, tracker search + triage)
+                        verification/ (latest-release runs, second-engine table, tracker search + triage;
+                        added_engines.json = hand-triaged registry for POI / excelize / ClosedXML, whose
+                        <engine>.md files are hand-written)
 scripts/                analyze.py, outliers.py, second_engine.py, tracker_search.py, tracker_hits.py,
                         make_findings.py, make_outreach.py, finalize_summary.py
 ```
@@ -81,17 +91,22 @@ oracle/build_all.sh                                   # regenerate all cases (+ 
 
 ```sh
 harness/js/build.sh; harness/py-rust/build.sh                        # engines (pinned; ~640 MB, deletable)
+harness/java-poi/build.sh; harness/go-excelize/build.sh; harness/dotnet-closedxml/build.sh   # JDK 17+, Go, .NET 10 SDK
 nice -n 19 .venv/bin/python -I driver/run.py --impls 'harness/js/impls.json' --all
 nice -n 19 .venv/bin/python -I driver/run.py --impls 'harness/py-rust/impls.json' --all
+nice -n 19 .venv/bin/python -I driver/run.py --only poi-6.0.0 excelize-2.11.1 closedxml-0.105.1 --all
 .venv/bin/python -I scripts/analyze.py && .venv/bin/python -I scripts/outliers.py
 # bug re-verification (fresh installs of the latest releases in a scratch dir):
 MODDIR=<dir with node_modules> node findings/repro/verify_js.js <hyperformula|formulajs|ffp|socialcalc|ironcalc> --all --out findings/verification/<e>.latest.json
 <venv>/bin/python -I findings/repro/verify_py.py <formulas|pycel|xlcalculator> --all --out findings/verification/<e>.latest.json
 .venv/bin/python -I scripts/second_engine.py && .venv/bin/python -I scripts/make_findings.py
 .venv/bin/python -I scripts/make_outreach.py && .venv/bin/python -I scripts/finalize_summary.py
+# POI / excelize / ClosedXML reproducers are standalone programs with the install and run lines at the top:
+#   findings/repro/poi/POI-n.java (fetch.sh), findings/repro/excelize/EX-n.go, findings/repro/closedxml/CX-n.cs
 ```
 
-Engine time for all ten configurations: about 2 minutes (SocialCalc 44 s, pycel 22 s, the rest under 16 s each).
+Engine time for all thirteen configurations: about 2 minutes (SocialCalc 44 s, pycel 22 s, the rest under 16 s each;
+POI, excelize and ClosedXML take 1-7 s each).
 
 ## Bases
 

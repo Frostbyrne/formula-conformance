@@ -10,6 +10,8 @@ tri = json.load(open(os.path.join(ROOT, "findings", "verification", "tracker_tri
 by = collections.defaultdict(collections.Counter)
 for b in bugs:
     by[b["engine"]][tri[b["id"]]["status"]] += 1
+for b in json.load(open(os.path.join(ROOT, "findings", "verification", "added_engines.json"))):
+    by[b["engine"]][b["status"]] += 1
 L = ["", "## Judged under every basis order", "",
      "The same answers re-judged under each dialect's basis order (`scripts/analyze.py`; `results/rescored.json`).", "",
      open(os.path.join(ROOT, "results", "rescored.md")).read().rstrip(), "",

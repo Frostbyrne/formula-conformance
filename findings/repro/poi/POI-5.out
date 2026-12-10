@@ -1,0 +1,13 @@
+POI 6.0.0, Java 26.0.2
+=SEARCH("m?r","Profit Margin")
+    POI 6.0.0: ERROR #VALUE!
+    expected:  8 (Microsoft SEARCH example)
+=SEARCH("p*t","Profit Margin")
+    POI 6.0.0: ERROR #VALUE!
+    expected:  1
+=SEARCH("~?","a?b")
+    POI 6.0.0: ERROR #VALUE!
+    expected:  2
+=SEARCH("b?d","abcd")
+    POI 6.0.0: ERROR #VALUE!
+    expected:  2

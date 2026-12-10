@@ -1,0 +1,10 @@
+POI 6.0.0, Java 26.0.2
+=VALUE("2024-03-05")
+    POI 6.0.0: ERROR #VALUE!
+    expected:  45356
+=DATEVALUE("2024-03-05")
+    POI 6.0.0: NUMERIC 45356.0
+    expected:  45356
+=VALUE("12:00")
+    POI 6.0.0: NUMERIC 0.5
+    expected:  0.5 (time text works)

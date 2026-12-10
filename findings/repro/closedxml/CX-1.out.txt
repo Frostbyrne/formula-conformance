@@ -1,0 +1,5 @@
+=TEXT(2958465,"0") -> Text 2958465
+=TEXT(2958466,"0") -> Error #VALUE!
+=TEXT(3000000,"#,##0.00") -> Error #VALUE!
+=TEXT(1E+20,"0") -> Error #VALUE!
+=TEXT(-3000000,"0") -> Text -3000000
