@@ -47,6 +47,12 @@ is -9.22E+18; ClosedXML's `TEXT(3000000,"#,##0.00")` is #VALUE! and `=1E+308*10`
 returning #NUM!.  HyperFormula 4.0.0 (2026-12-02) is proprietary and was not run;
 its shipped code was read to tell which 3.5.0 defects it fixes.
 
+### Fixed upstream
+
+* pycel: ERF(lower, upper) and TEXT() rounding .5 ties away from zero (PC-5, PC-6), [dgorissen/pycel#199](https://github.com/dgorissen/pycel/pull/199). Merged 2026-12-10 and verified on master.
+
+Open upstream threads are listed in [OUTREACH.md](OUTREACH.md).
+
 ## Layout
 
 ```

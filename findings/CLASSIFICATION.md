@@ -77,8 +77,8 @@ Status counts: KNOWN 32, NEW 97, PARTLY KNOWN 7, UNCONFIRMED 8.  UNCONFIRMED ite
 | PC-2 | pycel | KNOWN [180](https://github.com/dgorissen/pycel/pull/180) | high | WEEKDAY(date, return_type) raises TypeError (only the 1-argument form works) | ffp, formulas, hyperformula, ironcalc, socialcalc, xlcalculator |
 | PC-3 | pycel | KNOWN [172](https://github.com/dgorissen/pycel/pull/172) | high | EDATE overflows into the next month instead of clamping (EDATE(DATE(2024,1,31),1) = 2024-03-02) | formulas, ironcalc, socialcalc |
 | PC-4 | pycel | KNOWN [197](https://github.com/dgorissen/pycel/pull/197) | medium | DATE with fractional arguments raises TypeError instead of truncating | ffp, formulas, hyperformula, ironcalc, socialcalc |
-| PC-5 | pycel | NEW | low | ERF(lower, upper) two-argument form raises TypeError | formulas, hyperformula, ironcalc |
-| PC-6 | pycel | NEW | medium | TEXT rounds exact .5 ties to even (TEXT(2.5,"0") = "2") | ffp, hyperformula, socialcalc |
+| PC-5 | pycel | NEW, FIXED upstream [199](https://github.com/dgorissen/pycel/pull/199) | low | ERF(lower, upper) two-argument form raises TypeError | formulas, hyperformula, ironcalc |
+| PC-6 | pycel | NEW, FIXED upstream [199](https://github.com/dgorissen/pycel/pull/199) | medium | TEXT rounds exact .5 ties to even (TEXT(2.5,"0") = "2") | ffp, hyperformula, socialcalc |
 | PC-7 | pycel | NEW | medium | Text that looks like an error code is treated as an error (ISERROR("#DIV/0!") = TRUE) | ffp, hyperformula, ironcalc, xlcalculator |
 | PC-8 | pycel | NEW | low | Overflow is not reported: =1E+308*10 returns a 310-digit Python int instead of #NUM! | ffp, formulas, ironcalc, socialcalc |
 | XL-1 | xlcalculator | NEW | high | PMT ignores the type (payments at beginning of period) argument | formulas, hyperformula, ironcalc, socialcalc |
