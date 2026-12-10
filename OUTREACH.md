@@ -519,4 +519,4 @@ NORM.S.INV relative error of about 1e-9, which is at the accuracy-note level.
 | — | LibreOffice | skipped: tracker bans AI-written reports |
 | 2026-12-10 | ClosedXML/ClosedXML | filed through the issue template (CX-1,2,5-12): https://github.com/ClosedXML/ClosedXML/issues/2920. All rows re-run on a local develop build at 057f597; only CX-4 is fixed there and it was left out. No PR (project not accepting PRs). |
 | 2026-12-10 | qax-os/excelize | not filed: CONTRIBUTING.md forbids AI-generated issue text; fact sheet kept below for a human. |
-| 2026-12-10 | apache/poi | Bugzilla needs an account (not created). A GitHub PR with fixes is being prepared under ASF generative-tooling guidance. |
+| 2026-12-10 | apache/poi | PR https://github.com/apache/poi/pull/1651 (POI-1, 2, 4, 6, 7 fixed with tests; Generated-by trailers per ASF guidance). Bugzilla skipped (needs an account). |
