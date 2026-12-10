@@ -1,0 +1,13 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=IPMT(5%/12,10,360,100000,0,1)
+    NPOI:     Error #VALUE!
+    expected: -410.375128
+=IPMT(5%/12,10,360,100000,0)
+    NPOI:     Error #VALUE!
+    expected: -412.085024265511
+=IPMT(5%/12,10,360,100000)
+    NPOI:     Numeric -412.0850242655112
+    expected: -412.085024265511 (4-argument form)
+=PPMT(8%,10,24,10000,2000)
+    NPOI:     Numeric -359.2921746010529
+    expected: -359.292174601 (correct in NPOI, unlike POI)

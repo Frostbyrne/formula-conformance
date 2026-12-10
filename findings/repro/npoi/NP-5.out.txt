@@ -1,0 +1,10 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=TRIM("H  I")
+    NPOI:     String "H  I"
+    expected: "H I"
+=LEN(TRIM("H" & " " & " " & "I"))
+    NPOI:     Numeric 4
+    expected: 3 (OpenFormula case of.text.1027)
+=TRIM("  First Quarter   Earnings  ")
+    NPOI:     String "First Quarter   Earnings"
+    expected: "First Quarter Earnings" (Microsoft TRIM example)

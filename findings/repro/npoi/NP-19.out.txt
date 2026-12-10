@@ -1,0 +1,4 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=NETWORKDAYS(DATE(2024,1,1),DATE(2024,1,31),H1:H2)   cells H1=45306, H2=45306
+    NPOI:     Numeric 21
+    expected: 22

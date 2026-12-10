@@ -1,0 +1,7 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=PMT(1E-15,360,100000)
+    NPOI:     Numeric -250.19997929846093
+    expected: -277.7777777778279 (mpmath)
+=FV(1E-15,360,-100)
+    NPOI:     Numeric 39968.028886505635
+    expected: 36000.00000000646 (mpmath)

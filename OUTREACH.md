@@ -19,6 +19,7 @@ AI-policy column allows it; never post KNOWN items as new issues.
 | Apache POI | apache/poi (reports: ASF Bugzilla, product POI) | no CONTRIBUTING.md, AI-policy file or PR template; https://poi.apache.org/devel/guidelines.html has no AI clause | ASF Generative Tooling Guidance https://www.apache.org/legal/generative-tooling.html: AI-generated contributions allowed; label AI-generated text; `Generated-by:` token in commits | allowed with disclosure; Bugzilla login needed for the duplicate search and for filing (human step) |
 | excelize | qax-os/excelize | .github/CONTRIBUTING.md 'AI Policy': 'do not use AI to automatically generate comments, pull request descriptions, or issue descriptions' (https://github.com/qax-os/excelize/blob/master/.github/CONTRIBUTING.md#ai-policy) | no qax-os/.github; no org policy | NOT allowed for AI-written text: a human must write the issue; the draft below is a fact sheet only |
 | ClosedXML | ClosedXML/ClosedXML | CONTRIBUTING.md ('currently not seeking new contributions'), PR template ('does not accept pull requests at this time'), issue template: no AI clause | no ClosedXML/.github; no org policy | issues allowed with disclosure; no PRs; template needs a test on the latest develop CI build (human step) |
+| NPOI | nissl-lab/npoi | no CONTRIBUTING.md, AI_POLICY.md, AI_USAGE_POLICY.md or PR template; AGENTS.md ('Guidance for AI agents and new contributors working in this codebase.') and README.md ('AI agents can start with llms.txt ... For repository contributions, see AGENTS.md') address AI agents directly; no disclosure rule | no nissl-lab/.github; no org policy | allowed with disclosure; fill the bug_report.md template |
 | jStat (upstream of JSTAT-1) | jstat/jstat | none | no jstat/.github | KNOWN there (#302, PR #305); nothing to post |
 
 ## Venues
@@ -34,6 +35,7 @@ AI-policy column allows it; never post KNOWN items as new issues.
 - **poi**: ASF Bugzilla, product POI: one consolidated report (POI-1..POI-4, POI-6..POI-19); POI-5 is fixed on trunk by apache/poi PR #1640
 - **excelize**: qax-os/excelize: one consolidated bug-template issue (the NEW EX items plus EX-8/EX-22 as related), written by a human (repo AI policy)
 - **closedxml**: ClosedXML/ClosedXML: one bug-template issue (CX-1, CX-2, CX-5..CX-12); no PR (not accepted)
+- **npoi**: nissl-lab/npoi: one consolidated bug-template issue (NP-1..NP-5, NP-7..NP-10, NP-17 + inherited POI rows; NP-6/NP-14 referenced as related to #1877/#1273); optional comment on #1877 for NP-6
 
 ## ironcalc
 
@@ -457,6 +459,85 @@ Found on ClosedXML 0.105.1 (latest NuGet release), .NET 10, en-US culture, by se
 Reproducers (one .NET 10 file-based app per item, `dotnet run CX-n.cs`, public API only, output saved next to each): https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/closedxml/ (e.g. https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/closedxml/CX-1.cs).
 ```
 
+## npoi
+
+Venue: nissl-lab/npoi (GitHub issues), one consolidated issue through `.github/ISSUE_TEMPLATE/bug_report.md` (fields: NPOI Version, File Type, Upload the Excel File, Reproduce Steps, Issue Description; a maintainer asked a reporter to "follow the bug report issue template" in #1279). The workbook is built in code, so no Excel file is attached; the template field says so. Master (40e10eb, 2026-12-09) was read statically for every file involved, not built. Left out: NP-11 (single-cell holidays reference; the LazyRefEval branch added on master by PR #1969 should already fix it) and NP-U1 (UNCONFIRMED). NP-6 (TEXT() #VALUE!) is the packaging defect of open issue #1877; it is mentioned in the issue as related, and a short comment on #1877 ("this also makes `DataFormatter` and the TEXT() worksheet function fail, silently #VALUE!, on .NET 10/Linux too; adding SkiaSharp 3.119.4 fixes it", with a link to NP-6.cs / NP-6-skiasharp.cs) is the better home for it. Inherited Apache POI defects are listed in a second table: they are NPOI bugs too, and apache/poi PR #1651 (open) fixes four of them.
+
+AI policy: no CONTRIBUTING.md, no AI_POLICY.md / AI_USAGE_POLICY.md, no PR template; nissl-lab has no `.github` repository (no org policy). AI agents are addressed directly: `AGENTS.md` (added 2026-03-24, updated 2026-12-09; https://github.com/nissl-lab/npoi/blob/master/AGENTS.md) opens with "Guidance for AI agents and new contributors working in this codebase." and README.md (https://github.com/nissl-lab/npoi/blob/master/README.md) says "AI agents can start with [llms.txt](llms.txt) for the documentation index, then read [llms-full.txt](llms-full.txt) for the detailed usage guide and C# examples. For repository contributions, see [AGENTS.md](AGENTS.md)." Neither says anything about disclosure or about AI-written issue reports specifically; maintainers merge Copilot-agent PRs (#1937, #1854) and an AI-opened, disclosed PR (#1972) is open. Verdict: OK to post with the disclosure block; fill every template field.
+
+### New issue: "Formula evaluation: decimal arithmetic overflows and drops digits (=1E+29+1 throws, INT((1/3)*3) = 0), ROUND/FIXED/TRIM/TRUNC/IRR/WEEKNUM differences and escaped exceptions"
+
+Findings: NP-1 (NEW), NP-2 (NEW), NP-3 (NEW), NP-4 (NEW), NP-5 (NEW), NP-7 (NEW), NP-8 (NEW), NP-9 (NEW), NP-10 (NEW), NP-17 (NEW); related, partly known: NP-6 (#1877), NP-14 (#1273); inherited from Apache POI: NP-12, NP-13, NP-15, NP-16, NP-18 .. NP-29
+
+```markdown
+> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously with the Frostbyrne account owner's authorization on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the reproducer on a fresh install of the version named; expected values come from Microsoft's documentation or an exact (mpmath/fractions) recomputation, and at least one other open-source engine returns them.
+
+### NPOI Version
+
+2.8.1 (latest NuGet release), .NET 10.0.9, Linux x64, en-US culture. The relevant source files are unchanged on master (40e10eb); master was read, not built.
+
+### File Type
+
+- [x] XLSX
+- [ ] XLS
+- [ ] DOCX
+- [ ] XLSM
+- [ ] OTHER
+
+### Upload the Excel File
+
+Not needed: each reproducer creates a new `XSSFWorkbook` in code, sets the input cells with `SetCellValue`, puts the formula in one cell with `SetCellFormula` and evaluates it with `wb.GetCreationHelper().CreateFormulaEvaluator().Evaluate(cell)`.
+
+### Reproduce Steps
+
+One .NET 10 file-based program per row group (`#:package NPOI@2.8.1`, run with `dotnet run NP-n.cs`), output saved next to each: https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/npoi/ (for example https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/npoi/NP-1.cs and its output https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/npoi/NP-1.out.txt).
+
+### Issue Description
+
+NPOI-specific (Apache POI 6.0.0, which NPOI ports, returns the expected value for every row shown except NP-17, where POI is wrong for a different reason):
+
+| | formula | NPOI 2.8.1 | expected | cause / reference |
+|---|---|---|---|---|
+| [NP-1](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/npoi/NP-1.cs) | `=1E+29+1` | throws `System.OverflowException` out of `Evaluate` | 1E+29 | AddEval/SubtractEval/DivideEval cast to `decimal`, which overflows above 7.9E+28; only MultiplyEval catches it. Also `=A1+B1=A1` with A1=1.2E+200, B1=1E+100, `=1E+30/2`, and `=IFERROR(1E+30+1,"x")` (IFERROR cannot catch it) |
+| [NP-2](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/npoi/NP-2.cs) | `=INT((1/3)*3)` | 0 | 1 | `(decimal)double` keeps 15 significant digits on .NET 10, so 0.3333333333333333 becomes 0.333333333333333 and `(1/3)*3` = 0.999999999999999; `EXACT((1/3)*3,1)` = FALSE; `PRODUCT(1/3,3)` = 1. Excel and IEEE double give exactly 1 |
+| [NP-3](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/npoi/NP-3.cs) | `=ROUND(12345678901,-10)` | 12884901882 | 10000000000 | MathX.Round: `(int)Math.Pow(10, 10)` saturates to int.MaxValue. `ROUND(1E+30,0)` and `ROUND(1E+300,-299)` throw OverflowException, `ROUND(1.5,30)` throws ArgumentOutOfRangeException, `ROUNDUP(1E+30,0)` = -9.223372036854776E+18 (`(long)` cast) |
+| [NP-4](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/npoi/NP-4.cs) | `=FIXED(2.5,0)` | "2" | "3" | `Math.Round(decimal, places)` defaults to banker's rounding; `FIXED(123.45,1)` = "123.4" (expected "123.5"), `ROUND(2.5,0)` = 3; `FIXED(1E+30,0)` throws OverflowException |
+| [NP-5](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/npoi/NP-5.cs) | `=TRIM("  First Quarter   Earnings  ")` | "First Quarter   Earnings" | "First Quarter Earnings" | Microsoft TRIM example: inner runs of spaces become one space; Trim.cs uses `String.Trim()` |
+| [NP-7](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/npoi/NP-7.cs) | `=IRR(A1:A3)` (A1:A3 = -70000, 12000, 15000) | -1.385064487236688 | -0.443506941334741 | Microsoft IRR example (-44%); Irr.cs runs 20 plain Newton steps and lands on a spurious root. `IRR({-100,1})` = #NUM! (expected -0.99) |
+| [NP-8](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/npoi/NP-8.cs) | `=HOUR("14:00")` | #VALUE! | 14 | Microsoft HOUR docs: times may be entered as text; also MINUTE("12:45:00"), `"14:00"+0`. `DATEVALUE("2024-03-05 13:45:00")` = #VALUE! (Microsoft: the time part is ignored; expected 45356) |
+| [NP-9](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/npoi/NP-9.cs) | `=DATEVALUE("2023-02-29")` | throws `ArgumentOutOfRangeException` | #VALUE! | DateValue.cs catches only FormatException around `new DateTime(...)`. Also thrown by `DATE(10000,1,1)` (Microsoft DATE docs: #NUM!), `DATE(9999,13,1)`, `EDATE(DATE(9999,12,1),1)`, `WORKDAY(DATE(9999,12,30),5)`, `REPT("X",-1)` (#VALUE!); `COUNTIF(1,1)` throws ArgumentException. None can be caught by IFERROR/ISERROR |
+| [NP-10](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/npoi/NP-10.cs) | `=TRUNC(1/3,2.9)` | 0.33235630871366023 | 0.33 | num_digits is not truncated (ROUND(1/3,2.9) = 0.33 is right); `TRUNC(1.2345,-0.5)` = 0 (expected 1) |
+| [NP-17](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/npoi/NP-17.cs) | `=WEEKNUM(DATE(2024,12,30),21)` | 53 | 1 | ISO 8601 week 2025-W01; `Calendar.GetWeekOfYear(FirstFourDayWeek, Monday)` is not ISO 8601 at year end, `System.Globalization.ISOWeek.GetWeekOfYear` is |
+
+Related to existing issues:
+
+* TEXT() returns #VALUE! for every number, e.g. `=TEXT(1234.567,"#,##0.00")` ([NP-6](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/npoi/NP-6.cs)). It is the packaging problem of #1877: the 2.8.1 nuspec has `exclude="Runtime"` on SkiaSharp, and `DataFormatter` needs SkiaSharp (CellFormatResult has an SKColor field), so it is not only AutoSizeColumn. With an explicit SkiaSharp 3.119.4 reference every TEXT row is right ([NP-6-skiasharp.cs](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/npoi/NP-6-skiasharp.cs)).
+* `SetCellFormula("VAR.P(1,2,3)")` throws FormulaParseException "Dotted range (full row or column) expression 'VAR.P' must have exactly 2 dots", although `_xlfn.VAR.P(1,2,3)` evaluates to 0.666666666666667 ([NP-14](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/npoi/NP-14.cs)). #1273 reported the same message for T.INV and was closed as a missing function; the parser rejects any dotted name whose parts look like column letters (VAR.P, VAR.S, T.INV, F.INV.RT).
+
+Inherited from Apache POI (same code; also present in POI 6.0.0; apache/poi PR #1651, open, fixes NP-12, NP-13, NP-15 and NP-18):
+
+| | formula | NPOI 2.8.1 | expected |
+|---|---|---|---|
+| NP-12 | `=NORM.S.DIST(1,TRUE)` | #VALUE! | 0.841344746068543 |
+| NP-13 | `=NORMSDIST(-1)` | #NUM! | 0.158655253931457 |
+| NP-15 | `=ISNUMBER(CODE("A"))` | FALSE | TRUE |
+| NP-16 | `=SEARCH("m?r","Profit Margin")` | #VALUE! | 8 (Microsoft SEARCH example) |
+| NP-18 | `=NETWORKDAYS(DATE(2024,1,31),DATE(2024,1,1))` | #NAME? | -23 |
+| NP-19 | `=NETWORKDAYS(DATE(2024,1,1),DATE(2024,1,31),H1:H2)` (H1=H2=45306) | 21 | 22 |
+| NP-20 | `=IPMT(5%/12,10,360,100000,0,1)` | #VALUE! | -410.375128 |
+| NP-21 | `=STDEVP(1)` | #NUM! | 0 (STDEV(5)/VAR(5): #DIV/0!) |
+| NP-22 | `=NORM.S.INV(0.9999999999999999)` | #NUM! | 8.209536151601387 |
+| NP-23 | `=DATE(-1,1,1)` | #VALUE! | #NUM! |
+| NP-24 | `=DATE(1900,3,0)` | 59 | 60 |
+| NP-25 | `=DOLLARDE(1.1,10)` | 2.000000000000001 | 1.1 |
+| NP-26 | `=FIXED(125.45,-1.1)` | "100" | "130" |
+| NP-27 | `=VALUE("2024-03-05")` | #VALUE! | 45356 |
+| NP-28 | `=MAXA(-1,B7)` (B7="Hello") | -1 | 0 |
+| NP-29 | `=INDEX(FREQUENCY({0,5,2,5,3,4,4,0,8,1,9,6,2},{4;3;2;1}),1)` | 5 | 2 |
+
+Reproducers for these rows: https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/npoi/ (NP-12.cs .. NP-29.cs). The full write-up with source references is https://github.com/Frostbyrne/formula-conformance/blob/main/findings/npoi.md.
+```
+
 ## KNOWN items: no new report
 
 | id | where it is tracked |
@@ -500,7 +581,7 @@ Reproducers (one .NET 10 file-based app per item, `dotnet run CX-n.cs`, public A
 
 IC-6 / FM-10 (FV/PMT cancellation at rates near 1e-15: every implementing engine agrees with each other, Excel very probably too) and
 IC-8 / FM-9 (UNICHAR of a lone surrogate: only Microsoft documentation says #N/A). Mentioned in the write-up as numerical/documentation notes.
-POI-20 / EX-32 / CX-U1 are the same FV/PMT/PV cancellation for tiny rates in POI, excelize and ClosedXML. EX-31 is excelize's
+POI-20 / EX-32 / CX-U1 / NP-U1 are the same FV/PMT/PV cancellation for tiny rates in POI, excelize, ClosedXML and NPOI. EX-31 is excelize's
 NORM.S.INV relative error of about 1e-9, which is at the accuracy-note level.
 
 

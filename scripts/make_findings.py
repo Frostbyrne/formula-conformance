@@ -204,12 +204,12 @@ for eng, E in ENG.items():
     open(os.path.join(FD, "%s.md" % eng), "w").write("\n".join(L) + "\n")
 
 # ------------------------------------------------------------------ CLASSIFICATION.md
-# Engines added in v1.1.0 (POI, excelize, ClosedXML) were triaged by hand: their findings/<engine>.md files are hand-written
+# Engines added in v1.1.0 (POI, excelize, ClosedXML) and v1.2.0 (NPOI) were triaged by hand: their findings/<engine>.md files are hand-written
 # and their (c) rows come from findings/verification/added_engines.json (id, engine, status, severity, title, second, links).
 added = json.load(open(os.path.join(FD, "verification", "added_engines.json")))
 cnt = collections.Counter(t["status"] for t in triage.values()) + collections.Counter(b["status"] for b in added)
 L = ["# Classification of non-PASS results", "",
-     "Thirteen configurations of eleven engines were run on all 2,233 cases (`results/SUMMARY.md`).  Every non-PASS result falls in one",
+     "Fourteen configurations of twelve engines were run on all 2,233 cases (`results/SUMMARY.md`).  Every non-PASS result falls in one",
      "of three classes.  Only class (c) items that survived verification are called bugs.", "",
      "* **(a) Unsupported** - the engine returns #NAME? (function missing).  Listed per engine in `findings/<engine>.md`.",
      "  CHISQDIST, CHISQINV and LEGACY.* are OpenFormula-only names and are expected to be missing in Excel-dialect engines.",

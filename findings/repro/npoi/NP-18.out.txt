@@ -1,0 +1,7 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=NETWORKDAYS(DATE(2024,1,31),DATE(2024,1,1))
+    NPOI:     Error #NAME?
+    expected: -23 (Microsoft NETWORKDAYS docs)
+=NETWORKDAYS(DATE(2024,1,1),DATE(2024,1,31))
+    NPOI:     Numeric 23
+    expected: 23

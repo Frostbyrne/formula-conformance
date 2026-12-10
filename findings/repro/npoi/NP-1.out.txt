@@ -1,0 +1,31 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=1E+28+1
+    NPOI:     Numeric 1E+28
+    expected: 1E+28
+=1E+29+1
+    NPOI:     THROWS System.OverflowException: Value was either too large or too small for a Decimal.
+    expected: 1E+29
+=1E+30-1
+    NPOI:     THROWS System.OverflowException: Value was either too large or too small for a Decimal.
+    expected: 1E+30
+=1E+30/2
+    NPOI:     THROWS System.OverflowException: Value was either too large or too small for a Decimal.
+    expected: 5E+29
+=1E+30*2
+    NPOI:     Numeric 2E+30
+    expected: 2E+30 (MultiplyEval catches OverflowException and falls back to double)
+=A1+B1=A1   cells A1=1.2E+200, B1=1E+100
+    NPOI:     THROWS System.OverflowException: Value was either too large or too small for a Decimal.
+    expected: TRUE (excel-documented case xl.numeric.0058)
+=2^100+1
+    NPOI:     THROWS System.OverflowException: Value was either too large or too small for a Decimal.
+    expected: 1.2676506002282294E+30
+=IFERROR(1E+30+1,"overflow")
+    NPOI:     THROWS System.OverflowException: Value was either too large or too small for a Decimal.
+    expected: 1E+30
+=ISERROR(1E+30+1)
+    NPOI:     THROWS System.OverflowException: Value was either too large or too small for a Decimal.
+    expected: FALSE
+=SUM(1E+30,1)
+    NPOI:     Numeric 1E+30
+    expected: 1E+30 (SUM does not go through AddEval)

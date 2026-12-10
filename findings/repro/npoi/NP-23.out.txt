@@ -1,0 +1,4 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=DATE(-1,1,1)
+    NPOI:     Error #VALUE!
+    expected: #NUM! (Microsoft DATE docs: year < 0)

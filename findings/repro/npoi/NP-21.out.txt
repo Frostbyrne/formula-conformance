@@ -1,0 +1,13 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=STDEVP(1)
+    NPOI:     Error #NUM!
+    expected: 0
+=VARP(5)
+    NPOI:     Error #NUM!
+    expected: 0
+=STDEV(5)
+    NPOI:     Error #NUM!
+    expected: #DIV/0!
+=VAR(5)
+    NPOI:     Error #NUM!
+    expected: #DIV/0!

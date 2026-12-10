@@ -27,3 +27,11 @@ harness/dotnet-closedxml/.repro-nuget/
 harness/dotnet-closedxml/.repro-home/
 harness/dotnet-closedxml/.repro-artifacts/
 findings/repro/poi/lib/
+harness/dotnet-npoi/.nuget/
+harness/dotnet-npoi/.dotnet-home/
+harness/dotnet-npoi/obj/
+harness/dotnet-npoi/bin/
+# npoi standalone repro: fresh NuGet cache + file-based app build outputs (regenerable)
+harness/dotnet-npoi/.repro-nuget/
+harness/dotnet-npoi/.repro-home/
+harness/dotnet-npoi/.repro-artifacts/

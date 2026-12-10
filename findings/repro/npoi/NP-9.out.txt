@@ -1,0 +1,25 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=DATE(10000,1,1)
+    NPOI:     THROWS System.ArgumentOutOfRangeException: Year, Month, and Day parameters describe an un-representable DateTime.
+    expected: #NUM! (Microsoft DATE docs: year >= 10000)
+=ISERROR(DATE(9999,13,1))
+    NPOI:     THROWS System.ArgumentOutOfRangeException: The added or subtracted value results in an un-representable DateTime. (Parameter 'months')
+    expected: TRUE
+=EDATE(DATE(9999,12,1),1)
+    NPOI:     THROWS System.ArgumentOutOfRangeException: The added or subtracted value results in an un-representable DateTime. (Parameter 'months')
+    expected: #NUM!
+=WORKDAY(DATE(9999,12,30),5)
+    NPOI:     THROWS System.ArgumentOutOfRangeException: The added or subtracted value results in an un-representable DateTime. (Parameter 'value')
+    expected: #NUM!
+=DATEVALUE("2023-02-29")
+    NPOI:     THROWS System.ArgumentOutOfRangeException: Year, Month, and Day parameters describe an un-representable DateTime.
+    expected: #VALUE! (exact case ex.date.0030)
+=IFERROR(DATEVALUE("2024-Foo-01"),"bad")
+    NPOI:     THROWS System.ArgumentOutOfRangeException: Year, Month, and Day parameters describe an un-representable DateTime.
+    expected: "bad"
+=REPT("X",-1)
+    NPOI:     THROWS System.ArgumentOutOfRangeException: capacity ('-1') must be a non-negative value. (Parameter 'capacity')
+    expected: #VALUE! (Microsoft REPT docs; OpenFormula case of.text.1000)
+=COUNTIF(1,1)
+    NPOI:     THROWS System.ArgumentException: Bad range arg type (NumberEval)
+    expected: an error value, e.g. #VALUE!

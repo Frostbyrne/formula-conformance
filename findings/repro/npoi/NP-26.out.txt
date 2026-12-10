@@ -1,0 +1,7 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=FIXED(125.45,-1.1)
+    NPOI:     String "100"
+    expected: "130"
+=ROUND(125.45,-1.1)
+    NPOI:     Numeric 130
+    expected: 130

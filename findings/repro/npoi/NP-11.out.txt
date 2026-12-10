@@ -1,0 +1,10 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=NETWORKDAYS(DATE(2024,1,1),DATE(2024,1,31),H1)   cells H1=45306
+    NPOI:     THROWS System.Exception: Unexpected arg eval type (LazyRefEval)
+    expected: 22
+=NETWORKDAYS(DATE(2024,1,1),DATE(2024,1,31),H1:H1)   cells H1=45306
+    NPOI:     Numeric 22
+    expected: 22 (a one-cell range works)
+=WORKDAY(DATE(2024,1,12),1,H1)   cells H1=45306
+    NPOI:     THROWS System.Exception: Unexpected arg eval type (LazyRefEval)
+    expected: 45307 (2024-01-16)

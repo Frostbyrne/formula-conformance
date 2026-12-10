@@ -1,0 +1,25 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=ROUND(12345678901,-10)
+    NPOI:     Numeric 12884901882
+    expected: 10000000000
+=ROUND(1E+20,-19)
+    NPOI:     Numeric 9.999999999901652E+19
+    expected: 1E+20
+=ROUND(1E+300,-299)
+    NPOI:     THROWS System.OverflowException: Value was either too large or too small for a Decimal.
+    expected: 1E+300 (exact case ex.rounding.0025)
+=ROUND(1E+30,0)
+    NPOI:     THROWS System.OverflowException: Value was either too large or too small for a Decimal.
+    expected: 1E+30
+=ROUND(1.5,30)
+    NPOI:     THROWS System.ArgumentOutOfRangeException: Decimal can only round to between 0 and 28 digits of precision. (Parameter 'decimals')
+    expected: 1.5
+=ROUNDUP(1E+30,0)
+    NPOI:     Numeric -9.223372036854776E+18
+    expected: 1E+30
+=ROUNDDOWN(1E+30,0)
+    NPOI:     Numeric 9.223372036854776E+18
+    expected: 1E+30
+=ROUNDDOWN(12345678901,-10)
+    NPOI:     Numeric 10000000000
+    expected: 10000000000 (correct: ROUNDDOWN with num_digits != 0 uses BigDecimal)

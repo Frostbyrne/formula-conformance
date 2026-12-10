@@ -1,0 +1,10 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=VAR.P(1,2,3)
+    NPOI:     THROWS NPOI.SS.Formula.FormulaParseException: Dotted range (full row or column) expression 'VAR.P' must have exactly 2 dots.
+    expected: 0.666666666666667
+=_xlfn.VAR.P(1,2,3)
+    NPOI:     Numeric 0.6666666666666666
+    expected: 0.666666666666667 (same function with the file-format prefix)
+=T.INV(0.75,2)
+    NPOI:     THROWS NPOI.SS.Formula.FormulaParseException: Dotted range (full row or column) expression 'T.INV' must have exactly 2 dots.
+    expected: 0.816496580927726 (must at least parse)

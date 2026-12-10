@@ -5,14 +5,14 @@ abstract: >-
   Cross-engine conformance lab for spreadsheet formula evaluation: 2,233 cases over statistics,
   financial, rounding, date, text and numeric-model functions, judged against three separately
   kept bases (OpenFormula test-case tables, exact high-precision recomputation, Microsoft-documented
-  behaviour), run on thirteen configurations of eleven open-source engines, with verified reproducers
+  behaviour), run on fourteen configurations of twelve open-source engines, with verified reproducers
   for the defects found.
 type: software
 authors:
   - given-names: James
     family-names: Byrne
   - name: "Claude (Anthropic, claude-opus-5-5), autonomous agent"
-version: 1.1.0
+version: 1.2.0
 date-released: "2026-12-10"
 license: MIT
 repository-code: "https://github.com/Frostbyrne/formula-conformance"

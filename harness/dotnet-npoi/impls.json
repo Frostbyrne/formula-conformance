@@ -1,0 +1,3 @@
+[
+  {"name": "npoi-2.8.1", "cmd": ["./run.sh"], "cwd": ".", "timeout": 180, "batch": 500}
+]

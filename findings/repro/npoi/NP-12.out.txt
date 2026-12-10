@@ -1,0 +1,10 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=NORM.S.DIST(1,TRUE)
+    NPOI:     Error #VALUE!
+    expected: 0.841344746068543
+=NORM.S.DIST(1.333333,TRUE)
+    NPOI:     Error #VALUE!
+    expected: 0.908788726 (Microsoft NORM.S.DIST example)
+=NORM.S.DIST(1.333333,FALSE)
+    NPOI:     Error #VALUE!
+    expected: 0.164010148 (Microsoft NORM.S.DIST example)

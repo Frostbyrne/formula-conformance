@@ -1,0 +1,10 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=DOLLARDE(1.1,10)
+    NPOI:     Numeric 2.000000000000001
+    expected: 1.1
+=DOLLARFR(1.1,10)
+    NPOI:     Numeric 1.01
+    expected: 1.1
+=DOLLARDE(1.02,16)
+    NPOI:     Numeric 1.125
+    expected: 1.125 (Microsoft example)

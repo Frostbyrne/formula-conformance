@@ -1,0 +1,7 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=MAXA(-1,B7)   cells B7="Hello"
+    NPOI:     Numeric -1
+    expected: 0
+=MINA(1,B7)   cells B7="Hello"
+    NPOI:     Numeric 1
+    expected: 0

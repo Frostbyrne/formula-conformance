@@ -1,0 +1,10 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=SEARCH("m?r","Profit Margin")
+    NPOI:     Error #VALUE!
+    expected: 8 (Microsoft SEARCH example)
+=SEARCH("p*t","Profit Margin")
+    NPOI:     Error #VALUE!
+    expected: 1
+=SEARCH("~?","a?b")
+    NPOI:     Error #VALUE!
+    expected: 2

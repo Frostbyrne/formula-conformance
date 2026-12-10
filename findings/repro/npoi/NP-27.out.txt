@@ -1,0 +1,7 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=VALUE("2024-03-05")
+    NPOI:     Error #VALUE!
+    expected: 45356 (Microsoft VALUE docs: any date format)
+=DATEVALUE("2024-03-05")
+    NPOI:     Numeric 45356
+    expected: 45356

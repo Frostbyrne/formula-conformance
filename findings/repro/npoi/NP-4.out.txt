@@ -1,0 +1,16 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=FIXED(2.5,0)
+    NPOI:     String "2"
+    expected: "3" (ROUND(2.5,0) = 3)
+=FIXED(123.45,1)
+    NPOI:     String "123.4"
+    expected: "123.5" (OpenFormula case of.text.0966)
+=FIXED(0.125,2)
+    NPOI:     String "0.12"
+    expected: "0.13"
+=ROUND(2.5,0)
+    NPOI:     Numeric 3
+    expected: 3
+=FIXED(1E+30,0)
+    NPOI:     THROWS System.OverflowException: Value was either too large or too small for a Decimal.
+    expected: "1,000,000,000,000,000,000,000,000,000,000"

@@ -1,0 +1,7 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=NORM.S.INV(0.9999999999999999)
+    NPOI:     Error #NUM!
+    expected: 8.209536151601387
+=NORMSINV(1E-20)
+    NPOI:     Numeric -9.262340089798409
+    expected: -9.262340089798407 (correct in NPOI, unlike POI)

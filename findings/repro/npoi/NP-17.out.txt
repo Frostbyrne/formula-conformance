@@ -1,0 +1,10 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=WEEKNUM(DATE(2024,12,30),21)
+    NPOI:     Numeric 53
+    expected: 1 (ISO 8601 week 2025-W01)
+=WEEKNUM(DATE(2008,12,29),21)
+    NPOI:     Numeric 53
+    expected: 1
+=WEEKNUM(DATE(2021,1,1),21)
+    NPOI:     Numeric 53
+    expected: 53 (correct in NPOI, unlike POI)

@@ -1,0 +1,19 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=HOUR("14:00")
+    NPOI:     Error #VALUE!
+    expected: 14 (Microsoft HOUR docs: times may be entered as text strings)
+=HOUR("6:45 PM")
+    NPOI:     Error #VALUE!
+    expected: 18
+=MINUTE("12:45:00")
+    NPOI:     Error #VALUE!
+    expected: 45 (Microsoft MINUTE example)
+="14:00"+0
+    NPOI:     Error #VALUE!
+    expected: 0.583333333333333
+=DATEVALUE("2024-03-05 13:45:00")
+    NPOI:     Error #VALUE!
+    expected: 45356 (Microsoft DATEVALUE docs: time information in date_text is ignored)
+=DATEVALUE("2024-03-05")
+    NPOI:     Numeric 45356
+    expected: 45356

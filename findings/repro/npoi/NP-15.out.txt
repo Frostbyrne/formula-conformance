@@ -1,0 +1,7 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=ISNUMBER(CODE("A"))
+    NPOI:     Boolean FALSE
+    expected: TRUE
+=CODE("A")+1
+    NPOI:     Numeric 66
+    expected: 66

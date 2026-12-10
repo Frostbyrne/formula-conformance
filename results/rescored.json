@@ -8943,6 +8943,905 @@
    "LEGACY.FINV"
   ]
  },
+ "npoi-2.8.1": {
+  "impl": "NPOI 2.8.1 (XSSFWorkbook + XSSFFormulaEvaluator; .NET 10.0.9)",
+  "dialect": "excel",
+  "answered_groups": 2156,
+  "order_excel": {
+   "date": {
+    "PASS": 457,
+    "CONTESTED": 9,
+    "WRONG_ERROR": 6,
+    "ERROR": 28,
+    "DIALECT_DIFF": 1,
+    "WRONG_VALUE": 4,
+    "UNSUPPORTED": 1
+   },
+   "all": {
+    "PASS": 1026,
+    "CONTESTED": 61,
+    "WRONG_ERROR": 93,
+    "ERROR": 924,
+    "DIALECT_DIFF": 1,
+    "WRONG_VALUE": 50,
+    "UNSUPPORTED": 1
+   },
+   "financial": {
+    "PASS": 79,
+    "WRONG_VALUE": 19,
+    "WRONG_ERROR": 6,
+    "CONTESTED": 2,
+    "ERROR": 333
+   },
+   "numeric": {
+    "PASS": 4,
+    "ERROR": 1,
+    "CONTESTED": 1
+   },
+   "text": {
+    "CONTESTED": 31,
+    "PASS": 151,
+    "WRONG_ERROR": 27,
+    "WRONG_VALUE": 12,
+    "ERROR": 27
+   },
+   "rounding": {
+    "PASS": 123,
+    "CONTESTED": 18,
+    "ERROR": 14,
+    "WRONG_VALUE": 7,
+    "WRONG_ERROR": 2
+   },
+   "stats": {
+    "WRONG_ERROR": 52,
+    "PASS": 212,
+    "ERROR": 521,
+    "WRONG_VALUE": 8
+   }
+  },
+  "order_openformula": {
+   "date": {
+    "PASS": 452,
+    "CONTESTED": 15,
+    "WRONG_ERROR": 6,
+    "ERROR": 28,
+    "WRONG_VALUE": 4,
+    "UNSUPPORTED": 1
+   },
+   "all": {
+    "PASS": 1011,
+    "CONTESTED": 80,
+    "WRONG_ERROR": 86,
+    "ERROR": 924,
+    "WRONG_VALUE": 50,
+    "UNSUPPORTED": 1,
+    "DIALECT_DIFF": 4
+   },
+   "financial": {
+    "PASS": 79,
+    "WRONG_VALUE": 19,
+    "WRONG_ERROR": 6,
+    "CONTESTED": 2,
+    "ERROR": 333
+   },
+   "numeric": {
+    "CONTESTED": 2,
+    "ERROR": 1,
+    "PASS": 4
+   },
+   "rounding": {
+    "PASS": 112,
+    "CONTESTED": 25,
+    "ERROR": 14,
+    "WRONG_VALUE": 7,
+    "DIALECT_DIFF": 4,
+    "WRONG_ERROR": 2
+   },
+   "stats": {
+    "WRONG_ERROR": 52,
+    "PASS": 212,
+    "ERROR": 521,
+    "WRONG_VALUE": 8
+   },
+   "text": {
+    "PASS": 152,
+    "CONTESTED": 36,
+    "WRONG_VALUE": 12,
+    "ERROR": 27,
+    "WRONG_ERROR": 20
+   }
+  },
+  "order_own": {
+   "date": {
+    "PASS": 452,
+    "CONTESTED": 15,
+    "WRONG_ERROR": 6,
+    "ERROR": 28,
+    "WRONG_VALUE": 4,
+    "UNSUPPORTED": 1
+   },
+   "all": {
+    "PASS": 1011,
+    "CONTESTED": 80,
+    "WRONG_ERROR": 86,
+    "ERROR": 924,
+    "WRONG_VALUE": 50,
+    "UNSUPPORTED": 1,
+    "DIALECT_DIFF": 4
+   },
+   "financial": {
+    "PASS": 79,
+    "WRONG_VALUE": 19,
+    "WRONG_ERROR": 6,
+    "CONTESTED": 2,
+    "ERROR": 333
+   },
+   "numeric": {
+    "CONTESTED": 2,
+    "ERROR": 1,
+    "PASS": 4
+   },
+   "rounding": {
+    "PASS": 112,
+    "CONTESTED": 25,
+    "ERROR": 14,
+    "WRONG_VALUE": 7,
+    "DIALECT_DIFF": 4,
+    "WRONG_ERROR": 2
+   },
+   "stats": {
+    "WRONG_ERROR": 52,
+    "PASS": 212,
+    "ERROR": 521,
+    "WRONG_VALUE": 8
+   },
+   "text": {
+    "PASS": 152,
+    "CONTESTED": 36,
+    "WRONG_VALUE": 12,
+    "ERROR": 27,
+    "WRONG_ERROR": 20
+   }
+  },
+  "functions": {
+   "*": {
+    "PASS": 1
+   },
+   "+": {
+    "PASS": 2,
+    "ERROR": 1
+   },
+   "/": {
+    "PASS": 1
+   },
+   "ACCRINT": {
+    "ERROR": 9
+   },
+   "ACCRINTM": {
+    "ERROR": 6
+   },
+   "AMORLINC": {
+    "ERROR": 9
+   },
+   "ASC": {
+    "ERROR": 2
+   },
+   "AVEDEV": {
+    "PASS": 1
+   },
+   "AVERAGE": {
+    "PASS": 1
+   },
+   "AVERAGEA": {
+    "ERROR": 2
+   },
+   "AVERAGEIF": {
+    "PASS": 2,
+    "ERROR": 1
+   },
+   "BETADIST": {
+    "ERROR": 11
+   },
+   "BETAINV": {
+    "ERROR": 12
+   },
+   "BINOM.DIST": {
+    "ERROR": 22
+   },
+   "BINOM.DIST.RANGE": {
+    "ERROR": 4
+   },
+   "BINOMDIST": {
+    "ERROR": 24
+   },
+   "CEILING": {
+    "PASS": 17,
+    "CONTESTED": 1,
+    "WRONG_ERROR": 1,
+    "WRONG_VALUE": 1,
+    "ERROR": 2
+   },
+   "CHAR": {
+    "PASS": 6,
+    "CONTESTED": 1
+   },
+   "CHIDIST": {
+    "ERROR": 10
+   },
+   "CHIINV": {
+    "ERROR": 6
+   },
+   "CHISQ.DIST": {
+    "ERROR": 21
+   },
+   "CHISQ.DIST.RT": {
+    "ERROR": 10
+   },
+   "CHISQ.INV": {
+    "ERROR": 7
+   },
+   "CHISQ.INV.RT": {
+    "ERROR": 6
+   },
+   "CHISQDIST": {
+    "ERROR": 6
+   },
+   "CHISQINV": {
+    "ERROR": 11
+   },
+   "CLEAN": {
+    "PASS": 3
+   },
+   "CODE": {
+    "WRONG_VALUE": 7,
+    "PASS": 3
+   },
+   "CONCATENATE": {
+    "PASS": 3
+   },
+   "CONFIDENCE": {
+    "ERROR": 4
+   },
+   "CORREL": {
+    "ERROR": 4
+   },
+   "COUPDAYBS": {
+    "ERROR": 7
+   },
+   "COUPDAYS": {
+    "ERROR": 9
+   },
+   "COUPDAYSNC": {
+    "ERROR": 9
+   },
+   "COUPNCD": {
+    "ERROR": 9
+   },
+   "COUPNUM": {
+    "ERROR": 8
+   },
+   "COUPPCD": {
+    "ERROR": 9
+   },
+   "COVAR": {
+    "ERROR": 3
+   },
+   "CRITBINOM": {
+    "ERROR": 1
+   },
+   "CUMIPMT": {
+    "ERROR": 5
+   },
+   "CUMPRINC": {
+    "ERROR": 5
+   },
+   "DATE": {
+    "PASS": 43,
+    "CONTESTED": 1,
+    "WRONG_VALUE": 1,
+    "WRONG_ERROR": 1,
+    "ERROR": 1
+   },
+   "DATEDIF": {
+    "ERROR": 6
+   },
+   "DATEVALUE": {
+    "PASS": 6,
+    "WRONG_ERROR": 2,
+    "ERROR": 2
+   },
+   "DAY": {
+    "PASS": 2
+   },
+   "DAYS": {
+    "PASS": 1
+   },
+   "DAYS360": {
+    "PASS": 34
+   },
+   "DB": {
+    "ERROR": 7
+   },
+   "DDB": {
+    "ERROR": 3
+   },
+   "DEVSQ": {
+    "PASS": 7
+   },
+   "DISC": {
+    "ERROR": 7
+   },
+   "DOLLAR": {
+    "CONTESTED": 1
+   },
+   "DOLLARDE": {
+    "PASS": 4,
+    "WRONG_VALUE": 1
+   },
+   "DOLLARFR": {
+    "WRONG_VALUE": 2,
+    "PASS": 3
+   },
+   "EDATE": {
+    "PASS": 15,
+    "ERROR": 1,
+    "CONTESTED": 1
+   },
+   "EFFECT": {
+    "ERROR": 5
+   },
+   "EOMONTH": {
+    "PASS": 14
+   },
+   "ERF": {
+    "ERROR": 20
+   },
+   "ERF.PRECISE": {
+    "ERROR": 13
+   },
+   "ERFC": {
+    "ERROR": 9
+   },
+   "ERFC.PRECISE": {
+    "ERROR": 8
+   },
+   "EXACT": {
+    "PASS": 8,
+    "WRONG_VALUE": 1
+   },
+   "EXPONDIST": {
+    "ERROR": 8
+   },
+   "FDIST": {
+    "ERROR": 8
+   },
+   "FIND": {
+    "PASS": 19,
+    "CONTESTED": 2
+   },
+   "FINV": {
+    "ERROR": 5
+   },
+   "FISHER": {
+    "ERROR": 4
+   },
+   "FISHERINV": {
+    "ERROR": 4
+   },
+   "FIXED": {
+    "PASS": 4,
+    "WRONG_VALUE": 3
+   },
+   "FLOOR": {
+    "PASS": 10,
+    "WRONG_VALUE": 3,
+    "CONTESTED": 2,
+    "ERROR": 2,
+    "WRONG_ERROR": 1
+   },
+   "FREQUENCY": {
+    "PASS": 1,
+    "WRONG_VALUE": 1
+   },
+   "FTEST": {
+    "ERROR": 2
+   },
+   "FV": {
+    "PASS": 7,
+    "WRONG_VALUE": 3
+   },
+   "FVSCHEDULE": {
+    "ERROR": 1
+   },
+   "GAMMADIST": {
+    "ERROR": 8
+   },
+   "GAMMAINV": {
+    "ERROR": 5
+   },
+   "GAMMALN": {
+    "ERROR": 19
+   },
+   "GAMMALN.PRECISE": {
+    "ERROR": 15
+   },
+   "GAUSS": {
+    "ERROR": 2
+   },
+   "GEOMEAN": {
+    "ERROR": 7
+   },
+   "GROWTH": {
+    "ERROR": 2
+   },
+   "HARMEAN": {
+    "ERROR": 7
+   },
+   "HOUR": {
+    "PASS": 2,
+    "WRONG_ERROR": 1
+   },
+   "HYPGEOMDIST": {
+    "ERROR": 8
+   },
+   "INT": {
+    "PASS": 10,
+    "WRONG_VALUE": 1
+   },
+   "INTRATE": {
+    "ERROR": 9
+   },
+   "IPMT": {
+    "PASS": 1,
+    "WRONG_ERROR": 1
+   },
+   "IRR": {
+    "PASS": 10,
+    "WRONG_VALUE": 2,
+    "WRONG_ERROR": 2,
+    "CONTESTED": 2
+   },
+   "ISOWEEKNUM": {
+    "ERROR": 13
+   },
+   "ISPMT": {
+    "ERROR": 1
+   },
+   "JIS": {
+    "ERROR": 2
+   },
+   "KURT": {
+    "ERROR": 2
+   },
+   "LARGE": {
+    "PASS": 3
+   },
+   "LEFT": {
+    "CONTESTED": 3,
+    "PASS": 11
+   },
+   "LEGACY.CHIDIST": {
+    "ERROR": 4
+   },
+   "LEGACY.CHIINV": {
+    "ERROR": 11
+   },
+   "LEGACY.CHITEST": {
+    "ERROR": 1
+   },
+   "LEGACY.FDIST": {
+    "ERROR": 4
+   },
+   "LEGACY.FINV": {
+    "ERROR": 5
+   },
+   "LEGACY.TDIST": {
+    "ERROR": 5
+   },
+   "LEN": {
+    "PASS": 6,
+    "CONTESTED": 6
+   },
+   "LOGINV": {
+    "ERROR": 11
+   },
+   "LOGNORMDIST": {
+    "ERROR": 15
+   },
+   "LOWER": {
+    "PASS": 8,
+    "CONTESTED": 3
+   },
+   "MAX": {
+    "PASS": 5
+   },
+   "MAXA": {
+    "PASS": 5,
+    "WRONG_VALUE": 1,
+    "ERROR": 1
+   },
+   "MDURATION": {
+    "ERROR": 7
+   },
+   "MEDIAN": {
+    "PASS": 4
+   },
+   "MID": {
+    "CONTESTED": 4,
+    "PASS": 12
+   },
+   "MIN": {
+    "PASS": 5
+   },
+   "MINA": {
+    "PASS": 3,
+    "WRONG_VALUE": 2,
+    "ERROR": 1
+   },
+   "MINUTE": {
+    "PASS": 3
+   },
+   "MIRR": {
+    "PASS": 1
+   },
+   "MODE": {
+    "PASS": 3
+   },
+   "MONTH": {
+    "PASS": 2
+   },
+   "MROUND": {
+    "PASS": 14,
+    "CONTESTED": 1
+   },
+   "NEGBINOMDIST": {
+    "ERROR": 1
+   },
+   "NETWORKDAYS": {
+    "PASS": 9,
+    "UNSUPPORTED": 1,
+    "WRONG_VALUE": 1,
+    "WRONG_ERROR": 2
+   },
+   "NOMINAL": {
+    "ERROR": 3
+   },
+   "NORM.DIST": {
+    "PASS": 14
+   },
+   "NORM.INV": {
+    "PASS": 4
+   },
+   "NORM.S.DIST": {
+    "WRONG_ERROR": 37
+   },
+   "NORM.S.INV": {
+    "PASS": 32,
+    "WRONG_ERROR": 1
+   },
+   "NORMDIST": {
+    "PASS": 17
+   },
+   "NORMINV": {
+    "PASS": 14
+   },
+   "NORMSDIST": {
+    "WRONG_ERROR": 13,
+    "PASS": 14
+   },
+   "NORMSINV": {
+    "PASS": 25
+   },
+   "NOW": {
+    "PASS": 2
+   },
+   "NPER": {
+    "PASS": 10,
+    "WRONG_ERROR": 1
+   },
+   "NPV": {
+    "PASS": 11
+   },
+   "ODDFPRICE": {
+    "ERROR": 15
+   },
+   "ODDFYIELD": {
+    "ERROR": 15
+   },
+   "ODDLPRICE": {
+    "ERROR": 16
+   },
+   "ODDLYIELD": {
+    "ERROR": 16
+   },
+   "PDURATION": {
+    "ERROR": 5
+   },
+   "PEARSON": {
+    "ERROR": 3
+   },
+   "PERCENTILE": {
+    "PASS": 3
+   },
+   "PERCENTRANK": {
+    "PASS": 3
+   },
+   "PERMUT": {
+    "ERROR": 4
+   },
+   "PERMUTATIONA": {
+    "ERROR": 3
+   },
+   "PHI": {
+    "ERROR": 3
+   },
+   "PMT": {
+    "PASS": 10,
+    "WRONG_VALUE": 3
+   },
+   "POISSON": {
+    "PASS": 4
+   },
+   "PPMT": {
+    "PASS": 4,
+    "WRONG_VALUE": 1,
+    "ERROR": 1
+   },
+   "PRICE": {
+    "ERROR": 14
+   },
+   "PRICEDISC": {
+    "ERROR": 7
+   },
+   "PRICEMAT": {
+    "ERROR": 7
+   },
+   "PROB": {
+    "ERROR": 3
+   },
+   "PROPER": {
+    "PASS": 5
+   },
+   "PV": {
+    "PASS": 10,
+    "WRONG_VALUE": 1
+   },
+   "QUARTILE": {
+    "ERROR": 6
+   },
+   "RANK": {
+    "PASS": 3
+   },
+   "RATE": {
+    "WRONG_VALUE": 6,
+    "PASS": 8,
+    "WRONG_ERROR": 2
+   },
+   "RECEIVED": {
+    "ERROR": 5
+   },
+   "REPLACE": {
+    "PASS": 2
+   },
+   "REPT": {
+    "PASS": 4,
+    "ERROR": 1
+   },
+   "RIGHT": {
+    "CONTESTED": 1,
+    "PASS": 9
+   },
+   "ROUND": {
+    "PASS": 38,
+    "CONTESTED": 2,
+    "ERROR": 4,
+    "WRONG_VALUE": 1
+   },
+   "ROUNDDOWN": {
+    "PASS": 9,
+    "CONTESTED": 5,
+    "ERROR": 3
+   },
+   "ROUNDUP": {
+    "PASS": 12,
+    "CONTESTED": 4,
+    "ERROR": 3
+   },
+   "RRI": {
+    "ERROR": 3
+   },
+   "RSQ": {
+    "ERROR": 2
+   },
+   "SEARCH": {
+    "PASS": 9,
+    "CONTESTED": 1,
+    "WRONG_ERROR": 10
+   },
+   "SECOND": {
+    "PASS": 3
+   },
+   "SKEW": {
+    "ERROR": 3
+   },
+   "SKEWP": {
+    "ERROR": 3
+   },
+   "SLN": {
+    "ERROR": 1
+   },
+   "SLOPE": {
+    "PASS": 2
+   },
+   "SMALL": {
+    "PASS": 3
+   },
+   "STANDARDIZE": {
+    "PASS": 3
+   },
+   "STDEV": {
+    "PASS": 5
+   },
+   "STDEVA": {
+    "ERROR": 4
+   },
+   "STDEVP": {
+    "PASS": 3,
+    "WRONG_ERROR": 1
+   },
+   "STDEVPA": {
+    "ERROR": 3
+   },
+   "STEYX": {
+    "ERROR": 3
+   },
+   "SUBSTITUTE": {
+    "PASS": 15
+   },
+   "SYD": {
+    "ERROR": 1
+   },
+   "T": {
+    "PASS": 3
+   },
+   "T.DIST": {
+    "ERROR": 25
+   },
+   "T.DIST.2T": {
+    "ERROR": 10
+   },
+   "T.DIST.RT": {
+    "ERROR": 10
+   },
+   "T.INV": {
+    "ERROR": 8
+   },
+   "T.INV.2T": {
+    "ERROR": 7
+   },
+   "TBILLEQ": {
+    "ERROR": 9
+   },
+   "TBILLPRICE": {
+    "ERROR": 9
+   },
+   "TBILLYIELD": {
+    "ERROR": 9
+   },
+   "TDIST": {
+    "PASS": 16,
+    "WRONG_VALUE": 4
+   },
+   "TEXT": {
+    "WRONG_ERROR": 14,
+    "CONTESTED": 2
+   },
+   "TIME": {
+    "PASS": 6
+   },
+   "TIMEVALUE": {
+    "ERROR": 3
+   },
+   "TINV": {
+    "ERROR": 11
+   },
+   "TODAY": {
+    "PASS": 2
+   },
+   "TREND": {
+    "ERROR": 2
+   },
+   "TRIM": {
+    "PASS": 1,
+    "WRONG_VALUE": 1
+   },
+   "TRIMMEAN": {
+    "ERROR": 5
+   },
+   "TRUNC": {
+    "PASS": 13,
+    "CONTESTED": 3,
+    "WRONG_VALUE": 1
+   },
+   "TTEST": {
+    "ERROR": 6
+   },
+   "UNICHAR": {
+    "ERROR": 13
+   },
+   "UNICODE": {
+    "ERROR": 9
+   },
+   "UPPER": {
+    "PASS": 8,
+    "CONTESTED": 4
+   },
+   "VALUE": {
+    "CONTESTED": 3,
+    "PASS": 12,
+    "WRONG_ERROR": 3
+   },
+   "VAR": {
+    "PASS": 4
+   },
+   "VARA": {
+    "ERROR": 4
+   },
+   "VARP": {
+    "PASS": 3
+   },
+   "VARPA": {
+    "ERROR": 3
+   },
+   "VDB": {
+    "ERROR": 11
+   },
+   "WEEKDAY": {
+    "PASS": 56,
+    "DIALECT_DIFF": 1
+   },
+   "WEEKNUM": {
+    "PASS": 134,
+    "WRONG_VALUE": 2
+   },
+   "WEIBULL": {
+    "ERROR": 5
+   },
+   "WORKDAY": {
+    "PASS": 3,
+    "ERROR": 2
+   },
+   "XIRR": {
+    "ERROR": 10
+   },
+   "XNPV": {
+    "ERROR": 21
+   },
+   "YEAR": {
+    "PASS": 1
+   },
+   "YEARFRAC": {
+    "CONTESTED": 7,
+    "PASS": 119
+   },
+   "YIELD": {
+    "ERROR": 16
+   },
+   "YIELDDISC": {
+    "ERROR": 7
+   },
+   "YIELDMAT": {
+    "ERROR": 7
+   },
+   "ZTEST": {
+    "ERROR": 5
+   },
+   "literal": {
+    "CONTESTED": 1
+   }
+  },
+  "unsupported_functions": []
+ },
  "poi-6.0.0": {
   "impl": "Apache POI 6.0.0 (XSSFWorkbook + XSSFFormulaEvaluator; Java 26.0.2)",
   "dialect": "excel",

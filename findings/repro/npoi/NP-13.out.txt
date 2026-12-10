@@ -1,0 +1,10 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=NORMSDIST(-1)
+    NPOI:     Error #NUM!
+    expected: 0.158655253931457
+=NORMSDIST(-0.5)
+    NPOI:     Error #NUM!
+    expected: 0.308537538725987
+=NORMSDIST(1)
+    NPOI:     Numeric 0.8413447460685429
+    expected: 0.841344746068543 (positive z works)

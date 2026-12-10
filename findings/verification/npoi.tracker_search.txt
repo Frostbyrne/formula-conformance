@@ -1,0 +1,246 @@
+# Read-only duplicate search on github.com/nissl-lab/npoi (all states), 2026-12-10, for findings/npoi.md
+# Part 1: gh issue list / gh pr list -R nissl-lab/npoi --search '<q> in:title,body' --state all
+== IRR
+1830 OPEN 2026-07-30 net472: strong-named NPOI.Core cannot load unsigned ExcelFinancialFunctions — all financial functions throw FileLoadException
+PR 1808 MERGED 2026-04-16 Integrate ExcelFinancialFunctions as backing engine for NPOI financial formula evaluation
+PR 1540 MERGED 2025-04-10 Some patches from poi
+== TRIM
+1294 CLOSED 2024-03-14 Having Issue while reading a excel file with .xls extension
+379 CLOSED 2020-07-02 System.MissingMethodException in NPOI.OOXML.dll
+481 CLOSED 2020-12-14 Problem with the "I" column
+286 CLOSED 2019-12-17 NPOI操作Word后，Word的格式乱了
+PR 1465 OPEN 2024-12-23 Remove the usage of reflection to be trim and aot friendly
+PR 1838 MERGED 2026-08-04 Implemented multi-range cells in NCellRange
+PR 1137 MERGED 2023-07-28 Remove reflections: Misc and Summary
+== FIXED
+1910 OPEN 2026-10-18 Add XSLF fixed-grid tables and cell text support
+1970 OPEN 2026-12-02 Formula results and General-format text change on .NET 11 (decimal conversions, Math.Round)
+1931 OPEN 2026-10-29 PackagePart.AddRelationship documents InvalidFormatException for relationship-part targets, but throws InvalidOperationException
+1933 CLOSED 2026-10-29 WorkbookEvaluator doc tells callers to use ClearCache(), which does not exist (method is ClearAllCachedResultValues)
+1925 CLOSED 2026-10-29 Dec2Bin class doc says it implements Excel's Bin2Dec() function
+1932 CLOSED 2026-10-29 ZipPackage(Stream, PackageAccess) constructor doc says "Operation not supported", but it is implemented and used by OPCPackage.Open(Stream)
+1928 CLOSED 2026-10-29 TargetMode.Internal and TargetMode.External have each other's descriptions
+1926 CLOSED 2026-10-29 WorkbookFactory.Create(POIFSFileSystem) is documented as creating an HSSFWorkbook, but it can return an XSSFWorkbook
+1922 CLOSED 2026-10-29 OPCPackage.GetPartsByRelationshipType doc says it can return null, but it always returns a list
+1930 CLOSED 2026-10-29 AbortableHSSFListener doc calls it an interface to implement, but it is an abstract class and ProcessRecord is never called
+1923 CLOSED 2026-10-29 HSSFCell.StringCellValue / RichStringCellValue docs say non-string formula cells return "", but they throw
+1920 CLOSED 2026-10-29 PackageRelationshipTypes.CORE_PROPERTIES_ECMA376 uses "officedocument" instead of "officeDocument", so the save check never matches it
+PR 1911 OPEN 2026-10-18 Add XSLF fixed-grid tables and shared cell text support
+PR 1966 OPEN 2026-11-30 Keep shared formulas valid when ShiftRows removes their master cell
+PR 1972 OPEN 2026-12-04 Keep .NET 10 decimal/double conversion and Math.Round results on .NET 11
+PR 1973 MERGED 2026-12-04 POI Bug 66433 - Improve boolean functions and empty cell handling
+PR 1965 MERGED 2026-11-29 POI Bug 66614 - Fix OFFSET function bounds check for EXCEL2007
+PR 1935 MERGED 2026-10-29 Correct ECMA-376 core-properties relationship URI casing
+PR 1843 MERGED 2026-08-13 Fixed CT_Double to serialize zero val attributes.
+PR 1833 MERGED 2026-08-03 Fixed #863: round seconds when no fractional seconds in format.
+== ROUND
+1970 OPEN 2026-12-02 Formula results and General-format text change on .NET 11 (decimal conversions, Math.Round)
+1873 OPEN 2026-09-22 Excel Function Implementation IV
+1893 CLOSED 2026-10-13 AutoSizeColumn produces narrower columns since 2.8.0 (SkiaSharp migration): long text gets clipped
+1898 CLOSED 2026-10-18 Add an initial XSLF architecture for PPTX presentations
+863 CLOSED 2022-06-27 ExcelStyleDateFormatter incorrect Format result
+1457 CLOSED 2024-12-09 Rounding errors are boosted by ROUNDDOWN, VLOOKUP, etc.
+1023 CLOSED 2023-02-24 Excel Function Implementation II
+983 CLOSED 2022-12-20 INT(1.99) doesn't return correct rounded value
+635 CLOSED 2021-09-06 MathX - RoundUp - Bug with double conversion
+PR 1942 OPEN 2026-11-02 Fix MROUND rounding of floating point values (POI bug 66047)
+PR 1972 OPEN 2026-12-04 Keep .NET 10 decimal/double conversion and Math.Round results on .NET 11
+PR 1943 OPEN 2026-11-05 fix: preserve table markup element names
+PR 1955 OPEN 2026-11-24 fix: preserve indexed font colors in cross-workbook sheet copies
+PR 1954 MERGED 2026-11-24 fix: use Excel digit-width rounding for autosized columns
+PR 1944 MERGED 2026-11-05 fix: verify Escher picture data round trips
+PR 1823 OPEN 2026-07-06 Add VML support for OLE embedded objects in XSSF
+PR 1835 OPEN 2026-08-03 Support threaded comments in XSSF
+== ROUNDUP
+1970 OPEN 2026-12-02 Formula results and General-format text change on .NET 11 (decimal conversions, Math.Round)
+635 CLOSED 2021-09-06 MathX - RoundUp - Bug with double conversion
+672 CLOSED 2021-10-15 NPOI 2.5.5 Release Notes (Released)
+PR 1972 OPEN 2026-12-04 Keep .NET 10 decimal/double conversion and Math.Round results on .NET 11
+== TEXT function
+1873 OPEN 2026-09-22 Excel Function Implementation IV
+1231 OPEN 2023-12-03 A built-in way to validate a cell value based on Excel data validation constraints?
+1970 OPEN 2026-12-02 Formula results and General-format text change on .NET 11 (decimal conversions, Math.Round)
+1293 OPEN 2024-03-13 Adding rows of data into existing xlsx file with pivot tables and charts result with unusable file. 
+1927 CLOSED 2026-10-29 FinanceLib.fv doc calls p "future value" and reverses the meaning of t
+1787 CLOSED 2026-04-03 Formula evaluation fails (ErrorCode 15) when using TEXT() function with date
+1748 CLOSED 2026-03-22 XSSFWorkbook XSSFSheet.AutoSizeRow is not working correctly.
+1655 CLOSED 2025-10-30 Bug: REPLACE function fails with empty StringBuilder in Replace.cs
+1177 CLOSED 2023-09-05 TRANSPOSE function with non numeric values not working
+995 CLOSED 2023-01-04 InvalidCastException on using POITextExtractor
+864 CLOSED 2022-06-28 Hyperlink on picture using CT_Hyperlink not working properly
+672 CLOSED 2021-10-15 NPOI 2.5.5 Release Notes (Released)
+PR 1971 MERGED 2026-12-02 POI Bug 67475, 69147 - TEXT function fixes and tests from Apache POI.
+PR 1794 MERGED 2026-04-07 Fix TEXT() formula function: resolve RefEval before StringEval check to prevent ErrorCode 15
+PR 1287 MERGED 2024-03-06 [POI-Bug-67475] Better support for edge cases in TEXT function.
+PR 1333 MERGED 2024-05-04 Revert "[POI-Bug-67475] Better support for edge cases in TEXT function."
+PR 1131 MERGED 2023-07-26 Update Text.cs to handle StringEval in arg0
+PR 404 MERGED 2020-08-24 Fix Bug: Paragraph ReplaceText/SearchText In Several Runs
+== DATEVALUE
+821 CLOSED 2022-04-27 Excel Functions implementation I
+== HOUR
+846 CLOSED 2022-05-31 Issue with opening xlsx files exported by SAS
+1428 CLOSED 2024-10-04 Pay attention, freelancers! Kdot UK company is a scammer.
+1013 CLOSED 2023-02-03 List Box Form control set as multiselect throws opening HSSFWorkbook
+982 CLOSED 2022-12-19 NPOI is not compatible with .net 7
+PR 1708 CLOSED 2026-03-01 Fix ubuntu test failures: ExcelStyleDateFormatter seconds rounding + SixLabors.Fonts resilience
+PR 960 MERGED 2022-11-17 Able to open files with ill-formed datetime, exported by SAS
+== REPT
+PR 43 MERGED 2015-05-21 Added three missed files back to the project
+== COUNTIF
+825 CLOSED 2022-05-01 Countifs fail to evaluate correctly
+156 CLOSED 2018-12-18 .net 4.0 build.bat, found some exception
+273 CLOSED 2019-10-17 NPOI 设置单元格公式当公式为COUNTIFS(F:F,A2,G:G,B2,H:H,C2) 时报错，excel可以设置成功，（返回设置单元格公式索引必须位于该列表的界限内。）
+PR 1461 MERGED 2024-12-14 POI Bug #56822  fix COUNTIFS()
+PR 1115 MERGED 2023-07-09 Countifs fail to evaluate correctly #825
+== TRUNC
+== DATE function
+1787 CLOSED 2026-04-03 Formula evaluation fails (ErrorCode 15) when using TEXT() function with date
+672 CLOSED 2021-10-15 NPOI 2.5.5 Release Notes (Released)
+412 CLOSED 2020-09-08 NPOI fails to read formula's evaluated values during a second read
+PR 1969 MERGED 2026-12-01 POI Bug 69418 - Fix issue when evaluating WORKDAY function that has a cell ref as 2nd param
+== ArgumentOutOfRangeException
+1860 CLOSED 2026-08-24 XSSF: SST streaming parser drops self-closing <si/> entries, shifting all subsequent shared string indices (2.8.0 regression)
+1384 CLOSED 2024-07-08 XSSFTable.CreateColumn return System.ArgumentOutOfRangeException: Index was out of range
+1060 CLOSED 2023-04-12 ArgumentOutOfRangeException when create XSSFWorkbook instance
+988 CLOSED 2022-12-22 XSSFExcelExtractor.Text throws  System.ArgumentOutOfRangeException
+871 CLOSED 2022-07-06 使用WPS创建的.docx文档没办法正常读取
+285 CLOSED 2019-12-13 XSSFWorkbook.SetSheetName() indexes sheets incorrectly
+PR 1497 MERGED 2025-02-25 Fix int overflowing in ExcelGeneralNumberFormat
+== LazyRefEval
+1279 CLOSED 2024-03-04 Formula calculation exception
+PR 857 MERGED 2022-06-17 fix/test27405
+== NETWORKDAYS
+== WEEKNUM
+821 CLOSED 2022-04-27 Excel Functions implementation I
+== un-representable
+
+# Part 2: gh search issues --repo nissl-lab/npoi '<q>' (issues and PRs; 'PR' prefix marks pull requests)
+== NORMSDIST
+== NORM.S.DIST
+== NORMSINV
+== VAR.P
+1023 closed 2023-02-24 Excel Function Implementation II
+821 closed 2022-04-27 Excel Functions implementation I
+== Dotted range
+1273 closed 2024-02-23 SetCellFormula("T.INV(0.99,100)*126+36/2") report error
+== must have exactly 2 dots
+1273 closed 2024-02-23 SetCellFormula("T.INV(0.99,100)*126+36/2") report error
+== CODE function
+== SEARCH wildcard
+== wildcard
+== WEEKNUM
+821 closed 2022-04-27 Excel Functions implementation I
+== NETWORKDAYS
+== holidays
+656 closed 2021-09-21 System.Drawing.Common is deprecated on non-Windows platforms
+== IPMT
+1830 open 2026-07-30 net472: strong-named NPOI.Core cannot load unsigned ExcelFinancialFunctions — all financial functions throw FileLoadException
+1849 closed 2026-08-22 Since ExcelFinancialFunctions is not strong-signed, it cannot be loaded in .NET 4.7.2 framework.
+== STDEVP
+== VARP
+== DOLLARDE
+821 closed 2022-04-27 Excel Functions implementation I
+== VALUE function
+1873 open 2026-09-22 Excel Function Implementation IV
+904 closed 2022-08-08 Quote prefix support for HSSFWorkbook
+== MAXA
+== MINA
+== FREQUENCY
+1023 closed 2023-02-24 Excel Function Implementation II
+821 closed 2022-04-27 Excel Functions implementation I
+1204 closed 2023-11-01 AutoSizeColumn became extremely slow after upgrading from npoi 2.6.0 to 2.6.2
+1099 closed 2023-06-13 Increase Release Frequency
+== PMT
+1830 open 2026-07-30 net472: strong-named NPOI.Core cannot load unsigned ExcelFinancialFunctions — all financial functions throw FileLoadException
+1927 closed 2026-10-29 FinanceLib.fv doc calls p "future value" and reverses the meaning of t
+1849 closed 2026-08-22 Since ExcelFinancialFunctions is not strong-signed, it cannot be loaded in .NET 4.7.2 framework.
+1226 closed 2023-11-27 CalculateRate(double,double,double,double,double,double)@Rate can calculate a wrong rate.
+== TIMEVALUE
+== time string
+863 closed 2022-06-27 ExcelStyleDateFormatter incorrect Format result
+846 closed 2022-05-31 Issue with opening xlsx files exported by SAS
+== IRR
+1830 open 2026-07-30 net472: strong-named NPOI.Core cannot load unsigned ExcelFinancialFunctions — all financial functions throw FileLoadException
+1849 closed 2026-08-22 Since ExcelFinancialFunctions is not strong-signed, it cannot be loaded in .NET 4.7.2 framework.
+== TRIM
+1294 closed 2024-03-14 Having Issue while reading a excel file with .xls extension
+851 closed 2022-06-06 Invalid hyperlink throws exception - Invalid URI: The hostname could not be parsed.
+379 closed 2020-07-02 System.MissingMethodException in NPOI.OOXML.dll
+481 closed 2020-12-14 Problem with the "I" column
+286 closed 2019-12-17 NPOI操作Word后，Word的格式乱了
+380 closed 2020-07-06 System.IndexOutOfRangeException”(位于 NPOI.dll 中)
+== FIXED function
+== ROUND function
+== ROUNDUP
+1970 open 2026-12-02 Formula results and General-format text change on .NET 11 (decimal conversions, Math.Round)
+635 closed 2021-09-06 MathX - RoundUp - Bug with double conversion
+672 closed 2021-10-15 NPOI 2.5.5 Release Notes (Released)
+== TRUNC
+== REPT
+== COUNTIF
+825 closed 2022-05-01 Countifs fail to evaluate correctly
+156 closed 2018-12-18 .net 4.0 build.bat, found some exception
+273 closed 2019-10-17 NPOI 设置单元格公式当公式为COUNTIFS(F:F,A2,G:G,B2,H:H,C2) 时报错，excel可以设置成功，（返回设置单元格公式索引必须位于该列表的界限内。）
+== DATEVALUE
+821 closed 2022-04-27 Excel Functions implementation I
+== DATE function
+== EDATE
+1270 closed 2024-02-21 Italian function 'DATA.MESE' not correctly mapped on EDATE
+== OverflowException
+204 closed 2019-04-18 GetAllPictures()  throws System.OverflowException
+== decimal
+1970 open 2026-12-02 Formula results and General-format text change on .NET 11 (decimal conversions, Math.Round)
+1925 closed 2026-10-29 Dec2Bin class doc says it implements Excel's Bin2Dec() function
+1626 closed 2025-08-20 NumberToTextConverter ignores locale
+1682 closed 2026-02-05 Conditionally show decimal point in cell format "0.##"
+1668 closed 2025-12-18 NPOI does not format simple phone number format correctly
+1023 closed 2023-02-24 Excel Function Implementation II
+1457 closed 2024-12-09 Rounding errors are boosted by ROUNDDOWN, VLOOKUP, etc.
+1055 closed 2023-04-03 Unexpected ROUNDDOWN function Result 
+983 closed 2022-12-20 INT(1.99) doesn't return correct rounded value
+930 closed 2022-09-29 Invalid decimal format in xl\charts\chart1.xml working with Italian Culture
+778 closed 2022-03-15 Getting corrupted files when setting up cell style
+376 closed 2020-06-23 excel with chart is broken if decimal separator is comma in ru-RU culture
+701 closed 2021-11-25 Accounting DataFormat getting corrupted in resulting file
+635 closed 2021-09-06 MathX - RoundUp - Bug with double conversion
+665 closed 2021-10-02 Cell alignment doesn't work when used more than once.
+== SkiaSharp
+1877 open 2026-09-26 NPOI 2.8.1 fails to load due to missing SkiaSharp 3.119.0 assembly
+1836 open 2026-08-03 Dependency on SkiaSharp 3.119.2 massively bloats package size.
+1946 open 2026-11-17 Update ImageSharp to 3.2.0 for .NET 8 in NPOI 2.7.x
+1904 open 2026-10-18 Add XSLF shape container foundation
+1917 closed 2026-10-20 skiasharp,dll locked by w3wp
+1893 closed 2026-10-13 AutoSizeColumn produces narrower columns since 2.8.0 (SkiaSharp migration): long text gets clipped
+1830 open 2026-07-30 net472: strong-named NPOI.Core cannot load unsigned ExcelFinancialFunctions — all financial functions throw FileLoadException
+1848 closed 2026-08-21 Could not load file or assembly SkiaSharp, Version=3.119.0.0
+1822 closed 2026-06-30 DllNotFoundException for libSkiaSharp on older IIS environments (Windows Server 2012 R2) - Request for managed fallback
+1813 closed 2026-04-30 Published file size increase a lot from version 2.7.6 to 2.8.0
+1483 closed 2025-01-28 Unable to use latest version of ImageSharp with NPOI
+1353 closed 2024-05-22 Unable to rotate image manually in DOCX
+1621 closed 2025-08-12 [Word] Incorrect orientation of images taken in vertical orientation on Android devices
+933 closed 2022-10-05 ImageSharp license question
+656 closed 2021-09-21 System.Drawing.Common is deprecated on non-Windows platforms
+== DataFormatter
+1970 open 2026-12-02 Formula results and General-format text change on .NET 11 (decimal conversions, Math.Round)
+863 closed 2022-06-27 ExcelStyleDateFormatter incorrect Format result
+1626 closed 2025-08-20 NumberToTextConverter ignores locale
+1668 closed 2025-12-18 NPOI does not format simple phone number format correctly
+1630 closed 2025-09-02 Problem with font "BNazanin.ttf", System.NullReferenceException
+1057 closed 2023-04-04 References to external workbooks cannot be resolved by XSSFFormulaEvaluator
+1469 closed 2025-01-02 Inconsistent formatting when reading multiple XLS files concurrently
+1088 closed 2023-06-01 CONCAT function is not working.
+988 closed 2022-12-22 XSSFExcelExtractor.Text throws  System.ArgumentOutOfRangeException
+518 closed 2021-02-12 Deeply chained (though not circular) formulas cause stack overflow (no pun intended)
+358 closed 2020-05-18 NullReferenceException: GetLocaleCalendar()
+226 closed 2019-05-30 Cannot correctly read cell text 
+546 closed 2021-05-05 Crash with InvalidCastException when DateTime cell is formatted with invalid format string using FormatRawCellContents()
+463 closed 2020-11-24 ICell.DateCellValue thow System.NullReferenceException when read same .xls file, same column twice (NPOI 2.5.1)
+136 closed 2018-11-11 在HSSFCellStyle.cs用了static 变量导致多线程下报错
+== TEXT function
+1873 open 2026-09-22 Excel Function Implementation IV
+1787 closed 2026-04-03 Formula evaluation fails (ErrorCode 15) when using TEXT() function with date
+== LazyRefEval
+1279 closed 2024-03-04 Formula calculation exception
+== Unexpected arg eval type
+
+# Issues/PRs read in full: 1877, 1848, PR 1856 (SkiaSharp packaging); 1970, PR 1972, PR 1760, 1457, 1055, 983 (decimal arithmetic); 1273 (dotted function names); 1279 (template request); 1873 (POI ports list); 635, 1226 (unrelated rounding/rate)

@@ -1,0 +1,7 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=DATE(1900,3,0)
+    NPOI:     Numeric 59
+    expected: 60
+=DATE(1900,2,29)
+    NPOI:     Numeric 60
+    expected: 60

@@ -1,0 +1,22 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=(1/3)*3
+    NPOI:     Numeric 0.999999999999999
+    expected: 1
+=(1/3)*3-1
+    NPOI:     Numeric -1E-15
+    expected: 0
+=INT((1/3)*3)
+    NPOI:     Numeric 0
+    expected: 1 (OpenFormula case of.rounding.0508)
+=EXACT((1/3)*3,1)
+    NPOI:     Boolean FALSE
+    expected: TRUE (OpenFormula case of.text.0948)
+=(1/3)*3=1
+    NPOI:     Boolean FALSE
+    expected: TRUE
+=A1*3   cells A1=0.3333333333333333
+    NPOI:     Numeric 0.999999999999999
+    expected: 1
+=PRODUCT(1/3,3)
+    NPOI:     Numeric 1
+    expected: 1 (PRODUCT does not go through MultiplyEval)

@@ -1,0 +1,16 @@
+NPOI 2.8.1.0, .NET 10.0.9
+=TEXT(1234.567,"0.00")
+    NPOI:     Error #VALUE!
+    expected: "1234.57" (exact case ex.text.0114)
+=TEXT(1234.567,"#,##0.00")
+    NPOI:     Error #VALUE!
+    expected: "1,234.57" (Microsoft TEXT example)
+=TEXT(0.5,"0%")
+    NPOI:     Error #VALUE!
+    expected: "50%"
+=TEXT(DATE(2024,3,5),"yyyy-mm-dd")
+    NPOI:     Error #VALUE!
+    expected: "2024-03-05"
+=TEXT("abc","0")
+    NPOI:     String "abc"
+    expected: "abc" (text short-circuits before DataFormatter)
