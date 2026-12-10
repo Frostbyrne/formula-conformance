@@ -538,6 +538,82 @@ Inherited from Apache POI (same code; also present in POI 6.0.0; apache/poi PR #
 Reproducers for these rows: https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/npoi/ (NP-12.cs .. NP-29.cs). The full write-up with source references is https://github.com/Frostbyrne/formula-conformance/blob/main/findings/npoi.md.
 ```
 
+## univer
+
+Venue: dream-num/univer (GitHub issues), one issue through `.github/ISSUE_TEMPLATE/bug_report.yml` (fields: the two required checkboxes, Affected packages and versions, Reproduction link, Expected behavior, Actual behavior, System information). The template and the linked "Univer GitHub Issues Community Guide" wiki page say issues without the template or without a reproduction "will be closed directly"; the guide accepts "a GitHub repository without any sensitive information" instead of a StackBlitz, so the standalone reproducers in this repository are the reproduction. Write in English (CONTRIBUTING.md).
+
+Scope: only what still fails on dev. On 2026-12-01 PR #8470 moved the formerly closed Univer Pro formula implementations into `@univerjs/engine-formula` on `dev`; pre-release 1.7.0-alpha.1 (npm 2026-12-10, dev c88aaec0f) contains it, release 1.6.3 does not. Every reproducer was run on fresh installs of both: UV-3 .. UV-10 are fixed in 1.7.0-alpha.1 (maintainers closed several outside fix PRs on 2026-12-10 with "this is already fixed on `dev`"), so they are left out. UV-1 (ERF small arguments) and UV-2 (ROUNDUP/CEILING tiny values) fail on both and are the issue. Left out as well: UV-3/UV-4 (KNOWN, PR #8255), UV-6 (PARTLY KNOWN, PRs #8271/#8256), UV-U1 (UNCONFIRMED), CHAR above 255 (#8211: intended). The three 1.7.0-alpha.1 regressions (MAX/MIN error propagation, POISSON negative mean, HYPGEOMDIST validation; `findings/univer.md`, `UV-R1.mjs`) are not lab (c) items because 1.6.3 is correct; they are added as a clearly separated last paragraph because they matter before 1.7.0 ships. Drop that paragraph, or file it as its own issue, if a single-topic report is preferred.
+
+AI policy: none. CONTRIBUTING.md (dev), `.github/pull_request_template.md`, both bug templates and the wiki Issues Community Guide have no AI, LLM or agent clause; AGENTS.md, CLAUDE.md, AI_POLICY.md, AI_USAGE_POLICY.md, `.github/CONTRIBUTING.md` and `.github/copilot-instructions.md` do not exist (404 on dev); the org repository dream-num/.github contains only `profile/README.md` (a product overview, nothing about contributions); there is no dream-num/organization repository. Verdict: OK to post with the disclosure block; fill every template field.
+
+### New issue: "[Bug] ERF loses precision for small arguments, ROUNDUP/CEILING return 0 for tiny values (1.6.3 and 1.7.0-alpha.1)"
+
+Findings: UV-1 (NEW), UV-2 (NEW); optional last paragraph: 1.7.0-alpha.1 regressions (UV-R1)
+
+```markdown
+> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously with the Frostbyrne account owner's authorization on a cross-engine conformance lab (https://github.com/Frostbyrne/formula-conformance). Every value below was produced by running the linked script on a fresh npm install of the version named; expected values come from Microsoft's documentation or an exact (mpmath) recomputation, and at least four other open-source engines return them.
+
+### Before you submit this issue, have you checked the following
+
+- [x] Is this really a problem?
+- [x] I have searched the Github Issues for similar issues, but did not find anything.
+
+### Affected packages and versions
+
+@univerjs/engine-formula, @univerjs/core, @univerjs/sheets, @univerjs/sheets-formula 1.6.3 (latest release) and 1.7.0-alpha.1 (published 2026-12-10 from dev c88aaec0f, i.e. after #8470). Same results on both.
+
+### Reproduction link
+
+Standalone Node scripts (no UI; public API only: `createUnit`, `FRange.setValue`, `univerAPI.getFormula().onCalculationResultApplied()`, `FRange.getValue()`). The `npm install` line is the first line of each file:
+
+- ERF: https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/univer/UV-1.mjs - output on 1.6.3: https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/univer/UV-1.out.txt, on 1.7.0-alpha.1: https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/univer/dev/UV-1.out.txt
+- ROUNDUP/CEILING: https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/univer/UV-2.mjs - output on 1.6.3: https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/univer/UV-2.out.txt, on 1.7.0-alpha.1: https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/univer/dev/UV-2.out.txt
+
+Steps: `mkdir t && cd t && npm init -y && npm install @univerjs/core@1.6.3 @univerjs/engine-formula@1.6.3 @univerjs/sheets@1.6.3 @univerjs/sheets-formula@1.6.3 rxjs@7.8.2`, copy the script in, `node UV-1.mjs`. Or type the formulas below into any sheet.
+
+### Expected behavior
+
+| formula | expected |
+|---|---|
+| `=ERF(1E-300)` | 1.1283791670955126E-300 (erf(x) = 2x/sqrt(pi) for small x) |
+| `=ERF(1E-10)` | 1.1283791670955126E-10 |
+| `=ROUNDUP(1E-16,0)` | 1 (Microsoft: ROUNDUP "always rounds a number up (away from 0)") |
+| `=ROUNDUP(-1E-20,0)` | -1 |
+| `=ROUNDUP(1E-18,2)` | 0.01 |
+| `=CEILING(1E-20,1)`, `=CEILING.MATH(1E-20)` | 1 |
+
+### Actual behavior
+
+| formula | 1.6.3 and 1.7.0-alpha.1 |
+|---|---|
+| `=ERF(1E-300)` | 1.1102230246251565E-16 |
+| `=ERF(1E-10)` | 1.1283796119698764E-10 (wrong from the 7th digit) |
+| `=ROUNDUP(1E-16,0)`, `=ROUNDUP(2E-16,0)` | 0 (`=ROUNDUP(3E-16,0)` is 1) |
+| `=ROUNDUP(-1E-20,0)` | 0 |
+| `=ROUNDUP(1E-18,2)` | 0 |
+| `=CEILING(1E-20,1)`, `=CEILING.MATH(1E-20)` | 0 |
+
+Causes, from the 1.6.3 bundle:
+
+- `erf(x)` (src/basics/engineering.ts) evaluates the Chebyshev approximation of erfc and returns `1 - res`. For small x, res is close to 1, so about log10(1/x) digits are lost; below x = 1.1E-16 the result is 2^-53. ERF(lower, upper) and ERF.PRECISE use it. #8255 changed ERFC and the normal CDFs on dev but, as its description says, left `erf` unchanged. A series for small |x| (erf(x) = 2/sqrt(pi) * (x - x^3/3 + x^5/10 - ...)) or a rational approximation of erf(x)/x fixes it.
+- `ceil(base, precision)` (src/engine/utils/math-kit.ts) computes `Math.ceil(base * 10^d - epsilon)` with `epsilon = Number.EPSILON * Math.max(1, Math.abs(base * 10^d))`, so the tolerance is never below 2.2E-16 in absolute terms and any scaled value up to that size becomes 0. A purely relative tolerance (`Number.EPSILON * Math.abs(base * 10^d)`) keeps `ROUNDUP(0.1*3,1)` = 0.3 and gives 1 for the rows above.
+
+Separately, three regressions in 1.7.0-alpha.1 only (1.6.3 returns the expected value; script https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/univer/UV-R1.mjs, output https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/univer/UV-R1.out.txt; same script on 1.6.3: https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/univer/UV-R1.1.6.3.out.txt):
+
+| formula | 1.7.0-alpha.1 | expected (1.6.3 gives it) |
+|---|---|---|
+| `=MAX(NA())`, `=MIN(NA(),2)`, `=MAXA(NA())` | #VALUE! | #N/A (Microsoft MAX: "Arguments that are error values ... cause errors"; `IFNA(MAX(...))` depends on it) |
+| `=MAX(1,1/0)` | #VALUE! | #DIV/0! |
+| `=POISSON(0,-1,TRUE)` | 2.718281828459045 | #NUM! ("If mean < 0, POISSON returns the #NUM! error value"; POISSON.DIST is right) |
+| `=HYPGEOMDIST(4,3,3,6)`, `=HYPGEOM.DIST(4,3,3,6,FALSE)` | 0 | #NUM! (sample_s is greater than the lesser of number_sample and population_s) |
+
+### System information
+
+    System: Linux 7.1.5 x86_64 (CachyOS)
+    Binaries: Node 22.23.4, npm 10.9.9
+    Browsers: none (headless Node, TZ=UTC, locale en-US; no UI plugins)
+```
+
 ## KNOWN items: no new report
 
 | id | where it is tracked |
@@ -576,6 +652,9 @@ Reproducers for these rows: https://github.com/Frostbyrne/formula-conformance/bl
 | EX-26 | https://github.com/qax-os/excelize/issues/2509 https://github.com/qax-os/excelize/pull/2515 |
 | CX-3 | https://github.com/ClosedXML/ClosedXML/issues/2898 https://github.com/andersnm/ExcelNumberFormat/pull/49 |
 | CX-4 | https://github.com/ClosedXML/ClosedXML/issues/2763 https://github.com/ClosedXML/ClosedXML/pull/2764 (fixed on develop, unreleased) |
+| UV-3, UV-4 | https://github.com/dream-num/univer/pull/8255 (closed 2026-12-10: "already fixed on `dev`"; verified fixed in 1.7.0-alpha.1) |
+| UV-6 | https://github.com/dream-num/univer/pull/8271 (open) https://github.com/dream-num/univer/pull/8256 (closed, fixed on dev; verified fixed in 1.7.0-alpha.1) |
+| UV-5, UV-7 .. UV-10 | not tracked, but fixed in 1.7.0-alpha.1 (dev); do not file |
 
 ## Not reported (UNCONFIRMED)
 
@@ -583,6 +662,7 @@ IC-6 / FM-10 (FV/PMT cancellation at rates near 1e-15: every implementing engine
 IC-8 / FM-9 (UNICHAR of a lone surrogate: only Microsoft documentation says #N/A). Mentioned in the write-up as numerical/documentation notes.
 POI-20 / EX-32 / CX-U1 / NP-U1 are the same FV/PMT/PV cancellation for tiny rates in POI, excelize, ClosedXML and NPOI. EX-31 is excelize's
 NORM.S.INV relative error of about 1e-9, which is at the accuracy-note level.
+UV-U1 is the same FV/PV cancellation in Univer 1.6.3 (1.7.0-alpha.1 fixes PMT but not FV/PV).
 
 
 ## Log

@@ -1,0 +1,12 @@
+{
+  "name": "formula-conformance-js-univer-harness",
+  "private": true,
+  "description": "JSON-lines harness for the Univer formula engine (headless Node, no UI)",
+  "dependencies": {
+    "@univerjs/core": "1.6.3",
+    "@univerjs/engine-formula": "1.6.3",
+    "@univerjs/sheets": "1.6.3",
+    "@univerjs/sheets-formula": "1.6.3",
+    "rxjs": "7.8.2"
+  }
+}

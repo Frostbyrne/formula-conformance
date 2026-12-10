@@ -2,12 +2,12 @@
 
 Cross-engine conformance lab for spreadsheet formula evaluation: an oracle of 2,233 expected values
 with three separately-kept bases, a JSON-lines harness protocol, a driver that classifies every
-engine result, and verified reproducers for the defects found in twelve open-source engines.
-LibreOffice is out of scope.  Version 1.2.0 (2026-12-10; 1.1.0 added Apache POI, excelize and ClosedXML; 1.2.0 adds NPOI).  Overview page: `docs/index.md`.
+engine result, and verified reproducers for the defects found in thirteen open-source engines.
+LibreOffice is out of scope.  Version 1.3.0 (2026-12-10; 1.1.0 added Apache POI, excelize and ClosedXML; 1.2.0 added NPOI; 1.3.0 adds Univer).  Overview page: `docs/index.md`.
 
-## Results (v1.2.0)
+## Results (v1.3.0)
 
-Fourteen configurations of twelve engines, each judged against the basis matching its declared dialect
+Fifteen configurations of thirteen engines, each judged against the basis matching its declared dialect
 (PASS / judged; full matrix, per-status and per-family tables in `results/SUMMARY.md`; the same answers
 re-judged under every basis order in `results/rescored.md`):
 
@@ -15,6 +15,7 @@ re-judged under every basis order in `results/rescored.md`):
 |---|---|---|---|---|---|---|---|
 | IronCalc 0.9.1 (Node and Python bindings, identical) | excel | 74% | 81% | 77% | 96% | 83% | **82%** |
 | formulas 1.3.4 | excel | 84% | 64% | 74% | 93% | 75% | **80%** |
+| Univer 1.6.3 (`@univerjs/engine-formula`, headless Node) | excel | 69% | 74% | 76% | 94% | 84% | **78%** |
 | excelize 2.11.1 (Go) | excel | 67% | 64% | 74% | 94% | 73% | **74%** |
 | HyperFormula 3.5.0, smartRounding off | excel | 60% | 43% | 74% | 89% | 75% | **66%** |
 | Formula.js 4.6.1 | excel | 52% | 41% | 80% | 80% | 67% | **60%** |
@@ -29,13 +30,14 @@ re-judged under every basis order in `results/rescored.md`):
 
 Low scores are mostly missing functions (UNSUPPORTED), not wrong answers.  Non-PASS results are split
 in `findings/CLASSIFICATION.md` into (a) unsupported functions, (b) dialect / Excel-compatibility
-choices and contested spec points (never called bugs) and (c) candidate bugs.  174 candidate bugs were
+choices and contested spec points (never called bugs) and (c) candidate bugs.  185 candidate bugs were
 re-verified on fresh installs of each engine's latest release through its public API, checked
 against the exact reference and at least one other engine, and searched for in the engine's tracker
-(read-only): **123 NEW, 10 partly known, 32 KNOWN** (already reported or fixed upstream), 9 left
-UNCONFIRMED (POI 18 NEW, excelize 22 NEW, ClosedXML 10 NEW in v1.1.0; NPOI 26 NEW in v1.2.0, 16 of them inherited from Apache POI).  Per-engine write-ups: `findings/<engine>.md`; one reproducer per bug in
+(read-only): **130 NEW, 11 partly known, 34 KNOWN** (already reported or fixed upstream), 10 left
+UNCONFIRMED (POI 18 NEW, excelize 22 NEW, ClosedXML 10 NEW in v1.1.0; NPOI 26 NEW in v1.2.0, 16 of them inherited from Apache POI;
+Univer 7 NEW in v1.3.0, 5 of them already fixed on its dev branch).  Per-engine write-ups: `findings/<engine>.md`; one reproducer per bug in
 `findings/repro/<engine>/`; filing plan with AI-policy check and filing log in `OUTREACH.md` (seven v1.0 issues filed; the v1.1.0 POI,
-excelize and ClosedXML reports are drafts only; the v1.2.0 NPOI report is a draft).
+excelize and ClosedXML reports are drafts only; the v1.2.0 NPOI report is a draft; the v1.3.0 Univer report is a draft).
 
 Highlights: HyperFormula's `INT(-8.9)` is -8; IronCalc's `STDEV(1E9+1,1E9+2,1E9+3)` is 0 (fixed on main,
 unreleased); Formula.js's `T.DIST(x,df,TRUE)` is #NUM! and its legacy NORMSDIST/CHIDIST return
@@ -47,7 +49,10 @@ only on master (last release 2021).  New in v1.1.0: POI's `NORMSDIST(-1)` is #NU
 is -9.22E+18; ClosedXML's `TEXT(3000000,"#,##0.00")` is #VALUE! and `=1E+308*10` throws instead of
 returning #NUM!.  New in v1.2.0: NPOI computes `+`, `-` and `/` through System.Decimal, so `=1E+29+1` throws
 OverflowException and `INT((1/3)*3)` is 0; its TEXT() is #VALUE! for every number because the 2.8.1 package leaves out
-SkiaSharp.dll; and IRR on Microsoft's own example returns -1.385 instead of -0.4435.  HyperFormula 4.0.0 (2026-12-02) is proprietary and was not run;
+SkiaSharp.dll; and IRR on Microsoft's own example returns -1.385 instead of -0.4435.  New in v1.3.0: Univer 1.6.3 stores
+`BINOM.DIST(500,1030,0.5,FALSE)` as the number Infinity (ISNUMBER TRUE, IFERROR does not catch it), returns 0 for `DATE(1899,12,31)`
+and 1.1E-16 for `ERF(1E-300)`; its 1.7.0-alpha.1 pre-release (the newly open-sourced unified engine) fixes most findings but
+turns `MAX(NA())` into #VALUE!.  HyperFormula 4.0.0 (2026-12-02) is proprietary and was not run;
 its shipped code was read to tell which 3.5.0 defects it fixes.
 
 ### Fixed upstream
@@ -76,12 +81,13 @@ harness/js/             HyperFormula, Formula.js, fast-formula-parser, SocialCal
 harness/py-rust/        formulas, pycel, xlcalculator, IronCalc (Python binding)
 harness/java-poi/       Apache POI (Java);  harness/go-excelize/  excelize (Go);  harness/dotnet-closedxml/  ClosedXML (.NET)
 harness/dotnet-npoi/    NPOI (.NET)
+harness/js-univer/      Univer (Node, headless; reuses harness/js/common.js)
 results/                <impl>.jsonl (all rows, run with --all), <impl>.summary.json, SUMMARY.md,
                         rescored.md/.json (every basis order), outliers.json (cross-engine agreement),
                         crosscheck.md / crosscheck.json
 findings/               CLASSIFICATION.md, <engine>.md, bugs.json (bug registry), repro/<engine>/<bug>.*,
                         verification/ (latest-release runs, second-engine table, tracker search + triage;
-                        added_engines.json = hand-triaged registry for POI / excelize / ClosedXML / NPOI, whose
+                        added_engines.json = hand-triaged registry for POI / excelize / ClosedXML / NPOI / Univer, whose
                         <engine>.md files are hand-written)
 scripts/                analyze.py, outliers.py, second_engine.py, tracker_search.py, tracker_hits.py,
                         make_findings.py, make_outreach.py, finalize_summary.py
@@ -102,21 +108,22 @@ oracle/build_all.sh                                   # regenerate all cases (+ 
 ```sh
 harness/js/build.sh; harness/py-rust/build.sh                        # engines (pinned; ~640 MB, deletable)
 harness/java-poi/build.sh; harness/go-excelize/build.sh; harness/dotnet-closedxml/build.sh; harness/dotnet-npoi/build.sh   # JDK 17+, Go, .NET 10 SDK
+harness/js-univer/build.sh                                           # Univer (~120 MB node_modules, deletable)
 nice -n 19 .venv/bin/python -I driver/run.py --impls 'harness/js/impls.json' --all
 nice -n 19 .venv/bin/python -I driver/run.py --impls 'harness/py-rust/impls.json' --all
-nice -n 19 .venv/bin/python -I driver/run.py --only poi-6.0.0 excelize-2.11.1 closedxml-0.105.1 npoi-2.8.1 --all
+nice -n 19 .venv/bin/python -I driver/run.py --only poi-6.0.0 excelize-2.11.1 closedxml-0.105.1 npoi-2.8.1 univer-1.6.3 --all
 .venv/bin/python -I scripts/analyze.py && .venv/bin/python -I scripts/outliers.py
 # bug re-verification (fresh installs of the latest releases in a scratch dir):
 MODDIR=<dir with node_modules> node findings/repro/verify_js.js <hyperformula|formulajs|ffp|socialcalc|ironcalc> --all --out findings/verification/<e>.latest.json
 <venv>/bin/python -I findings/repro/verify_py.py <formulas|pycel|xlcalculator> --all --out findings/verification/<e>.latest.json
 .venv/bin/python -I scripts/second_engine.py && .venv/bin/python -I scripts/make_findings.py
 .venv/bin/python -I scripts/make_outreach.py && .venv/bin/python -I scripts/finalize_summary.py
-# POI / excelize / ClosedXML / NPOI reproducers are standalone programs with the install and run lines at the top:
+# POI / excelize / ClosedXML / NPOI / Univer reproducers are standalone programs with the install and run lines at the top:
 #   findings/repro/poi/POI-n.java (fetch.sh), findings/repro/excelize/EX-n.go, findings/repro/closedxml/CX-n.cs,
-#   findings/repro/npoi/NP-n.cs
+#   findings/repro/npoi/NP-n.cs, findings/repro/univer/UV-n.mjs
 ```
 
-Engine time for all fourteen configurations: about 2 minutes (SocialCalc 44 s, pycel 22 s, the rest under 16 s each;
+Engine time for all fifteen configurations: about 3 minutes (Univer 50 s, SocialCalc 44 s, pycel 22 s, the rest under 16 s each;
 POI, excelize, ClosedXML and NPOI take 1-7 s each).
 
 ## Bases

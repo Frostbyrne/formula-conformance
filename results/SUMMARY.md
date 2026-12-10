@@ -19,6 +19,7 @@ CONTESTED cases are counted in the denominator but never as PASS). See driver/ru
 | excelize-2.11.1 (excelize v2.11.1 (Go 1.26.5-X:nodwarf5, CalcCellValue RawCellValue)) | excel | 532/793 | 282/439 | 121/164 | 475/506 | 182/248 | 2/6 | 1594/2156 |
 | closedxml-0.105.1 (ClosedXML 0.105.1) | excel | 163/793 | 48/439 | 122/164 | 471/506 | 185/248 | 2/6 | 991/2156 |
 | npoi-2.8.1 (NPOI 2.8.1 (XSSFWorkbook + XSSFFormulaEvaluator; .NET 10.0.9)) | excel | 212/793 | 79/439 | 123/164 | 457/506 | 151/248 | 4/6 | 1026/2156 |
+| univer-1.6.3 (Univer 1.6.3 (@univerjs/core 1.6.3, engine-formula + sheets + sheets-formula, headless Node, locale en-US)) | excel | 550/793 | 327/439 | 125/164 | 475/506 | 209/248 | 3/6 | 1689/2156 |
 
 ## Status totals
 
@@ -38,6 +39,7 @@ CONTESTED cases are counted in the denominator but never as PASS). See driver/ru
 | excelize-2.11.1 | 1594 | 245 | 159 | 23 | 2 | 72 | 61 | 0 | 0 |
 | closedxml-0.105.1 | 991 | 32 | 20 | 995 | 3 | 66 | 49 | 0 | 0 |
 | npoi-2.8.1 | 1026 | 50 | 93 | 1 | 1 | 61 | 924 | 0 | 0 |
+| univer-1.6.3 | 1689 | 251 | 93 | 46 | 2 | 75 | 0 | 0 | 0 |
 
 ## Engine x family x status
 
@@ -251,6 +253,21 @@ Top non-PASS functions: NORM.S.DIST WRONG_ERROR x37; T.DIST ERROR x25; BINOMDIST
 
 Contested cases matched: decimal: 9; exact: 13; nfc: 1; no-feb29-365: 1; no-feb29-365,openformula: 2; none: 18; openformula: 5; simple-case-mapping: 6; utf16: 6
 
+### univer-1.6.3
+
+| family | PASS | WRONG_VALUE | WRONG_ERROR | UNSUPPORTED | DIALECT_DIFF | CONTESTED | ERROR | CRASH | TIMEOUT |
+|---|---|---|---|---|---|---|---|---|---|
+| stats | 550 | 137 | 60 | 44 | 1 | 1 | 0 | 0 | 0 |
+| financial | 327 | 94 | 12 | 0 | 0 | 6 | 0 | 0 | 0 |
+| rounding | 125 | 5 | 12 | 0 | 0 | 22 | 0 | 0 | 0 |
+| date | 475 | 13 | 6 | 0 | 0 | 12 | 0 | 0 | 0 |
+| text | 209 | 1 | 3 | 2 | 0 | 33 | 0 | 0 | 0 |
+| numeric | 3 | 1 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+
+Top non-PASS functions: NORM.S.INV WRONG_VALUE x13; ODDFPRICE WRONG_VALUE x13; TDIST WRONG_VALUE x12; ODDFYIELD WRONG_VALUE x12; LOGNORMDIST WRONG_ERROR x12; LEGACY.CHIINV UNSUPPORTED x11; CHISQINV UNSUPPORTED x11; LOGINV WRONG_ERROR x11; T.DIST WRONG_VALUE x10; NORMSINV WRONG_VALUE x9; ODDLPRICE WRONG_VALUE x9; VDB WRONG_VALUE x9
+
+Contested cases matched: decimal: 15; exact: 21; excel-documented: 1; none: 23; openformula: 2; utf16: 13
+
 ## Judged under every basis order
 
 The same answers re-judged under each dialect's basis order (`scripts/analyze.py`; `results/rescored.json`).
@@ -272,6 +289,7 @@ The same answers re-judged under each dialect's basis order (`scripts/analyze.py
 | poi-6.0.0 | excel | 266/793 (34%) | 80/439 (18%) | 126/164 (77%) | 456/506 (90%) | 169/248 (68%) | 5/6 (83%) | 1102/2156 (51%) |
 | pycel-1.0b30 | excel | 98/793 (12%) | 48/439 (11%) | 115/164 (70%) | 208/506 (41%) | 114/248 (46%) | 1/6 (17%) | 584/2156 (27%) |
 | socialcalc-3.2.0 | own | 106/793 (13%) | 135/439 (31%) | 117/164 (71%) | 391/506 (77%) | 145/248 (58%) | 3/6 (50%) | 897/2156 (42%) |
+| univer-1.6.3 | excel | 550/793 (69%) | 327/439 (74%) | 125/164 (76%) | 475/506 (94%) | 209/248 (84%) | 3/6 (50%) | 1689/2156 (78%) |
 | xlcalculator-0.5.0 | excel | 63/793 (8%) | 98/439 (22%) | 117/164 (71%) | 249/506 (49%) | 88/248 (35%) | 2/6 (33%) | 617/2156 (29%) |
 
 ### Judged with the 'openformula' basis order (openformula > exact > excel-documented)
@@ -291,6 +309,7 @@ The same answers re-judged under each dialect's basis order (`scripts/analyze.py
 | poi-6.0.0 | excel | 266/793 (34%) | 80/439 (18%) | 115/164 (70%) | 451/506 (89%) | 170/247 (69%) | 4/7 (57%) | 1086/2156 (50%) |
 | pycel-1.0b30 | excel | 98/793 (12%) | 49/439 (11%) | 108/164 (66%) | 202/506 (40%) | 116/247 (47%) | 3/7 (43%) | 576/2156 (27%) |
 | socialcalc-3.2.0 | own | 106/793 (13%) | 135/439 (31%) | 109/164 (66%) | 390/506 (77%) | 147/247 (60%) | 4/7 (57%) | 891/2156 (41%) |
+| univer-1.6.3 | excel | 551/793 (69%) | 327/439 (74%) | 114/164 (70%) | 469/506 (93%) | 203/247 (82%) | 4/7 (57%) | 1668/2156 (77%) |
 | xlcalculator-0.5.0 | excel | 63/793 (8%) | 98/439 (22%) | 110/164 (67%) | 247/506 (49%) | 89/247 (36%) | 2/7 (29%) | 609/2156 (28%) |
 
 ### Judged with the 'own' basis order (exact > openformula > excel-documented)
@@ -310,6 +329,7 @@ The same answers re-judged under each dialect's basis order (`scripts/analyze.py
 | poi-6.0.0 | excel | 266/793 (34%) | 80/439 (18%) | 115/164 (70%) | 451/506 (89%) | 170/247 (69%) | 4/7 (57%) | 1086/2156 (50%) |
 | pycel-1.0b30 | excel | 98/793 (12%) | 49/439 (11%) | 108/164 (66%) | 202/506 (40%) | 116/247 (47%) | 3/7 (43%) | 576/2156 (27%) |
 | socialcalc-3.2.0 | own | 106/793 (13%) | 135/439 (31%) | 109/164 (66%) | 390/506 (77%) | 147/247 (60%) | 4/7 (57%) | 891/2156 (41%) |
+| univer-1.6.3 | excel | 550/793 (69%) | 327/439 (74%) | 114/164 (70%) | 469/506 (93%) | 203/247 (82%) | 4/7 (57%) | 1667/2156 (77%) |
 | xlcalculator-0.5.0 | excel | 63/793 (8%) | 98/439 (22%) | 110/164 (67%) | 247/506 (49%) | 89/247 (36%) | 2/7 (29%) | 609/2156 (28%) |
 
 ## Verified candidate bugs per engine (findings/CLASSIFICATION.md)
@@ -328,3 +348,4 @@ The same answers re-judged under each dialect's basis order (`scripts/analyze.py
 | excelize | 22 | 4 | 4 | 2 |
 | closedxml | 10 | 0 | 2 | 1 |
 | npoi | 26 | 3 | 0 | 1 |
+| univer | 7 | 1 | 2 | 1 |

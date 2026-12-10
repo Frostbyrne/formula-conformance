@@ -1,0 +1,28 @@
+Univer @univerjs/engine-formula 1.7.0-alpha.1, @univerjs/core 1.7.0-alpha.1, Node v22.23.4
+=BINOM.DIST(500,1030,0.5,FALSE)
+    Univer:   0.016063236982868895 (number)
+    expected: 0.016063236982868872 (ex.stats.0329)
+=BINOM.DIST(500,1030,0.5,TRUE)
+    Univer:   0.18310560889995905 (number)
+    expected: 0.1831056088999592 (ex.stats.0331)
+=BINOMDIST(500,1030,0.5,FALSE)
+    Univer:   0.016063236982868895 (number)
+    expected: 0.016063236982868872 (ex.stats.0330)
+=ISNUMBER(BINOM.DIST(500,1030,0.5,FALSE))
+    Univer:   TRUE (boolean)
+    expected: TRUE (with a finite value)
+=IFERROR(BINOM.DIST(500,1030,0.5,FALSE),-1)
+    Univer:   0.016063236982868895 (number)
+    expected: 0.016063236982868872
+=BINOM.DIST.RANGE(1030,0.5,500)
+    Univer:   0.016063236982868895 (number)
+    expected: 0.016063236982868872
+=NEGBINOM.DIST(500,600,0.5,FALSE)
+    Univer:   0.00013896665109996417 (number)
+    expected: 0.00013896665109996532
+=POISSON.DIST(200,180,FALSE)
+    Univer:   0.009651740527381379 (number)
+    expected: 0.0096517405273813987
+=BINOM.DIST(500,1000,0.5,FALSE)
+    Univer:   0.025225018178360804 (number)
+    expected: 0.025225018178360802 (n = 1000: correct)

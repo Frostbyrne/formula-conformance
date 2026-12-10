@@ -1,0 +1,13 @@
+Univer @univerjs/engine-formula 1.6.3, @univerjs/core 1.6.3, Node v22.23.4
+=TBILLPRICE(DATE(1995,12,31),DATE(1996,12,31),5%)
+    Univer:   #NUM! (error)
+    expected: 94.91666666666667 (maturity is not more than one year after settlement; of.financial.0420)
+=TBILLYIELD(DATE(1995,12,31),DATE(1996,12,31),94.92)
+    Univer:   #NUM! (error)
+    expected: 0.052641396033242825 (of.financial.0429)
+=ISERROR(TBILLEQ(DATE(1995,12,31),DATE(1996,12,31),5%))
+    Univer:   TRUE (boolean)
+    expected: FALSE (a number)
+=TBILLPRICE(DATE(1995,12,31),DATE(1997,1,1),5%)
+    Univer:   #NUM! (error)
+    expected: #NUM! (more than one year: correct)

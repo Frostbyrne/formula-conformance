@@ -1,6 +1,6 @@
 # formula-conformance
 
-**Spreadsheet formula engine conformance, v1.2.0 (2026-12-10).**  How closely do open-source
+**Spreadsheet formula engine conformance, v1.3.0 (2026-12-10).**  How closely do open-source
 spreadsheet engines reproduce spreadsheet semantics, and where they differ, is it a missing function,
 a deliberate dialect choice, a contested point of the specification, or a bug?
 
@@ -12,10 +12,11 @@ a deliberate dialect choice, a contested point of the specification, or a bug?
   with mpmath / fractions on the binary64 inputs (1,119), and Microsoft-documented behaviour (82,
   one URL per row).  100 cases are flagged **contested** (spec errata, binary-vs-decimal rounding,
   code points vs UTF-16 units, full vs simple case mapping, dates before 1904 ...).
-* **Fourteen configurations of twelve engines**, latest releases: IronCalc 0.9.1 (Node and Python bindings),
+* **Fifteen configurations of thirteen engines**, latest releases: IronCalc 0.9.1 (Node and Python bindings),
   formulas 1.3.4, HyperFormula 3.5.0 (default and full-precision), Formula.js 4.6.1,
   fast-formula-parser 1.0.19, SocialCalc 3.2.0, xlcalculator 0.5.0, pycel 1.0b30, (new in v1.1.0)
-  Apache POI 6.0.0 (Java), excelize 2.11.1 (Go) and ClosedXML 0.105.1 (.NET), and (new in v1.2.0) NPOI 2.8.1 (.NET port of POI).
+  Apache POI 6.0.0 (Java), excelize 2.11.1 (Go) and ClosedXML 0.105.1 (.NET), (new in v1.2.0) NPOI 2.8.1 (.NET port of POI),
+  and (new in v1.3.0) Univer 1.6.3 (`@univerjs/engine-formula`, run headless in Node).
 * Each engine is judged against the basis matching the dialect it claims, and the same answers are
   re-judged under every other basis order.
 
@@ -25,6 +26,7 @@ a deliberate dialect choice, a contested point of the specification, or a bug?
 |---|---|---|---|---|---|---|
 | IronCalc 0.9.1 | 74% | 81% | 77% | 96% | 83% | 82% |
 | formulas 1.3.4 | 84% | 64% | 74% | 93% | 75% | 80% |
+| Univer 1.6.3 | 69% | 74% | 76% | 94% | 84% | 78% |
 | excelize 2.11.1 | 67% | 64% | 74% | 94% | 73% | 74% |
 | HyperFormula 3.5.0 (full precision) | 60% | 43% | 74% | 89% | 75% | 66% |
 | Formula.js 4.6.1 | 52% | 41% | 80% | 80% | 67% | 60% |
@@ -40,19 +42,19 @@ Full tables: [`results/SUMMARY.md`](../results/SUMMARY.md).  Low scores are most
 
 ## Bugs
 
-174 candidate bugs survived triage; each was re-run on a fresh install of the latest release through the
+185 candidate bugs survived triage; each was re-run on a fresh install of the latest release through the
 engine's public API, compared with the exact reference and with at least one other engine, and looked up
-in the engine's issue tracker: **123 new, 10 partly known, 32 already known or fixed upstream, 9 unconfirmed**
+in the engine's issue tracker: **130 new, 11 partly known, 34 already known or fixed upstream, 10 unconfirmed**
 (v1.1.0 added POI: 18 new, 1 known, 1 unconfirmed; excelize: 22 new, 4 partly known, 4 known, 2 unconfirmed;
 ClosedXML: 10 new, 2 known, 1 unconfirmed; v1.2.0 added NPOI: 26 new (16 inherited from Apache POI), 3 partly known,
-1 unconfirmed).
+1 unconfirmed; v1.3.0 added Univer: 7 new (5 already fixed on its dev branch), 1 partly known, 2 known, 1 unconfirmed).
 See [`findings/CLASSIFICATION.md`](../findings/CLASSIFICATION.md) and the per-engine pages
 ([IronCalc](../findings/ironcalc.md), [HyperFormula](../findings/hyperformula.md),
 [Formula.js](../findings/formulajs.md), [fast-formula-parser](../findings/ffp.md),
 [formulas](../findings/formulas.md), [pycel](../findings/pycel.md),
 [xlcalculator](../findings/xlcalculator.md), [SocialCalc](../findings/socialcalc.md),
 [Apache POI](../findings/poi.md), [excelize](../findings/excelize.md), [ClosedXML](../findings/closedxml.md),
-[NPOI](../findings/npoi.md)).
+[NPOI](../findings/npoi.md), [Univer](../findings/univer.md)).
 
 A few examples:
 
@@ -70,6 +72,8 @@ A few examples:
 | excelize 2.11.1 | `=CHIINV(0.01,1)` | 5 | 6.63489660102121 |
 | ClosedXML 0.105.1 | `=TEXT(3000000,"#,##0.00")` | #VALUE! | "3,000,000.00" |
 | NPOI 2.8.1 | `=1E+29+1` | throws OverflowException | 1E+29 |
+| Univer 1.6.3 | `=BINOM.DIST(500,1030,0.5,FALSE)` | Infinity, stored as a number | 0.0160632 |
+| Univer 1.6.3 and 1.7.0-alpha.1 | `=ERF(1E-300)` | 1.1E-16 | 1.13E-300 |
 
 ## What is not a bug here
 
@@ -81,6 +85,6 @@ contested cases are reported separately and never counted as defects.
 ## Status and reuse
 
 Seven issues for the v1.0 engines have been filed upstream (log at the end of [`OUTREACH.md`](../OUTREACH.md));
-the v1.1.0 reports for POI, excelize and ClosedXML and the v1.2.0 NPOI report are drafted there with venues and each
+the v1.1.0 reports for POI, excelize and ClosedXML, the v1.2.0 NPOI report and the v1.3.0 Univer report are drafted there with venues and each
 project's AI-contribution policy (filing status in the log).  MIT licence.  Cite via [`CITATION.cff`](../CITATION.cff)
 (James Byrne; Claude (Anthropic, claude-opus-5-5), autonomous agent).

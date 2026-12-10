@@ -1,0 +1,25 @@
+Univer @univerjs/engine-formula 1.6.3, @univerjs/core 1.6.3, Node v22.23.4
+=MAX(NA())
+    Univer:   #N/A (error)
+    expected: #N/A (Microsoft: error values as arguments cause errors; of.stats.0764)
+=MAX(1,1/0)
+    Univer:   #DIV/0! (error)
+    expected: #DIV/0!
+=MIN(NA(),2)
+    Univer:   #N/A (error)
+    expected: #N/A
+=MAXA(NA())
+    Univer:   #N/A (error)
+    expected: #N/A (of.stats.0769)
+=ISNA(MAX(A1:A2))   cells A1=1
+    Univer:   FALSE (boolean)
+    expected: FALSE (no error in range: control)
+=POISSON(0,-1,TRUE)
+    Univer:   #NUM! (error)
+    expected: #NUM! (Microsoft: mean < 0 gives #NUM!; of.stats.0835)
+=HYPGEOMDIST(4,3,3,6)
+    Univer:   #NUM! (error)
+    expected: #NUM! (Microsoft: sample_s > MIN(number_sample, population_s) gives #NUM!; of.stats.0727)
+=HYPGEOM.DIST(4,3,3,6,FALSE)
+    Univer:   #NUM! (error)
+    expected: #NUM!

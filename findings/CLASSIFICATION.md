@@ -1,6 +1,6 @@
 # Classification of non-PASS results
 
-Fourteen configurations of twelve engines were run on all 2,233 cases (`results/SUMMARY.md`).  Every non-PASS result falls in one
+Fifteen configurations of thirteen engines were run on all 2,233 cases (`results/SUMMARY.md`).  Every non-PASS result falls in one
 of three classes.  Only class (c) items that survived verification are called bugs.
 
 * **(a) Unsupported** - the engine returns #NAME? (function missing).  Listed per engine in `findings/<engine>.md`.
@@ -15,7 +15,7 @@ of three classes.  Only class (c) items that survived verification are called bu
 
 ## (c) Verified candidate bugs
 
-Status counts: KNOWN 32, NEW 123, PARTLY KNOWN 10, UNCONFIRMED 9.  UNCONFIRMED items failed the second-engine test and are not reported upstream.
+Status counts: KNOWN 34, NEW 130, PARTLY KNOWN 11, UNCONFIRMED 10.  UNCONFIRMED items failed the second-engine test and are not reported upstream.
 
 | id | engine | status | severity | summary | second engine(s) with expected value |
 |---|---|---|---|---|---|
@@ -193,6 +193,17 @@ Status counts: KNOWN 32, NEW 123, PARTLY KNOWN 10, UNCONFIRMED 9.  UNCONFIRMED i
 | NP-28 | npoi | NEW | low | Inherited from Apache POI (POI-17): MAXA/MINA ignore text in references (MinaMaxa does not treat strings as zero, unlike AVERAGEA) | closedxml, formulajs, hyperformula (MAXA/MINA single cell); closedxml, formulas, hyperformula, ironcalc (MINA range) |
 | NP-29 | npoi | NEW | medium | Inherited from Apache POI (POI-18): FREQUENCY gives wrong counts when bins_array is not sorted ascending (Arrays.binarySearch on unsorted bins; source comment "can bins be not sorted?") | excelize, ironcalc |
 | NP-U1 | npoi | UNCONFIRMED | medium | Inherited from Apache POI (POI-20): PMT/FV/PV lose accuracy for tiny non-zero rates (PMT(1E-15,360,100000) = -250.2, true -277.78) | none (same class as IC-6/FM-10: every engine returns the cancelled value) |
+| UV-1 | univer | NEW | medium | ERF/ERF.PRECISE lose relative accuracy for small arguments: ERF(1E-300) = 1.1E-16, ERF(1E-10) = 1.12837961E-10 (true 1.12837917E-10); erf is computed as 1 - (Chebyshev erfc approximation). Still present in 1.7.0-alpha.1 (dev) | excelize, formulas, ironcalc, pycel (ex.stats.0373, ex.stats.0375) |
+| UV-2 | univer | NEW | low | ROUNDUP, CEILING and CEILING.MATH return 0 for tiny non-zero values (absolute Number.EPSILON tolerance in math ceil()): ROUNDUP(1E-16,0) = 0, ROUNDUP(-1E-20,0) = 0, CEILING(1E-20,1) = 0 (Excel: 1, -1, 1). Still present in 1.7.0-alpha.1 (dev) | closedxml, excelize, ffp, formulajs, formulas, hyperformula, ironcalc, npoi, poi, pycel, xlcalculator (ex.rounding.0043) |
+| UV-3 | univer | KNOWN [8255](https://github.com/dream-num/univer/pull/8255) | medium | NORM.S.DIST/NORMSDIST/NORM.DIST lower tail and ERFC/ERFC.PRECISE upper tail computed through 1 - erf: 0 for z <= -8.3 (NORM.S.DIST(-10,TRUE) = 0, ERFC(10) = 0), 1.8% off at z = -8 (fixed on dev / 1.7.0-alpha.1) | formulas (normal tail); excelize, formulas, pycel (ERFC) |
+| UV-4 | univer | KNOWN [8255](https://github.com/dream-num/univer/pull/8255) | medium | NORM.S.INV/NORMSINV/NORM.INV/NORMINV inaccurate in the tails (crude start + 2 Newton steps on the cancelled erfc): NORM.S.INV(1E-20) = -9.1469 (true -9.2623), NORM.S.INV(1-1E-12) relative error 4E-7 (fixed on dev / 1.7.0-alpha.1) | formulas, ironcalc, npoi (ex.stats.0075); also poi (ex.stats.0116) |
+| UV-5 | univer | NEW | medium | CHISQ.DIST.RT/CHIDIST (and CHISQ.TEST) computed as 1 - CHISQ.DIST: right-tail probabilities below 1.1E-16 become 0 (CHISQ.DIST.RT(100,3) = 0, true 1.55E-21), 6E-4 relative error at 7.8E-15 (fixed on dev / 1.7.0-alpha.1) | formulas, ironcalc (ex.stats.0255); excelize, formulas, ironcalc (ex.stats.0263) |
+| UV-6 | univer | PARTLY KNOWN [8271](https://github.com/dream-num/univer/pull/8271) [8256](https://github.com/dream-num/univer/pull/8256) | high | BINOM.DIST/BINOMDIST/BINOM.DIST.RANGE/NEGBINOM.DIST overflow in COMBIN for n around 1030 and return Infinity as a number (ISNUMBER TRUE, not caught by IFERROR); POISSON.DIST(200,180,FALSE) returns NaN (fixed on dev / 1.7.0-alpha.1) | formulas, ironcalc (ex.stats.0329); ffp, formulajs, formulas, hyperformula, ironcalc (ex.stats.0331) |
+| UV-7 | univer | NEW | medium | YEARFRAC basis 1 divides by the average year length even for periods of at most one year that cross a year boundary (YEARFRAC(DATE(2023,12,31),DATE(2024,1,1),1) = 1/365.5; Excel 1/365) (fixed on dev / 1.7.0-alpha.1) | excelize, ffp, formulajs, hyperformula, ironcalc, npoi, poi, pycel, xlcalculator (ex.date.0292) |
+| UV-8 | univer | NEW | medium | DATE does not add 1900 to the year 1899 (`yearValue < 1899` instead of `<= 1899`): DATE(1899,12,31) = 0, DATE(1899,1,1) = #NUM! (Microsoft: 693962 and 693598) (fixed on dev / 1.7.0-alpha.1) | closedxml, ffp, formulas, hyperformula, ironcalc, npoi, poi, pycel, xlcalculator (xl.date.0014) |
+| UV-9 | univer | NEW | low | DOLLARDE rounds its result to 10^(ceil(log2(fraction))+1) places: DOLLARDE(1.1,3) = 1.333 instead of 1 1/3 (fixed on dev / 1.7.0-alpha.1) | excelize, formulas, hyperformula, ironcalc, npoi, poi (of.financial.0237) |
+| UV-10 | univer | NEW | low | TBILLPRICE/TBILLYIELD/TBILLEQ return #NUM! for a bill of exactly one year when that year has 366 days (limit is the settlement year's length, not settlement + 1 year) (fixed on dev / 1.7.0-alpha.1) | formulas, hyperformula, ironcalc (of.financial.0420, of.financial.0429) |
+| UV-U1 | univer | UNCONFIRMED | medium | FV/PV (and PMT in 1.6.3) lose accuracy for tiny non-zero rates (cancellation in (1+r)^n - 1): FV(1E-15,360,-100) = 39968.03 (true 36000.00); PMT fixed on dev, FV/PV not | none (same class as IC-6/FM-10: every engine returns the cancelled value) |
 
 ## (b) Rows where the exact basis and Excel legitimately differ (judged DIALECT or excluded, not bugs)
 
@@ -227,4 +238,6 @@ Status counts: KNOWN 32, NEW 123, PARTLY KNOWN 10, UNCONFIRMED 9.  UNCONFIRMED i
 * Found while triaging POI, excelize and ClosedXML (v1.1.0): the OpenFormula VARA/VARPA expected values match no engine;
   PERMUT(2,2) = 4, NOMINAL(1%,2) and a GAMMADIST density (0.000296) look wrong; the ASC("アイウ") spec example disagrees with
   every engine that implements ASC; 23 OpenFormula rows that give #NAME? use a space before '(' or '.' as the array separator.
+* Found while triaging Univer (v1.3.0): `BINOM.DIST.RANGE(8,0.2,3,7)` expects 0.20307698 (exact sum 0.20307968, transposed digits) and
+  `GAMMADIST(9,4,3,FALSE())` expects 0.390661 (density 0.0746806); every engine that implements them returns the exact values.
 

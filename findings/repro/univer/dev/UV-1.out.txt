@@ -1,0 +1,19 @@
+Univer @univerjs/engine-formula 1.7.0-alpha.1, @univerjs/core 1.7.0-alpha.1, Node v22.23.4
+=ERF(1E-300)
+    Univer:   1.1102230246251565e-16 (number)
+    expected: 1.1283791670955126E-300 (2/sqrt(pi)*x; exact case ex.stats.0373)
+=ERF.PRECISE(1E-300)
+    Univer:   1.1102230246251565e-16 (number)
+    expected: 1.1283791670955126E-300
+=ERF(1E-10)
+    Univer:   1.1283796119698764e-10 (number)
+    expected: 1.1283791670955126E-10 (ex.stats.0375)
+=ERF(0,1E-10)
+    Univer:   1.1283796119698764e-10 (number)
+    expected: 1.1283791670955126E-10
+=ERF(1E-6)
+    Univer:   0.0000011283791672145327 (number)
+    expected: 1.1283791670951364E-6
+=ERF(0.5)
+    Univer:   0.5204998778130465 (number)
+    expected: 0.5204998778130465 (normal range: correct)

@@ -1,0 +1,25 @@
+Univer @univerjs/engine-formula 1.6.3, @univerjs/core 1.6.3, Node v22.23.4
+=ROUNDUP(1E-300,0)
+    Univer:   0 (number)
+    expected: 1 (exact case ex.rounding.0043; Microsoft: ROUNDUP rounds away from 0)
+=ROUNDUP(1E-16,0)
+    Univer:   0 (number)
+    expected: 1
+=ROUNDUP(2E-16,0)
+    Univer:   0 (number)
+    expected: 1
+=ROUNDUP(3E-16,0)
+    Univer:   1 (number)
+    expected: 1
+=ROUNDUP(-1E-20,0)
+    Univer:   0 (number)
+    expected: -1
+=ROUNDUP(1E-18,2)
+    Univer:   0 (number)
+    expected: 0.01
+=CEILING(1E-20,1)
+    Univer:   0 (number)
+    expected: 1
+=CEILING.MATH(1E-20)
+    Univer:   0 (number)
+    expected: 1

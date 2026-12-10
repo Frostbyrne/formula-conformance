@@ -1,0 +1,10 @@
+Univer @univerjs/engine-formula 1.7.0-alpha.1, @univerjs/core 1.7.0-alpha.1, Node v22.23.4
+=PMT(1E-15,360,100000)
+    Univer:   -277.7777777778279 (number)
+    expected: -277.7777777778279 (ex.financial.0027)
+=FV(1E-15,360,-100)
+    Univer:   39968.028886505635 (number)
+    expected: 36000.00000000646 (ex.financial.0028)
+=PV(1E-9,360,-1000,0,0)
+    Univer:   359999.96213695896 (number)
+    expected: 359999.93502000783 (ex.financial.0006)

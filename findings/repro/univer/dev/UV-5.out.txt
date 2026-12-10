@@ -1,0 +1,13 @@
+Univer @univerjs/engine-formula 1.7.0-alpha.1, @univerjs/core 1.7.0-alpha.1, Node v22.23.4
+=CHISQ.DIST.RT(100,3)
+    Univer:   1.5541594313896083e-21 (number)
+    expected: 1.5541594313896049E-21 (ex.stats.0255)
+=CHIDIST(100,3)
+    Univer:   1.5541594313896083e-21 (number)
+    expected: 1.5541594313896049E-21 (ex.stats.0256)
+=CHISQ.DIST.RT(250,100)
+    Univer:   7.766936403539359e-15 (number)
+    expected: 7.7669364035391771E-15 (ex.stats.0263)
+=CHISQ.TEST({100,0;0,100},{50,50;50,50})
+    Univer:   2.08848758376255e-45 (number)
+    expected: 2.0884875837625448E-45 (= CHISQ.DIST.RT(200,1))

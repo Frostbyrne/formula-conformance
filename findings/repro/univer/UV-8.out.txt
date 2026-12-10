@@ -1,0 +1,13 @@
+Univer @univerjs/engine-formula 1.6.3, @univerjs/core 1.6.3, Node v22.23.4
+=DATE(1899,12,31)
+    Univer:   0 (number)
+    expected: 693962 = DATE(3799,12,31) (Microsoft: years 0-1899 are added to 1900; xl.date.0014)
+=DATE(1899,1,1)
+    Univer:   #NUM! (error)
+    expected: 693598 = DATE(3799,1,1)
+=DATE(1898,1,1)
+    Univer:   693233 (number)
+    expected: 693233 = DATE(3798,1,1) (correct)
+=YEAR(DATE(1899,6,15))
+    Univer:   #NUM! (error)
+    expected: 3799

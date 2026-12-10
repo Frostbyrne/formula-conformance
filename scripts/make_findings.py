@@ -204,12 +204,12 @@ for eng, E in ENG.items():
     open(os.path.join(FD, "%s.md" % eng), "w").write("\n".join(L) + "\n")
 
 # ------------------------------------------------------------------ CLASSIFICATION.md
-# Engines added in v1.1.0 (POI, excelize, ClosedXML) and v1.2.0 (NPOI) were triaged by hand: their findings/<engine>.md files are hand-written
+# Engines added in v1.1.0 (POI, excelize, ClosedXML), v1.2.0 (NPOI) and v1.3.0 (Univer) were triaged by hand: their findings/<engine>.md files are hand-written
 # and their (c) rows come from findings/verification/added_engines.json (id, engine, status, severity, title, second, links).
 added = json.load(open(os.path.join(FD, "verification", "added_engines.json")))
 cnt = collections.Counter(t["status"] for t in triage.values()) + collections.Counter(b["status"] for b in added)
 L = ["# Classification of non-PASS results", "",
-     "Fourteen configurations of twelve engines were run on all 2,233 cases (`results/SUMMARY.md`).  Every non-PASS result falls in one",
+     "Fifteen configurations of thirteen engines were run on all 2,233 cases (`results/SUMMARY.md`).  Every non-PASS result falls in one",
      "of three classes.  Only class (c) items that survived verification are called bugs.", "",
      "* **(a) Unsupported** - the engine returns #NAME? (function missing).  Listed per engine in `findings/<engine>.md`.",
      "  CHISQDIST, CHISQINV and LEGACY.* are OpenFormula-only names and are expected to be missing in Excel-dialect engines.",
@@ -257,6 +257,8 @@ L += ["", "## (b) Rows where the exact basis and Excel legitimately differ (judg
       "* `MROUND(-2.5,-1)` is already contested between bases; `MROUND(2.5,1)` = 3 in both and was kept as a bug (FM-1).",
       "* Found while triaging POI, excelize and ClosedXML (v1.1.0): the OpenFormula VARA/VARPA expected values match no engine;",
       "  PERMUT(2,2) = 4, NOMINAL(1%,2) and a GAMMADIST density (0.000296) look wrong; the ASC(\"\u30a2\u30a4\u30a6\") spec example disagrees with",
-      "  every engine that implements ASC; 23 OpenFormula rows that give #NAME? use a space before '(' or '.' as the array separator.", ""]
+      "  every engine that implements ASC; 23 OpenFormula rows that give #NAME? use a space before '(' or '.' as the array separator.",
+      "* Found while triaging Univer (v1.3.0): `BINOM.DIST.RANGE(8,0.2,3,7)` expects 0.20307698 (exact sum 0.20307968, transposed digits) and",
+      "  `GAMMADIST(9,4,3,FALSE())` expects 0.390661 (density 0.0746806); every engine that implements them returns the exact values.", ""]
 open(os.path.join(FD, "CLASSIFICATION.md"), "w").write("\n".join(L) + "\n")
 print("wrote", len(ENG), "engine files and CLASSIFICATION.md;", cnt)

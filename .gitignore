@@ -35,3 +35,5 @@ harness/dotnet-npoi/bin/
 harness/dotnet-npoi/.repro-nuget/
 harness/dotnet-npoi/.repro-home/
 harness/dotnet-npoi/.repro-artifacts/
+# univer harness: pre-release install used only to re-check findings (main.js --root .dev-check)
+harness/js-univer/.dev-check/
