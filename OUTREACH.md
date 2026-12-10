@@ -380,5 +380,5 @@ IC-8 / FM-9 (UNICHAR of a lone surrogate: only Microsoft documentation says #N/A
 | 2026-12-10 | dgorissen/pycel | filed: https://github.com/dgorissen/pycel/issues/198 |
 | 2026-12-10 | bradbase/xlcalculator | filed: https://github.com/bradbase/xlcalculator/issues/87 |
 | 2026-12-10 | audreyt/socialcalc | filed (SC items merged into one issue): https://github.com/audreyt/socialcalc/issues/4 |
-| 2026-12-10 | HyperFormula | not filed: bug template requires a live demo link (human step) |
+| 2026-12-10 | HyperFormula | not filed. Monitor: the tracker already has 6 issues for these findings, so fold anything new into comments. HF-9 (EFFECT(0,n) returns 0, not #NUM!) and the FIND/ROUND part of HF-4 could not be re-verified on the latest release: 4.0.0 (2026) is proprietary, and the `gpl-v3` key now returns #LIC!. Matrix stays on 3.5.0, the last GPL release. No comment posted. |
 | — | LibreOffice | skipped: tracker bans AI-written reports |
