@@ -368,3 +368,17 @@ Reproducers: https://github.com/Frostbyrne/formula-conformance/tree/main/finding
 IC-6 / FM-10 (FV/PMT cancellation at rates near 1e-15: every implementing engine agrees with each other, Excel very probably too) and
 IC-8 / FM-9 (UNICHAR of a lone surrogate: only Microsoft documentation says #N/A). Mentioned in the write-up as numerical/documentation notes.
 
+
+## Log
+
+| Date | Venue | Status |
+|---|---|---|
+| 2026-12-10 | ironcalc/IronCalc | filed (consolidated, disclosed): https://github.com/ironcalc/IronCalc/issues/1911 |
+| 2026-12-10 | formulajs/formulajs | filed: https://github.com/formulajs/formulajs/issues/285 |
+| 2026-12-10 | LesterLyu/fast-formula-parser | filed: https://github.com/LesterLyu/fast-formula-parser/issues/74 |
+| 2026-12-10 | vinci1it2000/formulas | filed: https://github.com/vinci1it2000/formulas/issues/192 |
+| 2026-12-10 | dgorissen/pycel | filed: https://github.com/dgorissen/pycel/issues/198 |
+| 2026-12-10 | bradbase/xlcalculator | filed: https://github.com/bradbase/xlcalculator/issues/87 |
+| 2026-12-10 | audreyt/socialcalc | filed (SC items merged into one issue): https://github.com/audreyt/socialcalc/issues/4 |
+| 2026-12-10 | HyperFormula | not filed: bug template requires a live demo link (human step) |
+| — | LibreOffice | skipped: tracker bans AI-written reports |
