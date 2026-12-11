@@ -1,0 +1,437 @@
+# Read-only duplicate search on github.com/EPPlusSoftware/EPPlus (all states), 2026-12-10, for findings/epplus.md
+# gh issue list -R EPPlusSoftware/EPPlus --search '<q> in:title,body' --state all  (issues)  and  gh pr list ... (lines prefixed PR)
+== TDIST
+PR 1509 MERGED 2024-06-28 Added TDist function
+PR 938 MERGED 2023-07-04 Feature/tdist
+== FDIST
+== T.INV
+PR 945 MERGED 2023-07-06 Added function T.INV.2T.
+PR 943 MERGED 2023-07-06 Feature/tinv
+== TINV
+PR 943 MERGED 2023-07-06 Feature/tinv
+PR 945 MERGED 2023-07-06 Added function T.INV.2T.
+== T.DIST
+PR 1509 MERGED 2024-06-28 Added TDist function
+PR 938 MERGED 2023-07-04 Feature/tdist
+PR 939 MERGED 2023-07-05 Feature/tdist2t
+== INT function
+2439 CLOSED 2026-07-24 XLOOKUP, VLOOKUP, and MATCH fail with #N/A if lookup range starts before worksheet dimension (FromRow / FromCol)
+1829 CLOSED 2025-01-29 Worksheet Enumerator does not behave as expected
+1855 CLOSED 2025-02-10 Iterating and deleting rows and columns
+1638 CLOSED 2024-10-18 After adding rows to ExcelTable, the filled column formula loses the properties of the array formula
+1095 CLOSED 2023-10-09 Column SetVisibleOutlineLevel and CollapseChildren methods don't work properly
+776 CLOSED 2022-12-30 Date in German format cannot be parsed
+530 CLOSED 2021-11-11 Unnecessary Yielding of the Time (performance)
+394 CLOSED 2021-05-14 ErrorBars for X and Y axis
+55 CLOSED 2020-03-09 Validation Formula invalid address format error in v5.0.3
+97 CLOSED 2020-04-27 Feature Request: Full reset of cached calculated values
+PR 2280 MERGED 2026-02-10 Performance improvements SUMIFS, AVERAGEIFS, COUNTIFS
+== INT(
+== array constant
+2572 CLOSED 2026-10-12 Missing namespace prefix in worksheet XML and leaking calc attributes
+2218 CLOSED 2025-12-10 NullReferenceException when calculating named array constants containing error literals
+2224 CLOSED 2025-12-12 defined name error cases
+597 CLOSED 2022-02-15 Numeric operation on array inside function behaves incorrectly
+== array literal
+2287 OPEN 2026-02-16 Documentation and Implementation of Chart Literals needs improvement
+2218 CLOSED 2025-12-10 NullReferenceException when calculating named array constants containing error literals
+2224 CLOSED 2025-12-12 defined name error cases
+== Infinity
+== #NUM!
+2431 CLOSED 2026-07-10 InvalidOperationException loading iconSet with formula cfvo from extLst
+857 CLOSED 2023-04-24 Getting error while loading column by num in EPPLUS
+2210 CLOSED 2025-12-08 Multiple formula evaluation discrepancies compared to Excel
+2054 CLOSED 2025-07-16 Conditional Formattings write numbers according to thread culture, breaking the Excel
+1989 CLOSED 2025-05-06 Conditional formatting saved with culture of thread
+1821 CLOSED 2025-01-23 Have utility methods to iterate over Excel tables
+1755 CLOSED 2024-12-10 Approximate VLOOKUP with mixed search value data types
+1544 CLOSED 2024-07-30 MINIFS should return 0 for invalid criteria
+1448 CLOSED 2024-05-14 Unopenable file with conditionalformatting iconset
+1095 CLOSED 2023-10-09 Column SetVisibleOutlineLevel and CollapseChildren methods don't work properly
+1120 CLOSED 2023-10-23 LOOKUP randomly not working
+880 CLOSED 2023-05-17 REPLACE() behavior differs from Excel
+703 CLOSED 2022-08-26 ToDataTable method of ExcelRange with the same start and end rowindex throws an error
+579 CLOSED 2022-01-18 Improve SUBTOTAL handling of hidden cells
+PR 2309 MERGED 2026-03-12 Bug/s1020 weekday num
+PR 2211 MERGED 2025-12-09 Fixes several issues in #2210.
+PR 8 MERGED 2020-02-04 Support Instance_num parameter of SUBSTITUTE function.
+== overflow
+2215 CLOSED 2025-12-09 Fixes for 2210
+1145 CLOSED 2023-11-07 Uninitialized CodeModuleName when Cloning Sheets
+PR 2634 MERGED 2026-12-01 Harden EPPlus.Fonts.OpenType against malformed fonts
+PR 2547 MERGED 2026-09-28 Web font substitution for SVG export
+== COMBIN
+== BINOM.DIST
+== BINOMDIST
+PR 997 MERGED 2023-08-01 Added BINOMDIST function and tests
+== PERMUT
+== DATE function
+2615 CLOSED 2026-11-19 The ExcelRange.Text property and the TEXT function sometimes return an invalid formatted date.
+1375 OPEN 2024-03-25 Configurable implementation of Excel's handling of < 1900 dates
+2340 CLOSED 2026-04-26 SUMIFS does not evaluate date criteria with string literals (e.g. ">=2026-2-1")
+2210 CLOSED 2025-12-08 Multiple formula evaluation discrepancies compared to Excel
+1755 CLOSED 2024-12-10 Approximate VLOOKUP with mixed search value data types
+1410 CLOSED 2024-04-10 Support for the GetPivotData function - PivotTable Calculations
+776 CLOSED 2022-12-30 Date in German format cannot be parsed
+550 CLOSED 2021-12-10 Not a Legal OleAut Date when using EPPLUS dll AutoFitColumns()
+PR 1418 MERGED 2024-04-16 Pivot table calculation and the GetPivotData function support
+== DATE(
+== year 1900
+1375 OPEN 2024-03-25 Configurable implementation of Excel's handling of < 1900 dates
+== EDATE
+== EOMONTH
+== Convert.ToInt32
+681 CLOSED 2022-07-24 Incorrect Calculations
+607 CLOSED 2022-03-01  OutlineLevel create "+" and "-" button on wrong row (the following one)
+== rounding
+2522 OPEN 2026-09-15 DrawingRenderer : Datalabels Rounding Percent
+2043 CLOSED 2025-06-26 ROUND function sometimes rounds numbers incorrectly due to the inaccuracy in the .NET double datatype.
+779 CLOSED 2023-01-02 Missing FullPrecision calculation property d:calcPr/@fullPrecision
+505 CLOSED 2021-09-30 Rounding discrepancy of Decimals in Excel vs. EPPlus
+251 CLOSED 2020-12-05 Add support for 15 significant figures (for Excel compatibility) in rounding functions.
+PR 2559 MERGED 2026-10-01 Fixed rounding error of datetime
+PR 2502 MERGED 2026-09-07 #2498 - Fix GPOS kerning: unwrap extension-wrapped PairPos, sort expanded pair sets, and scale TJ adjustments by units per em
+PR 1695 MERGED 2024-11-19 Feature/rounding
+PR 1542 MERGED 2024-07-30 Add support for Precision As Displayed
+PR 1088 MERGED 2023-10-04 Rounding down e.g. 17.38 resulted 17.37. Now results 17.38
+PR 830 MERGED 2023-03-29 Fix/data validations formula2
+== truncate
+1569 CLOSED 2024-08-20 Dec2Hex, Dec2Oct and Dec2Bin functions rounds values instead of truncating them
+1148 CLOSED 2023-11-08 Chart titles truncated but only when running under Linux
+446 CLOSED 2021-08-05 Issues with LoadFromText and SaveToText with apostrophes.
+505 CLOSED 2021-09-30 Rounding discrepancy of Decimals in Excel vs. EPPlus
+PR 2472 CLOSED 2026-08-18 fix: synchronize ColumnLookup when splitting multi-column ranges (#2471)
+PR 1570 MERGED 2024-08-20 Fixes issue #1569
+PR 1154 MERGED 2023-11-09 #1148 - last character of chart titles were truncated on Linux platforms - v6
+PR 1155 MERGED 2023-11-09 #1148 - last character of chart titles were truncated on Linux platforms - v7
+== CEILING
+2215 CLOSED 2025-12-09 Fixes for 2210
+2210 CLOSED 2025-12-08 Multiple formula evaluation discrepancies compared to Excel
+1022 CLOSED 2023-08-21 Ceiling with Vlookup
+753 CLOSED 2022-12-02 `#NAME?` error with `CEILING.MATH` and `FLOOR.MATH`
+251 CLOSED 2020-12-05 Add support for 15 significant figures (for Excel compatibility) in rounding functions.
+PR 1028 MERGED 2023-08-23 Bug/ceiling floor issue for #1022
+PR 1023 CLOSED 2023-08-21 Added two test cases for issue 1022
+== FLOOR
+2215 CLOSED 2025-12-09 Fixes for 2210
+2133 CLOSED 2025-09-30 NETWORKDAYS.INTL return wrong value when date contains time
+753 CLOSED 2022-12-02 `#NAME?` error with `CEILING.MATH` and `FLOOR.MATH`
+331 CLOSED 2021-03-11 INDEX function should round decimal numbers with floor
+251 CLOSED 2020-12-05 Add support for 15 significant figures (for Excel compatibility) in rounding functions.
+PR 1028 MERGED 2023-08-23 Bug/ceiling floor issue for #1022
+== SEARCH
+2362 OPEN 2026-05-26 Add support for compatibility version 2 in the formula calculation
+1765 OPEN 2024-12-13 Mixed types for VLookup/HLookup
+2383 CLOSED 2026-06-09 VLOOKUP with approximate match returns wrong value
+2288 CLOSED 2026-02-16 Pivot table calculated fields ignored in calculation
+1755 CLOSED 2024-12-10 Approximate VLOOKUP with mixed search value data types
+1752 CLOSED 2024-12-10 Worksheet name from prior address token
+1799 CLOSED 2024-12-31 EPPlus Support for .xls, .xlsb, .xlsm, .xlsx, .xlt, .xltm, and .xltx
+1593 CLOSED 2024-09-12 MATCH function issue
+1353 CLOSED 2024-03-14 excel package view it in the Excel application without saving
+1276 CLOSED 2024-02-01 Calculation Error
+1166 CLOSED 2023-11-17 System.InvalidOperationException: Validation of K5:K2551 failed: Formula2 must be set if operator is 'between' or 'notBetween' 
+907 CLOSED 2023-06-15 EPPlus throws an ArgumentOutOfRangeException when loading a workbook.
+728 CLOSED 2022-10-19 Epplus 6.0.7 sorting cannot be reset or cleared?
+614 CLOSED 2022-03-23 Calculation problem with FIND, SEARCH functions
+525 CLOSED 2021-11-02 COUNTIFS, AVERAGEIFS and SUMIFS fails with single cell ranges
+278 CLOSED 2021-01-17 ExpressionEvaluator cannot handle wildcard as the first character
+302 CLOSED 2021-02-05 Autofilter with merged cells is ugly
+PR 2502 MERGED 2026-09-07 #2498 - Fix GPOS kerning: unwrap extension-wrapped PairPos, sort expanded pair sets, and scale TJ adjustments by units per em
+PR 2430 MERGED 2026-07-08 bug/s1063 SEARCH function Range on third arg
+PR 2384 MERGED 2026-06-09 #2383 - Fixed issue where VLOOKUP and HLOOKUP sometimes returned wrong value on unsorted data.
+PR 2355 MERGED 2026-05-21 Glyph-level fallback by Unicode script
+PR 2306 MERGED 2026-03-04 Feature/memory range dimension
+PR 2195 MERGED 2025-12-01 V lookup binary search issue
+PR 2289 MERGED 2026-02-16 #2288 - Fix calculated field computation in pivot tables
+PR 2037 MERGED 2025-06-17 Several fixes/improvements on Formula calculation
+PR 1023 CLOSED 2023-08-21 Added two test cases for issue 1022
+== wildcard
+470 CLOSED 2021-08-26 ExpressionEvaluator should support equals  operator in combination with wildcards.
+278 CLOSED 2021-01-17 ExpressionEvaluator cannot handle wildcard as the first character
+135 CLOSED 2020-06-25 Wildcards in MATCH function not working
+== SUBSTITUTE
+2511 OPEN 2026-09-10 Support GSUB Multiple Substitution (Type 2) and the ccmp feature
+1993 CLOSED 2025-05-06 The SUBSTITUTE functions first argument does not support arrays
+1102 CLOSED 2023-10-13 IFERROR function does not handle errors in nested functions
+PR 2638 MERGED 2026-12-07 Shape mixed-font text with GSUB per font run, keeping glyph order
+PR 2547 MERGED 2026-09-28 Web font substitution for SVG export
+PR 2640 MERGED 2026-12-09 Add CffTable and embed CFF fonts in PDF as FontFile3 instead of FontFile2
+PR 2512 MERGED 2026-09-10 #2511 - Add GSUB Multiple Substitution (Type 2) and enable ccmp
+PR 2634 MERGED 2026-12-01 Harden EPPlus.Fonts.OpenType against malformed fonts
+PR 2507 MERGED 2026-09-09 Mark positioning, script-aware GPOS/GSUB feature lookup, and ligature feature-tag support (#2503)
+PR 2505 MERGED 2026-09-08 Mark-to-base positioning, script-aware feature lookup
+PR 2496 MERGED 2026-09-03 Serialized font metrics for SVG measurement, with font engine cleanup
+PR 1995 MERGED 2025-05-07 Bug/issue1992 1993
+PR 1104 MERGED 2023-10-16 Bug/i1102
+PR 8 MERGED 2020-02-04 Support Instance_num parameter of SUBSTITUTE function.
+== FIND(
+== VALUE
+2558 OPEN 2026-10-01 EPPlus GetValue<TimeSpan>() returns incorrect value for formatted time cells
+805 OPEN 2023-02-23 Group string values in pivot table fields 
+868 OPEN 2023-05-02 Unable to Retrieve Value from What-If-Analysis Data Table
+2626 OPEN 2026-11-25 HTML export is very slow with conditional formatting on large ranges
+2631 OPEN 2026-11-30 SaveAsPdf throws NullReferenceException in EPPlusToPdfWriter.GetRanges when a worksheet has a single-area print area
+2585 OPEN 2026-10-16 Add functionality to extend an existing data validation rule to newly inserted rows
+2151 OPEN 2025-10-28 Properties on Worksheet.PrinterSettings returns double.NaN
+2515 OPEN 2026-09-11 PDF: Alignment for numeric cells
+2522 OPEN 2026-09-15 DrawingRenderer : Datalabels Rounding Percent
+2285 OPEN 2026-02-12 Extend DataLabels: Add c15:showDataLabelsRange and c15:dlblFieldTable
+639 OPEN 2022-05-06 Cell formatted as a number with a hyperlink still renders as text
+2294 OPEN 2026-02-19 Data Labels refactor
+1311 OPEN 2024-02-20 Disable custom labels in LoadFromCollection
+1613 OPEN 2024-10-02 Investigate eLayoutTarget of ExcelManualLayout
+717 OPEN 2022-09-16 Pivot: Count Distinct
+2287 OPEN 2026-02-16 Documentation and Implementation of Chart Literals needs improvement
+1986 OPEN 2025-05-05 Improve Chart Series "Source"
+1765 OPEN 2024-12-13 Mixed types for VLookup/HLookup
+2606 CLOSED 2026-11-14 LAMBDA with LET reads a same-named parameter from another LAMBDA's call (per-sheet Calculate, and inside one Workbook.Calculate) - 8.7.2
+582 OPEN 2022-01-21 System.ArgumentOutOfRangeException when using ExcelWorksheet.InsertRow
+2591 CLOSED 2026-10-21 Table DeleteRow deletes whole worksheet rows (and breaks named ranges) when the table starts in column A and is past row 16384
+2311 OPEN 2026-03-17 New Excel functions
+2456 OPEN 2026-08-06 Memory leak & deferred GC retention of ExcelWorkbook due to unnecessary finalizers in CellStore<T>, ColumnIndex<T>, PageIndex and ExcelVmlDrawingCollection
+2592 CLOSED 2026-10-21 ExternalLinks.RemoveAt(0) clears formulas that don't use the link
+2445 CLOSED 2026-07-30 Wrong initial values for OutLineSummaryBelow and OutLineSummaryRight
+2498 OPEN 2026-09-04 PDF: kerning written in font units instead of 1/1000 em, and GPOS glyph offsets are dropped
+2600 CLOSED 2026-11-09 Collapsed is not written for rows/columns with OutlineLevel 0 (summary row of a group)
+2393 CLOSED 2026-06-26 Handle null value for App Version
+2486 CLOSED 2026-08-27 AutoFitColumns with AutoFilter allocates insufficient width for dropdown arrow (header text collides with button)
+2490 CLOSED 2026-08-31 Defined name as the first operand of a comparison against a range is read before its target cell is calculated (stale result on the first Calculate())
+PR 2641 OPEN 2026-12-10 Fix/svg chart fixes
+PR 2637 MERGED 2026-12-04 Font performance improvements
+PR 2613 MERGED 2026-11-17 Fix/svg chart fixes
+PR 2599 MERGED 2026-11-09 Ensured bool ignored in FREQUENCY function
+PR 2607 MERGED 2026-11-16 #2606: lexical LET/LAMBDA variable scoping, balanced scope stack
+PR 2447 MERGED 2026-08-03 Changed default value for properties OutLineSummaryRight and OutLineS…
+PR 2634 MERGED 2026-12-01 Harden EPPlus.Fonts.OpenType against malformed fonts
+PR 2489 MERGED 2026-08-31 Fix for #2488 BorderStyle.None now writes correctly
+PR 2384 MERGED 2026-06-09 #2383 - Fixed issue where VLOOKUP and HLOOKUP sometimes returned wrong value on unsorted data.
+PR 2432 MERGED 2026-07-10 #2431 Fix formula cfvo load error in ext icon sets
+PR 2440 MERGED 2026-07-27 Fix XLOOKUP/VLOOKUP/HLOOKUP/MATCH #N/A before dimension
+PR 2388 MERGED 2026-06-17 Fix IndexOutOfRangeException in LoadFromText when text file has more columns than specified DataTypes
+PR 2373 MERGED 2026-06-03 Feature/regexfunctions
+PR 2387 CLOSED 2026-06-16 Fix column width distortion in AutoFit with active AutoFilter
+PR 2378 MERGED 2026-06-04 Fix exception when updating drawing hyperlinks and fix ignored tooltips
+== NETWORKDAYS
+2133 CLOSED 2025-09-30 NETWORKDAYS.INTL return wrong value when date contains time
+PR 2134 MERGED 2025-09-30 Fixed bug in function NETWORKDAYS.INTL #2133
+== WEEKNUM
+== WORKDAY
+== DATEDIF
+2215 CLOSED 2025-12-09 Fixes for 2210
+2210 CLOSED 2025-12-08 Multiple formula evaluation discrepancies compared to Excel
+== UNICHAR
+PR 2190 MERGED 2025-11-28 Unichar and text bug
+PR 40 MERGED 2020-02-24 Feature/text functions
+== UNICODE
+2509 OPEN 2026-09-09 Consult cmap format 14 (Unicode Variation Sequences) during shaping and subsetting
+2362 OPEN 2026-05-26 Add support for compatibility version 2 in the formula calculation
+2622 CLOSED 2026-11-20 VBA - V3 signature is invalidly created
+2010 CLOSED 2025-05-19 String issues in formula calculations
+1175 CLOSED 2023-11-22 External URI's in Hyperlinks containing Unicode characters are not decoded correctly on load in some cases.
+656 CLOSED 2022-05-24 XLSX internal xml files start with a byte order mark
+PR 2642 OPEN 2026-12-10 Resolve localized CJK font names written by Excel
+PR 2510 MERGED 2026-09-09 #2509 - Consult cmap format 14 (UVS) in shaping and subsetting
+PR 2355 MERGED 2026-05-21 Glyph-level fallback by Unicode script
+PR 2023 MERGED 2025-06-04 Bug/issue2021 2022
+PR 2011 MERGED 2025-05-19 #2010 - String issues in formula calculations
+PR 1217 MERGED 2023-12-18 Bug/s569 chinese chars
+PR 285 MERGED 2021-01-22 Fix:  Unable to translate Unicode character \\\\uDC22 at index 1011 t…
+PR 40 MERGED 2020-02-24 Feature/text functions
+PR 56 MERGED 2020-03-12 Fix incorrect escaping of U+000F
+== FISHER
+PR 608 MERGED 2022-03-03 Epplus 6
+== TRIMMEAN
+PR 977 MERGED 2023-07-19 Feature/trimmean
+PR 974 MERGED 2023-07-18 Feature/trimmean
+== VARA
+== VARPA
+== CHITEST
+PR 1510 MERGED 2024-07-01 Added CHITEST function
+== CHISQ.TEST
+PR 1510 MERGED 2024-07-01 Added CHITEST function
+PR 908 MERGED 2023-06-19 Feature/newexcelfunction1
+== FIXED
+2498 OPEN 2026-09-04 PDF: kerning written in font units instead of 1/1000 em, and GPOS glyph offsets are dropped
+2385 OPEN 2026-06-15 ExcelDxfStyleLimitedFont StyleID missmatch (Table and Conditional Formatting  styles)
+2490 CLOSED 2026-08-31 Defined name as the first operand of a comparison against a range is read before its target cell is calculated (stale result on the first Calculate())
+2329 CLOSED 2026-04-10 Issues with LAMBDA functions dependencies
+2215 CLOSED 2025-12-09 Fixes for 2210
+2162 CLOSED 2025-11-10 Memory Leak: `ExcelRangeBase.Copy` without `ExcelRangeCopyOptionFlags.ExcludeStyles` keeps the whole source `ExcelPackage` in memory indefinitely
+2118 CLOSED 2025-09-23 Circular reference exception sometimes thrown incorrectly for COUNTIFS
+2113 CLOSED 2025-09-19 EPPlus does not recognise underline styling of a comment
+1737 CLOSED 2024-12-04 ExcelColor.Tint and ExcelColorXml.Tint should be nullable
+1815 CLOSED 2025-01-15 Font getting deleted from styles.xml after save 
+1752 CLOSED 2024-12-10 Worksheet name from prior address token
+1698 CLOSED 2024-11-19 ExcelRichTextCollection
+766 CLOSED 2022-12-27 Precision error in SUM function
+1677 CLOSED 2024-11-08 EPPlus ExcelRangeBase ToDataTable() crashes if worksheet has any duplicate column names.
+1196 CLOSED 2023-11-29 LoadFromCollection ordering nested table columns while filtering member info
+1237 CLOSED 2024-01-04 Circular reference exception sometimes thrown incorrectly for SUMIF, COUNTIFS
+1497 CLOSED 2024-06-19 Calculation errors with dynamic formulas
+630 CLOSED 2022-04-29 Set a fixed column width by using length units in order to print and fill the entire fill area
+1335 CLOSED 2024-03-07 Double spaces are added when tokenizing intersect operator with preserve whitespace
+1408 CLOSED 2024-04-08 Values from the names manager are expanded with additional quotation marks
+911 CLOSED 2023-06-23 Can't copy worksheet with named range pointing to a different sheet
+796 CLOSED 2023-02-09 NullReferenceException in ExcelExternalWorkbook.UpdateCache()
+685 CLOSED 2022-07-29 worksheet.Drawings.AddPicture() does not support Jpg/Png on docker
+676 CLOSED 2022-06-30 If the font size of the shapes in the template file is different, the space is not saved successfully
+552 CLOSED 2021-12-13 Crash when Notes are copied
+459 CLOSED 2021-08-16 Workbook corrupts when copying worksheet that uses dynamic array formula
+431 CLOSED 2021-07-12 can no longer select cells based on value via lambda 
+507 CLOSED 2021-10-06 The given key was not present in the dictionary
+440 CLOSED 2021-07-20 Corruption when creating a pivot table where some cells are floats
+375 CLOSED 2021-04-22 sheet.Cells: Object reference not set to an instance of an object
+PR 2641 OPEN 2026-12-10 Fix/svg chart fixes
+PR 2625 MERGED 2026-11-25 Fixed public entry points and setting for PDF Export
+PR 2632 MERGED 2026-12-01 Fixed issue where exporting a pdf with only one print area would caus…
+PR 2620 MERGED 2026-11-20 Fixed issue where acrobat reader would detect cells as form fillable …
+PR 2602 MERGED 2026-11-12 Fixed issue where new page would not draw top border of cell
+PR 2557 MERGED 2026-09-30 Fixed ligature bug in PdfToUnicodeCMap
+PR 2559 MERGED 2026-10-01 Fixed rounding error of datetime
+PR 2551 MERGED 2026-09-30 Fixed bug in GetPrintTitles for PDF export
+PR 2549 MERGED 2026-09-29 fixed issue where show column stripes would remove border.
+PR 2501 MERGED 2026-09-07 Fixed pdf being broken and fixed square gradients being broken in fir…
+PR 2543 MERGED 2026-09-24 #2541 Fixed invalid cast to TextShaper in LayoutEngine/TextHandler
+PR 2616 MERGED 2026-11-19 Fix for issue 2615
+PR 2621 MERGED 2026-11-20 Bug/wrapping and apply style
+PR 2618 MERGED 2026-11-19 Fix/svg chart fixes
+PR 2613 MERGED 2026-11-17 Fix/svg chart fixes
+== DOLLARDE
+== NORMSDIST
+== NORM.S.DIST
+== NORM.DIST
+== ERF
+== CHIDIST
+PR 608 MERGED 2022-03-03 Epplus 6
+== CHISQ.DIST.RT
+PR 608 MERGED 2022-03-03 Epplus 6
+== YEARFRAC
+== TBILLPRICE
+PR 608 MERGED 2022-03-03 Epplus 6
+== TBILLYIELD
+PR 608 MERGED 2022-03-03 Epplus 6
+== RATE
+871 CLOSED 2023-05-08 Incorrect named ranges after adding rows in a table
+== IRR
+== DATEVALUE
+== ROUNDUP
+627 CLOSED 2022-04-13 EPPlus returns #VALUE! instead of Value from the cell randomly
+251 CLOSED 2020-12-05 Add support for 15 significant figures (for Excel compatibility) in rounding functions.
+== TRUNC
+== ROUNDDOWN
+1087 CLOSED 2023-10-03 ROUNDDOWN calculation wrong
+251 CLOSED 2020-12-05 Add support for 15 significant figures (for Excel compatibility) in rounding functions.
+PR 1109 MERGED 2023-10-18 Rounddown floating point fix
+== MIN(
+== PMT
+== FV(
+== degrees of freedom
+PR 1522 MERGED 2024-07-09 Added TREND, LINEST and LOGEST
+PR 1500 CLOSED 2024-06-24 Added functions LINEST and LOGEST, and tests for each
+== leap year
+1375 OPEN 2024-03-25 Configurable implementation of Excel's handling of < 1900 dates
+== 29 February
+1375 OPEN 2024-03-25 Configurable implementation of Excel's handling of < 1900 dates
+== Feb 29
+== tails
+== two-tailed
+== factorial
+== 2147483647
+== OverflowException
+== banker
+== MidpointRounding
+2043 CLOSED 2025-06-26 ROUND function sometimes rounds numbers incorrectly due to the inaccuracy in the .NET double datatype.
+== weekend
+== holiday
+== ISO week
+== chi-square
+== accuracy
+2043 CLOSED 2025-06-26 ROUND function sometimes rounds numbers incorrectly due to the inaccuracy in the .NET double datatype.
+== converge
+2265 CLOSED 2026-01-30 Performance regression: cell.Calculate() with FollowDependencyChain=false
+== guess
+717 OPEN 2022-09-16 Pivot: Count Distinct
+1696 CLOSED 2024-11-19 "Worksheet position out of range" error when calculating a worksheet after deleting some sheets with a IsWorksheets1Based flag
+605 CLOSED 2022-02-25 Bad Signature BadReadException On Valid Excel File
+1718 CLOSED 2024-11-26 MoveToStart not working with IsWorksheets1Based set to true
+1113 CLOSED 2023-10-18 Test suite fails on INTFunctionTest
+637 CLOSED 2022-05-05 Worksheet Freeze Adding Unsupported Attributes to XML (topLeftCell)
+601 CLOSED 2022-02-23 System.Xml.XmlException: 'The 'worksheet' start tag on line 2 position 2 does not match the end tag of 'c'. Line 29, position 15.'
+594 CLOSED 2022-02-12 Inserting table row throws "Invalid shared formula" exception
+494 CLOSED 2021-09-20 Copying a worksheet containing a wmf image throws an exception in Linux
+253 CLOSED 2020-12-07 Excel considers workbook corrupt when setting range of cells to an R1C1 formula that references another sheet
+== Math.Round
+2498 OPEN 2026-09-04 PDF: kerning written in font units instead of 1/1000 em, and GPOS glyph offsets are dropped
+2043 CLOSED 2025-06-26 ROUND function sometimes rounds numbers incorrectly due to the inaccuracy in the .NET double datatype.
+743 CLOSED 2022-11-04 Cell colors and RichText colors are incorrect when theme colors are used
+505 CLOSED 2021-09-30 Rounding discrepancy of Decimals in Excel vs. EPPlus
+== decimal places
+1105 CLOSED 2023-10-16 Decimals where unnecessary
+== 1899
+1375 OPEN 2024-03-25 Configurable implementation of Excel's handling of < 1900 dates
+== 1900
+1375 OPEN 2024-03-25 Configurable implementation of Excel's handling of < 1900 dates
+== returns 0
+2631 OPEN 2026-11-30 SaveAsPdf throws NullReferenceException in EPPlusToPdfWriter.GetRanges when a worksheet has a single-area print area
+2558 OPEN 2026-10-01 EPPlus GetValue<TimeSpan>() returns incorrect value for formatted time cells
+2503 OPEN 2026-09-07 Fonts + PDF: Mark-to-base positioning is computed but never reaches the PDF renderer
+2498 OPEN 2026-09-04 PDF: kerning written in font units instead of 1/1000 em, and GPOS glyph offsets are dropped
+2592 CLOSED 2026-10-21 ExternalLinks.RemoveAt(0) clears formulas that don't use the link
+2490 CLOSED 2026-08-31 Defined name as the first operand of a comparison against a range is read before its target cell is calculated (stale result on the first Calculate())
+2439 CLOSED 2026-07-24 XLOOKUP, VLOOKUP, and MATCH fail with #N/A if lookup range starts before worksheet dimension (FromRow / FromCol)
+2443 CLOSED 2026-07-28 Header/Footers
+2340 CLOSED 2026-04-26 SUMIFS does not evaluate date criteria with string literals (e.g. ">=2026-2-1")
+2258 CLOSED 2026-01-23 Incorrect interpretation of custom number formatting
+2249 CLOSED 2026-01-14 Font.Size returns 0 when inherited from Normal style, instead of the font size from Normal style
+2239 CLOSED 2026-01-07 FILTER with NA() as if_empty always returns #N/A, even when matches exist
+2238 CLOSED 2026-01-07 FACT(n)` returns `(n-1)!` instead of `n!
+2227 CLOSED 2025-12-13 ^ operator called on non-numeric base should return #VALUE! not 0 – minimal repro script included
+2209 CLOSED 2025-12-08 ISNUMBER function incorrectly returns TRUE for boolean values
+2210 CLOSED 2025-12-08 Multiple formula evaluation discrepancies compared to Excel
+2205 CLOSED 2025-12-03 CHOOSE function incorrectly evaluates non-selected arguments, propagating errors
+2113 CLOSED 2025-09-19 EPPlus does not recognise underline styling of a comment
+1819 CLOSED 2025-01-16 Cell.Text now returns doubles in scientific notation in v7.5.3, but not v7.0.4
+1737 CLOSED 2024-12-04 ExcelColor.Tint and ExcelColorXml.Tint should be nullable
+1825 CLOSED 2025-01-27 ExcelRangeBase.Text contains the number format in some cases
+1738 CLOSED 2024-12-04 ExcelColor.LookupColor() returns unexpected color code when Tint=0
+1728 CLOSED 2024-12-01 DimensionByValue throws System.ArgumentException: Column out of range
+1677 CLOSED 2024-11-08 EPPlus ExcelRangeBase ToDataTable() crashes if worksheet has any duplicate column names.
+1707 CLOSED 2024-11-20 Style.Numberformat.Format on column not working properly in 7.5.0
+859 CLOSED 2023-04-25 SUM() behaviour with boolean parameters
+560 CLOSED 2021-12-19 Can not use ExcelPackage.Workbook.Names if there are any invaild names.
+1544 CLOSED 2024-07-30 MINIFS should return 0 for invalid criteria
+1523 CLOSED 2024-07-10 Invalid formatted text
+1365 CLOSED 2024-03-19 Epplus result differs from excel for numbervalue function
+PR 2638 MERGED 2026-12-07 Shape mixed-font text with GSUB per font run, keeping glyph order
+PR 2440 MERGED 2026-07-27 Fix XLOOKUP/VLOOKUP/HLOOKUP/MATCH #N/A before dimension
+PR 2387 CLOSED 2026-06-16 Fix column width distortion in AutoFit with active AutoFilter
+PR 2180 MERGED 2025-11-25 #2179 - array as denominator when first value is 0 returns a single #DIV0! error.
+PR 2211 MERGED 2025-12-09 Fixes several issues in #2210.
+== statistical functions
+== legacy function
+PR 2624 MERGED 2026-11-23 Fix/piechart issues
+== compatibility function
+2362 OPEN 2026-05-26 Add support for compatibility version 2 in the formula calculation
+1375 OPEN 2024-03-25 Configurable implementation of Excel's handling of < 1900 dates
+753 CLOSED 2022-12-02 `#NAME?` error with `CEILING.MATH` and `FLOOR.MATH`
+251 CLOSED 2020-12-05 Add support for 15 significant figures (for Excel compatibility) in rounding functions.
+126 CLOSED 2020-06-14 Ignore a leading "_xlfn." in function names when calculating formulas.
+PR 2048 MERGED 2025-07-04 Remove a call to Type.GetProperty to improve AOT support
+== student
+1555 CLOSED 2024-08-08 Why can parallel modification of row height and column width be done on Windows, but not on Linux
+PR 938 MERGED 2023-07-04 Feature/tdist
+== fdist
+== integer argument
+== fractional
+== DURATION
+1113 CLOSED 2023-10-18 Test suite fails on INTFunctionTest
+424 CLOSED 2021-06-30 ExcelPackage.Save method is very slow on big datasets
+PR 2387 CLOSED 2026-06-16 Fix column width distortion in AutoFit with active AutoFilter
+== MDURATION
+== Macaulay
+
+# Issues read in full: #2210 (15 discrepancies incl. DATE(2024,13,1), DATEDIF "M"; fixed by PR #2211/#2215, none of EP-n), #1375 (open: configurable < 1900 date handling; related to the DATE(1900,2,28) note, not to EP-8),
+# #251 (rounding-function precision; added PrecisionAndRoundingStrategy.Excel; EP-10 is PARTLY KNOWN through it), #614 (FIND/SEARCH start_num, fixed 5.8.9), #1022 (CEILING/FLOOR with blank significance, fixed 6.2.9),
+# #2362 (open: compatibility version 2 for LEN/MID/FIND/SEARCH/REPLACE), #2010 (surrogate pairs in string functions, fixed 8.0.6), PR #2190 (UNICHAR result type; keeps short.TryParse).
+# Source of 8.7.3 (tag v8.7.3, 94796b0) read for every EP-n; the same files are byte-identical on develop8 (f2297313a, 2026-12-02) and develop9 (11e575d70, 2026-12-10).

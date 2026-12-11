@@ -1,0 +1,13 @@
+EPPlus 9.0.0-preview2, .NET 10.0.9
+=TRIMMEAN({4,5,6,7,2,3,4,5,1,2,3},0.2)
+    EPPlus:   Number 3.7142857142857144
+    expected: 3.7777777777777777 (Microsoft TRIMMEAN example)
+=TRIMMEAN({1,2,3,4,100},0.19)
+    EPPlus:   Number 3
+    expected: 22 (floor(0.95/2)*2 = 0 points excluded)
+=TRIMMEAN({1,2,3,4,100},0.8)
+    EPPlus:   Error #NUM!
+    expected: 3 (two points from each end)
+=TRIMMEAN(A1:A5,0.6)   cells A1..A5 (5 cells: 1,2,4,8,16)
+    EPPlus:   Error #NUM!
+    expected: 4.666666666666667 (one point from each end)

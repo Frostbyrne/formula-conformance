@@ -1,0 +1,13 @@
+EPPlus 8.7.3, .NET 10.0.9
+=NETWORKDAYS(DATE(2024,1,31),DATE(2024,1,1))
+    EPPlus:   Int32 23
+    expected: -23 (exact case ex.date.0246)
+=NETWORKDAYS(DATE(2024,1,1),DATE(2024,1,31),H1:H2)   cells H1=45306, H2=45306
+    EPPlus:   Int32 21
+    expected: 22 (2024-01-15 listed twice is one holiday; exact case ex.date.0251)
+=NETWORKDAYS(DATE(2024,1,1),DATE(2024,1,31),H1)   cells H1=45306
+    EPPlus:   Int32 22
+    expected: 22
+=NETWORKDAYS(DATE(2012,10,1),DATE(2013,3,1),DATE(2012,11,22))
+    EPPlus:   Int32 109
+    expected: 109 (Microsoft example; works)

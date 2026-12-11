@@ -1,0 +1,10 @@
+EPPlus 8.7.3, .NET 10.0.9
+=CHITEST(B1:D3,F1:H3)   cells B1..H3 (18 cells: 12,23,34,45,56,67,78,89,98,11,22,33,44,55,66,77,88,99)
+    EPPlus:   Number 0.6120649242259912
+    expected: 0.992408092038661 (df = 4; OpenFormula case of.stats.0630)
+=CHISQ.TEST({58,11,10;35,25,23},{45.35,17.56,16.09;47.65,18.44,16.91})
+    EPPlus:   Error #NUM!
+    expected: 0.000308192 (Microsoft CHISQ.TEST example transposed to 2x3; df = 2)
+=CHISQ.TEST({58,35;11,25;10,23},{45.35,47.65;17.56,18.44;16.09,16.91})
+    EPPlus:   Number 0.0003081920170082686
+    expected: 0.000308192 (Microsoft example, 3x2; works because 2/1 = 2*1)

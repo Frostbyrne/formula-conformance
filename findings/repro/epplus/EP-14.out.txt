@@ -1,0 +1,16 @@
+EPPlus 8.7.3, .NET 10.0.9
+=VALUE("$1,000")
+    EPPlus:   Error #VALUE!
+    expected: 1000 (Microsoft VALUE example; exact case ex.text.0132)
+=VALUE("$100")
+    EPPlus:   Error #VALUE!
+    expected: 100
+=VALUE("1.2.3")
+    EPPlus:   Number 37623
+    expected: #VALUE! (exact case ex.text.0143)
+=VALUE("1 1/2")
+    EPPlus:   Number 37257
+    expected: 1.5 (exact case ex.text.0136)
+=VALUE("16:48:00")-VALUE("12:00:00")
+    EPPlus:   Number 0.19999999999999996
+    expected: 0.2 (Microsoft VALUE example; works)

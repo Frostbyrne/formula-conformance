@@ -1,0 +1,16 @@
+EPPlus 9.0.0-preview2, .NET 10.0.9
+=T.INV(1E-10,3)
+    EPPlus:   Number -499.99999999999955
+    expected: -2225.7692846830932 (exact case ex.stats.0217)
+=T.INV(1E-30,5)
+    EPPlus:   Number -437.5
+    expected: -1568392.5590979715 (exact case ex.stats.0221)
+=T.INV.2T(1E-12,4)
+    EPPlus:   Number 499.99999999999955
+    expected: 1565.08351516786 (exact case ex.stats.0228)
+=T.INV(1E-6,3)
+    EPPlus:   Number -103.29949855804443
+    expected: -103.29946778041934 (inside the bracket)
+=T.INV(0.05,10)
+    EPPlus:   Number -1.8124611022471981
+    expected: -1.8124611228116765 (exact case ex.stats.0216; EPPlus is off in the 9th digit)

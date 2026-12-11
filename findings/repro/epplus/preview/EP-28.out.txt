@@ -1,0 +1,13 @@
+EPPlus 9.0.0-preview2, .NET 10.0.9
+=ERF(1E-300)
+    EPPlus:   Number 0
+    expected: 1.1283791670955126E-300 (exact case ex.stats.0373)
+=ERF.PRECISE(1E-300)
+    EPPlus:   Number 0
+    expected: 1.1283791670955126E-300 (exact case ex.stats.0374)
+=ERF(1E-160)
+    EPPlus:   Number 1.128372886058438E-160
+    expected: 1.1283791670955126E-160
+=ERF(1E-20)
+    EPPlus:   Number 1.1283791670955113E-20
+    expected: 1.1283791670955126E-20 (works)

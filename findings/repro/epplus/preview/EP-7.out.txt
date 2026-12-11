@@ -1,0 +1,25 @@
+EPPlus 9.0.0-preview2, .NET 10.0.9
+=COMBIN(1000,999)
+    EPPlus:   Error #NUM!
+    expected: 1000
+=COMBIN(5,0)
+    EPPlus:   Error #NUM!
+    expected: 1
+=PERMUT(200,2)
+    EPPlus:   Error #NUM!
+    expected: 39800
+=BINOM.DIST(171,200,0.5,FALSE)
+    EPPlus:   Error #NUM!
+    expected: 4.472728963882286E-26
+=BINOM.DIST(999,1000,0.999,FALSE)
+    EPPlus:   Error #NUM!
+    expected: 0.36806348825922325 (exact case ex.stats.0321)
+=BINOM.DIST(500,1030,0.5,TRUE)
+    EPPlus:   Error #NUM!
+    expected: 0.1831056088999592 (exact case ex.stats.0331)
+=BINOMDIST(500,1030,0.5,FALSE)
+    EPPlus:   Error #NUM!
+    expected: 0.016063236982868872 (exact case ex.stats.0330)
+=COMBIN(200,2)
+    EPPlus:   Number 19900
+    expected: 19900 (small results work)

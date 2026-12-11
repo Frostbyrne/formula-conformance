@@ -1,0 +1,34 @@
+EPPlus 9.0.0-preview2, .NET 10.0.9
+=DATE(2024,1.5,1)
+    EPPlus:   Number 45323
+    expected: 45292 (2024-01-01; month truncated to 1)
+=DATE(2024.9,1.9,1.9)
+    EPPlus:   Number 45690
+    expected: 45292 (exact case ex.date.0024)
+=EDATE(DATE(2024,1,15),1.9)
+    EPPlus:   Number 45366
+    expected: 45337 (2024-02-15; exact case ex.date.0036)
+=EDATE(DATE(2024,1,15),1.5)
+    EPPlus:   Number 45366
+    expected: 45337 (2024-02-15)
+=EOMONTH(DATE(2024,1,15),2.7)
+    EPPlus:   Number 45412
+    expected: 45382 (2024-03-31; exact case ex.date.0048)
+=LEFT("Hello",2.9)
+    EPPlus:   Text "Hel"
+    expected: "He" (OpenFormula case of.text.0972)
+=MID("123456789",2.9,1)
+    EPPlus:   Text "3"
+    expected: "2" (OpenFormula case of.text.0987)
+=REPT("X",3.5)
+    EPPlus:   Text "XXXX"
+    expected: "XXX"
+=FIND("b","bbbb",2.9)
+    EPPlus:   Int32 3
+    expected: 2 (OpenFormula case of.text.0959)
+=ROUND(1/3,2.9)
+    EPPlus:   Number 0.333
+    expected: 0.33 (OpenFormula case of.rounding.0529)
+=REPT("X",2.5)
+    EPPlus:   Text "XX"
+    expected: "XX" (2.5 rounds to even 2, so this one is right)

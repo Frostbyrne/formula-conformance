@@ -1,0 +1,22 @@
+EPPlus 9.0.0-preview2, .NET 10.0.9
+=1E+308*10
+    EPPlus:   Number Infinity
+    expected: #NUM! (excel-documented case xl.numeric.0059)
+=1E+308+1E+308
+    EPPlus:   Number Infinity
+    expected: #NUM!
+=-1E+308*10
+    EPPlus:   Number -Infinity
+    expected: #NUM!
+=ISNUMBER(1E+308*10)
+    EPPlus:   Boolean TRUE
+    expected: FALSE
+=ISERROR(1E+308*10)
+    EPPlus:   Boolean FALSE
+    expected: TRUE
+=IFERROR(1E+308*10,"overflow")
+    EPPlus:   Error #NUM!
+    expected: "overflow"
+=SUM(1E+308,1E+308)
+    EPPlus:   Error #NUM!
+    expected: #NUM!

@@ -1,0 +1,19 @@
+EPPlus 9.0.0-preview2, .NET 10.0.9
+=INT(3000000000.5)
+    EPPlus:   Int32 2147483647
+    expected: 3000000000
+=INT(-3000000000.5)
+    EPPlus:   Int32 -2147483648
+    expected: -3000000001
+=INT(1E+15)
+    EPPlus:   Int32 2147483647
+    expected: 1E+15 (exact case ex.rounding.0065)
+=INT(2147483647.5)
+    EPPlus:   Int32 2147483647
+    expected: 2147483647
+=INT(2147483648)
+    EPPlus:   Int32 2147483647
+    expected: 2147483648
+=TRUNC(3000000000.5)
+    EPPlus:   Number 3000000000
+    expected: 3000000000 (TRUNC with one argument uses Math.Truncate and is right)

@@ -1,0 +1,19 @@
+EPPlus 9.0.0-preview2, .NET 10.0.9
+=WEEKNUM(DATE(2012,3,9),17)
+    EPPlus:   Error #NUM!
+    expected: 10 (exact case ex.date.0109)
+=WEEKNUM(DATE(2012,3,9),21)
+    EPPlus:   Error #NUM!
+    expected: 10 (exact case ex.date.0110)
+=WEEKNUM(DATE(2024,12,30),21)
+    EPPlus:   Error #NUM!
+    expected: 1 (ISO week 1 of 2025; exact case ex.date.0170)
+=WEEKNUM(DATE(2021,1,1),21)
+    EPPlus:   Error #NUM!
+    expected: 53 (exact case ex.date.0122)
+=ISOWEEKNUM(DATE(2024,12,30))
+    EPPlus:   Int32 1
+    expected: 1 (works)
+=WEEKNUM(DATE(2012,3,9),16)
+    EPPlus:   Int32 10
+    expected: 10 (works)

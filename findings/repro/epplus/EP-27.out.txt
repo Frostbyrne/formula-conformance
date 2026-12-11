@@ -1,0 +1,10 @@
+EPPlus 8.7.3, .NET 10.0.9
+=CHISQ.DIST.RT(100,3)
+    EPPlus:   Number 0
+    expected: 1.554159431389605E-21 (exact case ex.stats.0255)
+=CHIDIST(100,3)
+    EPPlus:   Number 0
+    expected: 1.554159431389605E-21 (exact case ex.stats.0256)
+=CHISQ.DIST.RT(250,100)
+    EPPlus:   Number 7.771561172376096E-15
+    expected: 7.766936403539178E-15 (exact case ex.stats.0263)

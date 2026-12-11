@@ -1,0 +1,10 @@
+EPPlus 8.7.3, .NET 10.0.9
+=SUBSTITUTE("abc","","x")
+    EPPlus:   Error #VALUE!
+    expected: "abc" (exact case ex.text.0076)
+=SUBSTITUTE("Hello","H","J",0)
+    EPPlus:   Text "Hello"
+    expected: #VALUE! (exact case ex.text.0082)
+=SUBSTITUTE("Hello","H","J",1)
+    EPPlus:   Text "Jello"
+    expected: "Jello" (works)

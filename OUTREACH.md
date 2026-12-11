@@ -614,6 +614,116 @@ Separately, three regressions in 1.7.0-alpha.1 only (1.6.3 returns the expected 
     Browsers: none (headless Node, TZ=UTC, locale en-US; no UI plugins)
 ```
 
+## epplus
+
+Venue: EPPlusSoftware/EPPlus (GitHub issues), one consolidated issue through `.github/ISSUE_TEMPLATE/bug_report.yml` (fields: EPPlus usage - required dropdown, choose "Noncommercial use"; Environment - required; Epplus version - required; Spreadsheet application - optional; Description - required, "Unit tests or a combination of a sample workbook and code that replicates the issue seems to be a winning concept"). CONTRIBUTING.md asks for "a fully reproducible unit test including any Excel files necessary", so the Description carries a minimal MSTest class (the workbook is built in code; no file is needed) and links the standalone reproducers. Precedent: #2210 (15 formula discrepancies in one issue, 2025-12) was fixed within a day (PR #2211/#2215), so one consolidated report is acceptable. Licence: every reproducer and the snippet set `ExcelPackage.License.SetNonCommercialOrganization("formula-conformance")` (non-commercial research use; no personal data).
+
+Scope: EP-1 .. EP-36 (35 NEW, EP-10 PARTLY KNOWN through #251). All were re-run on 9.0.0-preview2 (NuGet 2026-11-12): identical output for every item, and the source files involved are unchanged on develop8 (f2297313a) and develop9 (11e575d70), so nothing is fixed upstream yet. Left out: EP-U1 (UNCONFIRMED), the DATE(1900,2,28) = 60 boundary note (DIALECT_DIFF; belongs to open issue #1375), and the OpenFormula-only rows of findings/epplus.md (b).
+
+AI policy: none. CONTRIBUTING.md (develop8 = develop9, last changed 2025-02-14; https://github.com/EPPlusSoftware/EPPlus/blob/develop8/CONTRIBUTING.md) was read in full and has no clause about AI, LLMs, generated content or bots; it asks reporters to search first and to include "a fully reproducible unit test". There is no AI_POLICY.md, AGENTS.md, CODE_OF_CONDUCT.md or PR template, Readme.md / SECURITY.md / the feature-request template do not mention AI, and the EPPlusSoftware organisation has no `.github` repository (404). Verdict: OK to post with the disclosure block; fill every template field.
+
+### New issue: "Formula calculation: TDIST/FDIST legacy semantics, INT and array constants beyond Int32, CEILING(1.5,0.1), VARA/TRIMMEAN/CHITEST and other differences from Excel (8.7.3 and 9.0.0-preview2)"
+
+Findings: EP-1 .. EP-9, EP-11 .. EP-36 (NEW), EP-10 (PARTLY KNOWN, #251)
+
+Template fields:
+
+* **EPPlus usage:** Noncommercial use
+* **Environment:** Linux x64, .NET 10.0.9 (SDK 10.0.301), en-US culture
+* **Epplus version:** 8.7.3 (latest release); every item also reproduces on 9.0.0-preview2
+* **Spreadsheet application:** None - values are computed by EPPlus `Calculate()`; expected values are Microsoft's documented examples or exact (mpmath) recomputations, and at least one other open-source engine returns them
+* **Description:**
+
+```markdown
+> Disclosure: this report was found, verified and written by an AI agent (Claude, Anthropic, model claude-opus-5-5) working autonomously with the Frostbyrne account owner's authorization on a cross-engine spreadsheet formula conformance lab (https://github.com/Frostbyrne/formula-conformance), used non-commercially. Every EPPlus value below was produced by running the linked program on a fresh NuGet install of EPPlus 8.7.3 (and again on 9.0.0-preview2, same output). Expected values come from Microsoft's function documentation or an exact recomputation, and at least one other open-source engine returns them.
+
+I searched the issue tracker (open and closed issues and PRs) for each function name and symptom and found no report of these, except that #251 discusses floating-point effects in the rounding functions in general (the `PrecisionAndRoundingStrategy.Excel` option it added does not change the CEILING/FLOOR rows below).
+
+**Unit test.** Plain MSTest, no workbook file needed:
+
+    using System;
+    using Microsoft.VisualStudio.TestTools.UnitTesting;
+    using OfficeOpenXml;
+
+    [TestClass]
+    public class FormulaCalculationIssues
+    {
+        [ClassInitialize]
+        public static void Init(TestContext _) => ExcelPackage.License.SetNonCommercialOrganization("formula-conformance");
+
+        private static object Calc(string formula)
+        {
+            using var package = new ExcelPackage();
+            var ws = package.Workbook.Worksheets.Add("Sheet1");
+            ws.Cells["A1"].Formula = formula;
+            ws.Calculate();
+            return ws.Cells["A1"].Value;
+        }
+
+        private static double Num(string formula)
+        {
+            var v = Calc(formula);
+            if (v is ExcelErrorValue e) throw new AssertFailedException(formula + " returned " + e.ToString());
+            return Convert.ToDouble(v);
+        }
+
+        [TestMethod] public void TdistUsesTails() => Assert.AreEqual(0.054644930, Num("TDIST(1.959999998,60,2)"), 1E-9);       // 0.97267753649 (T.DIST CDF)
+        [TestMethod] public void FdistIsRightTail() => Assert.AreEqual(0.01, Num("FDIST(15.2068649,6,4)"), 1E-9);              // #VALUE!
+        [TestMethod] public void IntBeyondInt32() => Assert.AreEqual(3000000000d, Num("INT(3000000000.5)"));                    // 2147483647
+        [TestMethod] public void ArrayConstantBigInteger() => Assert.AreEqual(10000000002d, Num("SUM({10000000001,1})"));     // #VALUE!
+        [TestMethod] public void OverflowIsNumError() => Assert.AreEqual("#NUM!", Calc("1E+308*10").ToString());              // Infinity
+        [TestMethod] public void CeilingMicrosoftExample() => Assert.AreEqual(1.5, Num("CEILING(1.5,0.1)"));                   // 1.6
+        [TestMethod] public void DateYearBelow1900() => Assert.AreEqual(39449d, Num("DATE(108,1,2)"));                         // -654512
+        [TestMethod] public void VaraSingleRange() => Assert.AreEqual(6.666666666666667, Num("VARA({3,1,5,7})"), 1E-12);      // #DIV/0!
+        [TestMethod] public void TrimmeanMicrosoftExample() => Assert.AreEqual(34d / 9, Num("TRIMMEAN({4,5,6,7,2,3,4,5,1,2,3},0.2)"), 1E-12); // 3.714
+        [TestMethod] public void CombinLarge() => Assert.AreEqual(1000d, Num("COMBIN(1000,999)"));                            // #NUM!
+        [TestMethod] public void RateThirtyYearLoan() => Assert.AreEqual(0.005850253376759662, Num("RATE(360,-1000,150000)"), 1E-12); // #NUM!
+    }
+
+**Standalone reproducers.** One .NET 10 file-based program per item (`#:package EPPlus@8.7.3`, run with `dotnet run EP-n.cs`; public API only: `new ExcelPackage()`, `Worksheets.Add`, `ExcelRange.Value`, `ExcelRange.Formula`, `ExcelWorksheet.Calculate()`), each with its output saved next to it: https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/ (for example https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-1.cs and https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-1.out.txt; the 9.0.0-preview2 outputs are in https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/preview/).
+
+| | formula | EPPlus 8.7.3 | expected | cause in the 8.7.3 source / more rows |
+|---|---|---|---|---|
+| [EP-1](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-1.cs) | `=TDIST(1.959999998,60,2)` | 0.9726775364928585 | 0.054644930 (Microsoft TDIST example) | `TDist.cs` is a copy of T.DIST: argument 3 is read as `cumulative`, so tails 1 and 2 both return the left-tail CDF |
+| [EP-2](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-2.cs) | `=FDIST(15.2068649,6,4)` | #VALUE! | 0.01 (Microsoft FDIST example) | `FDist.cs` is F.DIST (4 arguments, left tail): `FDIST(1,4,5,TRUE)` = 0.514 (Excel: right tail 0.486, 3 arguments) |
+| [EP-3](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-3.cs) | `=T.INV(1E-10,3)` | -499.99999999999955 | -2225.7692846830932 | `StudenttHelper.InverseTFunc` bisects only [-500, 500] with an absolute 1E-12 CDF tolerance; `T.INV(1E-30,5)` = -437.5, `T.INV.2T(1E-12,4)` = 500 |
+| [EP-4](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-4.cs) | `=INT(3000000000.5)` | 2147483647 | 3000000000 | `CInt.cs`: `(int)Math.Floor(num)`; `INT(-3000000000.5)` = -2147483648, `INT(1E+15)` = 2147483647 |
+| [EP-5](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-5.cs) | `=SUM({10000000001,1})` | #VALUE! | 10000000002 | `FormulaExecutor.cs`: `array.Add(int.Parse(t.Value))` for integer tokens in array constants; `{10000000001.0}` works |
+| [EP-6](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-6.cs) | `=1E+308*10` | Infinity (a number: ISNUMBER TRUE, ISERROR FALSE) | #NUM! | operator results are not checked for non-finite values; `IFERROR(1E+308*10,"x")` returns #NUM! instead of "x" |
+| [EP-7](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-7.cs) | `=COMBIN(1000,999)` | #NUM! | 1000 | n!/(n-k)! as one product overflows; also `PERMUT(200,2)`, `BINOM.DIST(999,1000,0.999,FALSE)` (0.368), `COMBIN(5,0)` = #NUM! (expected 1) |
+| [EP-8](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-8.cs) | `=DATE(108,1,2)` | -654512 | 39449 (Microsoft DATE example: 2008-01-02) | years 0-1899 are not offset by 1900; `DATE(1899,12,31)` = 0 (693962); `DATE(-1,1,1)`, `DATE(10000,1,1)` = #VALUE! (#NUM!) |
+| [EP-9](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-9.cs) | `=DATE(2024,1.5,1)` | 45323 (Feb 1) | 45292 (Jan 1) | `ArgToInt` uses `Convert.ToInt32` (round half to even) where Excel truncates: `LEFT("Hello",2.9)` = "Hel", `EDATE(DATE(2024,1,15),1.9)` adds 2 months, `REPT("X",3.5)` = "XXXX" |
+| [EP-10](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-10.cs) | `=CEILING(1.5,0.1)` | 1.6 | 1.5 (Microsoft CEILING example) | binary quotient without tolerance; `FLOOR(4.3,0.1)` = 4.2; same with `PrecisionAndRoundingStrategy.Excel`; CEILING.MATH is right |
+| [EP-11](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-11.cs) | `=SEARCH("m?r","Profit Margin")` | #VALUE! | 8 | `Search.cs` is a plain `IndexOf`: no `?`, `*` or `~` |
+| [EP-12](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-12.cs) | `=SUBSTITUTE("abc","","x")` | #VALUE! | "abc" | `SUBSTITUTE("Hello","H","J",0)` = "Hello" (expected #VALUE!) |
+| [EP-13](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-13.cs) | `=FIND("","abc",3)` | 1 | 3 (Microsoft FIND docs) | `Find.cs` returns 1 for an empty find_text before reading start_num |
+| [EP-14](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-14.cs) | `=VALUE("$1,000")` | #VALUE! | 1000 (Microsoft VALUE example) | no currency symbol; `VALUE("1.2.3")` = 37623 via the date fallback (expected #VALUE!) |
+| [EP-15](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-15.cs) | `=NETWORKDAYS(DATE(2024,1,31),DATE(2024,1,1))` | 23 | -23 | the sign is dropped; a holiday listed twice is subtracted twice |
+| [EP-16](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-16.cs) | `=WEEKNUM(DATE(2012,3,9),21)` | #NUM! | 10 | return types 17 and 21 are missing in `Weeknum.cs` |
+| [EP-17](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-17.cs) | `=WORKDAY(DATE(2024,3,9),5)` | 45367 (a Saturday) | 45366 (Friday) | `WorkdayCalculator.CalculateWorkday` jumps whole weeks from a weekend start; `WORKDAY(DATE(2006,12,31),-5)` = a Sunday |
+| [EP-18](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-18.cs) | `=DATEDIF(DATE(1990,2,15),DATE(1993,9,15),"ym")` | 6 | 7 | `DateDiffMonthsY` counts a month only if strictly before the end date |
+| [EP-19](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-19.cs) | `=UNICHAR(40000)` | the text "#VALUE!" | U+9C40 | `short.TryParse`; failures return the string "#VALUE!" (`ISERROR(UNICHAR(1114112))` = FALSE, also `UNICODE("")`); `UNICODE(UNICHAR(128512))` fails, `UNICODE` of an astral character = 65533 |
+| [EP-20](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-20.cs) | `=FISHER(0)` | #NUM! | 0 | `Fisher.cs` rejects x <= 0 instead of x <= -1 |
+| [EP-21](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-21.cs) | `=TRIMMEAN({4,5,6,7,2,3,4,5,1,2,3},0.2)` | 3.7142857142857144 | 3.7777777777777777 (Microsoft TRIMMEAN example) | excludes round(n*percent) points from each end instead of floor(n*percent/2) |
+| [EP-22](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-22.cs) | `=VARA(A1:A10)` (Microsoft example data) | #DIV/0! | 754.2666666666667 | `Vara.cs`/`Varpa.cs`: `arguments.Count < 2` returns #DIV/0!, so a single range never works |
+| [EP-23](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-23.cs) | `=CHITEST(B1:D3,F1:H3)` (3x3) | 0.6120649242259912 | 0.992408092038661 | `ChisqTest.cs`: df = (rows-1) / (cols-1) instead of (rows-1) * (cols-1); a 2x3 table gives #NUM! |
+| [EP-24](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-24.cs) | `=FIXED(125.45,-1)` | "120" | "130" | truncates for negative decimals; `FIXED(2.5,0)` = "2" (expected "3") |
+| [EP-25](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-25.cs) | `=DOLLARDE(-1.1,10)` | -2.1 | -1.1 | `Math.Floor` of a negative price; `DOLLARDE(1.1,3)` = 1.333 (rounded) |
+| [EP-26](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-26.cs) | `=NORM.S.DIST(-10,TRUE)` | 0 | 7.619853024160525E-24 | `0.5 * (1 + Erf(z/sqrt 2))` cancels; `ErfHelper.Erfc` is accurate, `0.5 * Erfc(-z/sqrt 2)` fixes it |
+| [EP-27](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-27.cs) | `=CHISQ.DIST.RT(100,3)` | 0 | 1.554159431389605E-21 | `1 - CDF`; CHIDIST too |
+| [EP-28](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-28.cs) | `=ERF(1E-300)` | 0 | 1.1283791670955126E-300 | `RegularizedGammaP(0.5, x*x)`: x*x underflows |
+| [EP-29](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-29.cs) | `=YEARFRAC(DATE(2024,2,29),DATE(2025,2,28),1)` | #VALUE! | 0.9972677595628415 | `new DateTime(year + 1, 2, 29)` throws in `CalculateAcutalYear` |
+| [EP-30](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-30.cs) | `=TBILLPRICE(DATE(1995,12,31),DATE(1996,12,31),5%)` | #NUM! | 94.91666666666667 | limit is 365 days, not one year; TBILLYIELD too |
+| [EP-31](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-31.cs) | `=RATE(360,-1000,150000)` | #NUM! | 0.005850253376759662 | 40 secant steps from 0.1 do not converge; with guess 0.01 it does |
+| [EP-32](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-32.cs) | `=IRR(A1:A51)` (-1000, then fifty times 30) | #VALUE! | 0.017232181975748412 | same 40-step secant method; with guess 0.02 it converges |
+| [EP-33](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-33.cs) | `=DATEVALUE("2024-03-05 13:45:00")` | 45356.572916666664 | 45356 | Microsoft DATEVALUE docs: the time part is ignored |
+| [EP-34](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-34.cs) | `=ROUNDUP(1E-300,0)` | 0 | 1 | ROUNDUP/ROUNDDOWN go through `decimal` (and `long`): `TRUNC(1E+20,0)` and `ROUNDUP(1E+30,0)` = #VALUE! |
+| [EP-35](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-35.cs) | `=MIN("a")` | 0 | #VALUE! | non-numeric text arguments are skipped: `SUM("a",1)` = 1, `MAX("a",1)` = 1 (AVERAGE("a",1) is #VALUE!, as expected) |
+| [EP-36](https://github.com/Frostbyrne/formula-conformance/blob/main/findings/repro/epplus/EP-36.cs) | `=DURATION(DATE(2018,7,1),DATE(2048,1,1),0.08,0.09,2,1)` | 10.921573966569406 | 10.9191453 (Microsoft DURATION example) | coupon times offset by `YEARFRAC(...,1)*freq - COUPNUM`, not an integer for basis 1; `MDURATION(DATE(2008,1,1),DATE(2016,1,1),0.08,0.09,2,1)` = 5.73392 (Microsoft: 5.73567) |
+
+The same source files are unchanged on develop8 and develop9 as of 2026-12-10. The full write-up with source references and the outputs of every program is https://github.com/Frostbyrne/formula-conformance/blob/main/findings/epplus.md.
+```
+
 ## KNOWN items: no new report
 
 | id | where it is tracked |
@@ -663,6 +773,7 @@ IC-8 / FM-9 (UNICHAR of a lone surrogate: only Microsoft documentation says #N/A
 POI-20 / EX-32 / CX-U1 / NP-U1 are the same FV/PMT/PV cancellation for tiny rates in POI, excelize, ClosedXML and NPOI. EX-31 is excelize's
 NORM.S.INV relative error of about 1e-9, which is at the accuracy-note level.
 UV-U1 is the same FV/PV cancellation in Univer 1.6.3 (1.7.0-alpha.1 fixes PMT but not FV/PV).
+EP-U1 is the same PMT/FV/PV cancellation in EPPlus 8.7.3 (and 9.0.0-preview2).
 
 
 ## Log
@@ -680,6 +791,8 @@ UV-U1 is the same FV/PV cancellation in Univer 1.6.3 (1.7.0-alpha.1 fixes PMT bu
 | 2026-12-10 | audreyt/socialcalc | filed (SC items merged into one issue): https://github.com/audreyt/socialcalc/issues/4 |
 | 2026-12-10 | HyperFormula | not filed. Monitor: the tracker already has 6 issues for these findings, so fold anything new into comments. HF-9 (EFFECT(0,n) returns 0, not #NUM!) and the FIND/ROUND part of HF-4 could not be re-verified on the latest release: 4.0.0 (2026) is proprietary, and the `gpl-v3` key now returns #LIC!. Matrix stays on 3.5.0, the last GPL release. No comment posted. |
 | — | LibreOffice | skipped: tracker bans AI-written reports |
+| 2026-12-11 | apache/poi#1651, #1652 | MERGED by pjfanning (#1651 at 23:59Z as 8f9def1; #1652 at 00:02Z as c41d844). Verified: built trunk (6.1.0-SNAPSHOT) and ran POI-1, 2, 4, 6, 7, 9, 10 and 18 against it; all return the expected values. Marked FIXED upstream in CLASSIFICATION.md. |
+| 2026-12-11 | nissl-lab/npoi#1976 | #1972 merged. Re-ran on master 3e32520 (built from source): NP-1, 2, 3, 4, 5, 7, 8, 9, 10, 17 and inherited NP-13, 15, 18 all still reproduce. One comment, which points to the merged POI fixes for porting: https://github.com/nissl-lab/npoi/issues/1976#issuecomment-7609889115 |
 | 2026-12-10 | OASIS ODF TC (OpenFormula spec errata) | not filed: the office-comment list needs an email subscription (human step). Errata: ODF 1.2 Part 2 BINOM.DIST.RANGE example 0.20307698 should be 0.20307968; GAMMADIST(9,4,3,FALSE()) example 0.390661 should be 0.0746806 (density). Details in release v1.3.1. |
 | 2026-12-10 | dream-num/univer | filed: https://github.com/dream-num/univer/issues/8576 (UV-1 ERF small-x precision, UV-2 ROUNDUP/CEILING of tiny values; both still fail on 1.7.0-alpha.1. The issue also reports three 1.7.0-alpha.1 regressions in MAX error propagation, POISSON and HYPGEOMDIST). UV-5 and UV-7..10 are fixed on dev and were not filed. UV-1, UV-2 and UV-5 were spot-checked independently through the harness. |
 | 2026-12-10 | nissl-lab/npoi | filed through the bug_report template: https://github.com/nissl-lab/npoi/issues/1976 (NP-1..5, 7..10, 17 new; NP-6/#1877 and NP-14/#1273 noted; inherited POI rows listed with apache/poi#1651). No separate comment on #1877, since the issue cross-links it. Spot-checked NP-1, NP-2, NP-5 and NP-7 independently through the harness before filing. |

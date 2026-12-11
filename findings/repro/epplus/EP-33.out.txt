@@ -1,0 +1,10 @@
+EPPlus 8.7.3, .NET 10.0.9
+=DATEVALUE("2024-03-05 13:45:00")
+    EPPlus:   Number 45356.572916666664
+    expected: 45356 (exact case ex.date.0028)
+=DATEVALUE("2004-12-25 12:34:56")=DATE(2004,12,25)
+    EPPlus:   Boolean FALSE
+    expected: TRUE (OpenFormula case of.date.0023)
+=DATEVALUE("8/22/2011")
+    EPPlus:   Number 40777
+    expected: 40777 (Microsoft example; works)

@@ -1,0 +1,13 @@
+EPPlus 8.7.3, .NET 10.0.9
+=DOLLARDE(1.1,3)
+    EPPlus:   Number 1.333
+    expected: 1.3333333333333333 (OpenFormula case of.financial.0237)
+=DOLLARDE(-1.1,10)
+    EPPlus:   Number -2.1
+    expected: -1.1 (OpenFormula case of.financial.0238)
+=DOLLARDE(-1.02,16)
+    EPPlus:   Number -2.125
+    expected: -1.125
+=DOLLARDE(1.02,16)
+    EPPlus:   Number 1.125
+    expected: 1.125 (Microsoft example; works)

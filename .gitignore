@@ -37,3 +37,13 @@ harness/dotnet-npoi/.repro-home/
 harness/dotnet-npoi/.repro-artifacts/
 # univer harness: pre-release install used only to re-check findings (main.js --root .dev-check)
 harness/js-univer/.dev-check/
+harness/dotnet-epplus/.nuget/
+harness/dotnet-epplus/.dotnet-home/
+harness/dotnet-epplus/obj/
+harness/dotnet-epplus/bin/
+# epplus standalone repro: fresh NuGet cache + file-based app build outputs (regenerable)
+harness/dotnet-epplus/.repro-nuget/
+harness/dotnet-epplus/.repro-home/
+harness/dotnet-epplus/.repro-artifacts/
+# epplus harness: build against the 9.0.0 pre-release used only to re-check findings
+harness/dotnet-epplus/.preview-check/

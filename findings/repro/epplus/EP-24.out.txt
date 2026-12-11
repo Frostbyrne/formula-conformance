@@ -1,0 +1,19 @@
+EPPlus 8.7.3, .NET 10.0.9
+=FIXED(125.45,-1)
+    EPPlus:   Text "120"
+    expected: "130"
+=FIXED(-125.45,-1)
+    EPPlus:   Text "-120"
+    expected: "-130"
+=FIXED(125.45,-1.1)
+    EPPlus:   Text "120"
+    expected: "130" (OpenFormula case of.text.0967)
+=FIXED(2.5,0)
+    EPPlus:   Text "2"
+    expected: "3"
+=FIXED(0.125,2)
+    EPPlus:   Text "0.12"
+    expected: "0.13"
+=FIXED(1234.567,-1)
+    EPPlus:   Text "1,230"
+    expected: "1,230" (Microsoft example; works)

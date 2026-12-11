@@ -1,0 +1,13 @@
+EPPlus 8.7.3, .NET 10.0.9
+=FISHER(0)
+    EPPlus:   Error #NUM!
+    expected: 0 (OpenFormula case of.stats.0680)
+=FISHER(-0.47)
+    EPPlus:   Error #NUM!
+    expected: -0.5100703366133071
+=FISHER(0.47)+FISHER(-0.47)
+    EPPlus:   Error #NUM!
+    expected: 0 (OpenFormula case of.stats.0683)
+=FISHER(0.75)
+    EPPlus:   Number 0.9729550745276566
+    expected: 0.9729550745276566 (Microsoft example; works)

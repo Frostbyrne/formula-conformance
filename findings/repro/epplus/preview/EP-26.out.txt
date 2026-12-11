@@ -1,0 +1,13 @@
+EPPlus 9.0.0-preview2, .NET 10.0.9
+=NORM.S.DIST(-10,TRUE)
+    EPPlus:   Number 0
+    expected: 7.619853024160525E-24 (exact case ex.stats.0009)
+=NORMSDIST(-8)
+    EPPlus:   Number 6.106226635438361E-16
+    expected: 6.220960574271784E-16 (exact case ex.stats.0012)
+=NORM.DIST(-3,2,0.5,TRUE)
+    EPPlus:   Number 0
+    expected: 7.619853024160525E-24 (exact case ex.stats.0126)
+=ERFC(10/SQRT(2))/2
+    EPPlus:   Number 7.619853024160555E-24
+    expected: 7.6198530241605E-24 (EPPlus's own ERFC is accurate in the tail)

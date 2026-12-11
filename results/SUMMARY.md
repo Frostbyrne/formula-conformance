@@ -20,6 +20,7 @@ CONTESTED cases are counted in the denominator but never as PASS). See driver/ru
 | closedxml-0.105.1 (ClosedXML 0.105.1) | excel | 163/793 | 48/439 | 122/164 | 471/506 | 185/248 | 2/6 | 991/2156 |
 | npoi-2.8.1 (NPOI 2.8.1 (XSSFWorkbook + XSSFFormulaEvaluator; .NET 10.0.9)) | excel | 212/793 | 79/439 | 123/164 | 457/506 | 151/248 | 4/6 | 1026/2156 |
 | univer-1.6.3 (Univer 1.6.3 (@univerjs/core 1.6.3, engine-formula + sheets + sheets-formula, headless Node, locale en-US)) | excel | 552/793 | 327/439 | 125/164 | 475/506 | 209/248 | 3/6 | 1691/2156 |
+| epplus-8.7.3 (EPPlus 8.7.3 (ExcelPackage + ExcelWorksheet.Calculate; .NET 10.0.9)) | excel | 558/793 | 261/439 | 123/164 | 440/506 | 171/248 | 2/6 | 1555/2156 |
 
 ## Status totals
 
@@ -40,6 +41,7 @@ CONTESTED cases are counted in the denominator but never as PASS). See driver/ru
 | closedxml-0.105.1 | 991 | 32 | 20 | 995 | 3 | 66 | 49 | 0 | 0 |
 | npoi-2.8.1 | 1026 | 50 | 93 | 1 | 1 | 61 | 924 | 0 | 0 |
 | univer-1.6.3 | 1691 | 249 | 93 | 46 | 2 | 75 | 0 | 0 | 0 |
+| epplus-8.7.3 | 1555 | 230 | 196 | 96 | 4 | 75 | 0 | 0 | 0 |
 
 ## Engine x family x status
 
@@ -268,6 +270,21 @@ Top non-PASS functions: NORM.S.INV WRONG_VALUE x13; ODDFPRICE WRONG_VALUE x13; T
 
 Contested cases matched: decimal: 15; exact: 21; excel-documented: 1; none: 23; openformula: 2; utf16: 13
 
+### epplus-8.7.3
+
+| family | PASS | WRONG_VALUE | WRONG_ERROR | UNSUPPORTED | DIALECT_DIFF | CONTESTED | ERROR | CRASH | TIMEOUT |
+|---|---|---|---|---|---|---|---|---|---|
+| stats | 558 | 89 | 62 | 83 | 0 | 1 | 0 | 0 | 0 |
+| financial | 261 | 92 | 70 | 9 | 1 | 6 | 0 | 0 | 0 |
+| rounding | 123 | 10 | 9 | 0 | 0 | 22 | 0 | 0 | 0 |
+| date | 440 | 24 | 28 | 0 | 2 | 12 | 0 | 0 | 0 |
+| text | 171 | 14 | 26 | 4 | 0 | 33 | 0 | 0 | 0 |
+| numeric | 2 | 1 | 1 | 0 | 1 | 1 | 0 | 0 | 0 |
+
+Top non-PASS functions: WEEKNUM WRONG_ERROR x24; TDIST WRONG_VALUE x20; ODDFPRICE WRONG_VALUE x14; YIELD WRONG_ERROR x14; LOGNORMDIST UNSUPPORTED x13; LEGACY.CHIINV UNSUPPORTED x11; CHISQINV UNSUPPORTED x11; SEARCH WRONG_ERROR x10; ODDLPRICE WRONG_VALUE x10; ODDLYIELD WRONG_VALUE x10; LOGINV UNSUPPORTED x10; TINV UNSUPPORTED x9
+
+Contested cases matched: decimal: 15; exact: 11; no-feb29-365: 1; no-feb29-365,openformula: 2; none: 28; openformula: 6; simple-case-mapping: 6; utf16: 6
+
 ## Judged under every basis order
 
 The same answers re-judged under each dialect's basis order (`scripts/analyze.py`; `results/rescored.json`).
@@ -277,6 +294,7 @@ The same answers re-judged under each dialect's basis order (`scripts/analyze.py
 | engine | claimed dialect | stats | financial | rounding | date | text | numeric | all |
 |---|---|---|---|---|---|---|---|---|
 | closedxml-0.105.1 | excel | 163/793 (21%) | 48/439 (11%) | 122/164 (74%) | 471/506 (93%) | 185/248 (75%) | 2/6 (33%) | 991/2156 (46%) |
+| epplus-8.7.3 | excel | 558/793 (70%) | 261/439 (59%) | 123/164 (75%) | 440/506 (87%) | 171/248 (69%) | 2/6 (33%) | 1555/2156 (72%) |
 | excelize-2.11.1 | excel | 534/793 (67%) | 282/439 (64%) | 121/164 (74%) | 475/506 (94%) | 182/248 (73%) | 2/6 (33%) | 1596/2156 (74%) |
 | fast-formula-parser-1.0.19 | excel | 278/793 (35%) | 29/439 (7%) | 118/164 (72%) | 399/506 (79%) | 161/248 (65%) | 3/6 (50%) | 988/2156 (46%) |
 | formulajs-4.6.1 | excel | 411/793 (52%) | 180/439 (41%) | 131/164 (80%) | 403/506 (80%) | 167/248 (67%) | 3/6 (50%) | 1295/2156 (60%) |
@@ -297,6 +315,7 @@ The same answers re-judged under each dialect's basis order (`scripts/analyze.py
 | engine | claimed dialect | stats | financial | rounding | date | text | numeric | all |
 |---|---|---|---|---|---|---|---|---|
 | closedxml-0.105.1 | excel | 163/793 (21%) | 49/439 (11%) | 113/164 (69%) | 465/506 (92%) | 181/247 (73%) | 3/7 (43%) | 974/2156 (45%) |
+| epplus-8.7.3 | excel | 558/793 (70%) | 262/439 (60%) | 112/164 (68%) | 436/506 (86%) | 172/247 (70%) | 3/7 (43%) | 1543/2156 (72%) |
 | excelize-2.11.1 | excel | 534/793 (67%) | 282/439 (64%) | 110/164 (67%) | 470/506 (93%) | 177/247 (72%) | 1/7 (14%) | 1574/2156 (73%) |
 | fast-formula-parser-1.0.19 | excel | 279/793 (35%) | 30/439 (7%) | 109/164 (66%) | 395/506 (78%) | 156/247 (63%) | 3/7 (43%) | 972/2156 (45%) |
 | formulajs-4.6.1 | excel | 412/793 (52%) | 180/439 (41%) | 120/164 (73%) | 399/506 (79%) | 168/247 (68%) | 4/7 (57%) | 1283/2156 (60%) |
@@ -317,6 +336,7 @@ The same answers re-judged under each dialect's basis order (`scripts/analyze.py
 | engine | claimed dialect | stats | financial | rounding | date | text | numeric | all |
 |---|---|---|---|---|---|---|---|---|
 | closedxml-0.105.1 | excel | 163/793 (21%) | 49/439 (11%) | 113/164 (69%) | 465/506 (92%) | 181/247 (73%) | 3/7 (43%) | 974/2156 (45%) |
+| epplus-8.7.3 | excel | 558/793 (70%) | 262/439 (60%) | 112/164 (68%) | 436/506 (86%) | 172/247 (70%) | 3/7 (43%) | 1543/2156 (72%) |
 | excelize-2.11.1 | excel | 534/793 (67%) | 282/439 (64%) | 110/164 (67%) | 470/506 (93%) | 177/247 (72%) | 1/7 (14%) | 1574/2156 (73%) |
 | fast-formula-parser-1.0.19 | excel | 278/793 (35%) | 30/439 (7%) | 109/164 (66%) | 395/506 (78%) | 156/247 (63%) | 3/7 (43%) | 971/2156 (45%) |
 | formulajs-4.6.1 | excel | 411/793 (52%) | 180/439 (41%) | 120/164 (73%) | 399/506 (79%) | 168/247 (68%) | 4/7 (57%) | 1282/2156 (59%) |
@@ -349,3 +369,4 @@ The same answers re-judged under each dialect's basis order (`scripts/analyze.py
 | closedxml | 10 | 0 | 2 | 1 |
 | npoi | 26 | 3 | 0 | 1 |
 | univer | 7 | 1 | 2 | 1 |
+| epplus | 35 | 1 | 0 | 1 |

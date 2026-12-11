@@ -1,0 +1,22 @@
+EPPlus 9.0.0-preview2, .NET 10.0.9
+=SUM({10000000001,1})
+    EPPlus:   Error #VALUE!
+    expected: 10000000002
+=SUM({2147483648,1})
+    EPPlus:   Error #VALUE!
+    expected: 2147483649
+=SUM({2147483647,1})
+    EPPlus:   Number 2147483648
+    expected: 2147483648 (last integer that parses)
+=SUM({10000000001.0,1})
+    EPPlus:   Number 10000000002
+    expected: 10000000002 (a decimal token parses)
+=ISNUMBER({10000000001})
+    EPPlus:   Error #VALUE!
+    expected: TRUE
+=STDEV({10000000001,10000000002,10000000003,10000000004,10000000005,10000000006,10000000007,10000000008,10000000009,10000000010})
+    EPPlus:   Error #VALUE!
+    expected: 3.0276503540974917 (OpenFormula case of.stats.0868)
+=10000000001+1
+    EPPlus:   Number 10000000002
+    expected: 10000000002 (the same literal outside an array constant is fine)

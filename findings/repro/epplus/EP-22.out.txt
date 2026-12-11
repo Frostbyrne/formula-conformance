@@ -1,0 +1,16 @@
+EPPlus 8.7.3, .NET 10.0.9
+=VARA(A1:A10)   cells A1..A10 (10 cells: 1345,1301,1368,1322,1310,1370,1318,1350,1303,1299)
+    EPPlus:   Error #DIV/0!
+    expected: 754.2666666666667 (Microsoft VARA example)
+=VARPA(A1:A10)   cells A1..A10 (10 cells: 1345,1301,1368,1322,1310,1370,1318,1350,1303,1299)
+    EPPlus:   Error #DIV/0!
+    expected: 678.84 (Microsoft VARPA example)
+=VARA(B5:C6)   cells B5=3, B6=TRUE, C5=5, C6=7
+    EPPlus:   Error #DIV/0!
+    expected: 6.666666666666667 (TRUE counts as 1; OpenFormula case of.stats.0912)
+=VARA({3,1,5,7})
+    EPPlus:   Error #DIV/0!
+    expected: 6.666666666666667
+=VARA(3,1,5,7)
+    EPPlus:   Number 6.666666666666667
+    expected: 6.666666666666667 (several arguments work)

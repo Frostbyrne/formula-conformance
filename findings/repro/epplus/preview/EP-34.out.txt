@@ -1,0 +1,19 @@
+EPPlus 9.0.0-preview2, .NET 10.0.9
+=ROUNDUP(1E-300,0)
+    EPPlus:   Number 0
+    expected: 1 (exact case ex.rounding.0043)
+=ROUNDUP(-1E-300,0)
+    EPPlus:   Number 0
+    expected: -1
+=TRUNC(1E+20,0)
+    EPPlus:   Error #VALUE!
+    expected: 1E+20 (exact case ex.rounding.0060)
+=ROUNDDOWN(1E+20,0)
+    EPPlus:   Error #VALUE!
+    expected: 1E+20
+=ROUNDUP(1E+30,0)
+    EPPlus:   Error #VALUE!
+    expected: 1E+30
+=TRUNC(1E+20)
+    EPPlus:   Number 1E+20
+    expected: 1E+20 (one-argument TRUNC works)

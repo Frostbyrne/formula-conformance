@@ -1,0 +1,22 @@
+EPPlus 9.0.0-preview2, .NET 10.0.9
+=TDIST(1.959999998,60,2)
+    EPPlus:   Number 0.9726775364928585
+    expected: 0.054644930 (Microsoft TDIST example, two-tailed; exact 0.05464492997592087, case ex.stats.0155)
+=TDIST(1.959999998,60,1)
+    EPPlus:   Number 0.9726775364928585
+    expected: 0.027322465 (Microsoft TDIST example, one-tailed; exact 0.027322464987960433)
+=TDIST(2,2,2)
+    EPPlus:   Number 0.9082482915595492
+    expected: 0.18350341907227397 (exact case ex.stats.0167)
+=TDIST(2,2,1)
+    EPPlus:   Number 0.9082482915595492
+    expected: 0.09175170953613698 (exact case ex.stats.0168)
+=TDIST(2,2,3)
+    EPPlus:   Number 0.9082482915595492
+    expected: #NUM! (tails must be 1 or 2)
+=T.DIST(2,2,TRUE)
+    EPPlus:   Number 0.9082482915595492
+    expected: 0.908248290463863 (left-tail CDF: the value TDIST returns above)
+=T.DIST.2T(2,2)
+    EPPlus:   Number 0.18350341688090155
+    expected: 0.18350341907227397 (the value TDIST(2,2,2) should return)

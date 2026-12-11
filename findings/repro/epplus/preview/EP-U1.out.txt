@@ -1,0 +1,10 @@
+EPPlus 9.0.0-preview2, .NET 10.0.9
+=PMT(1E-15,360,100000)
+    EPPlus:   Number -250.1999792984609
+    expected: -277.7777777778279 (exact case ex.financial.0027)
+=FV(1E-15,360,-100)
+    EPPlus:   Number 39968.028886505635
+    expected: 36000.00000000646 (exact case ex.financial.0028)
+=PV(1E-9,360,-1000,0,0)
+    EPPlus:   Number 359999.96483848663
+    expected: 359999.93502000783 (exact case ex.financial.0006)

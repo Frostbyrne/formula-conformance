@@ -1,0 +1,10 @@
+EPPlus 8.7.3, .NET 10.0.9
+=FIND("","abc",3)
+    EPPlus:   Number 1
+    expected: 3 (Microsoft FIND: empty find_text matches the character numbered start_num; exact case ex.text.0056)
+=SEARCH("","abc",3)
+    EPPlus:   Int32 3
+    expected: 3
+=FIND("","abc")
+    EPPlus:   Number 1
+    expected: 1 (works)

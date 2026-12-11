@@ -1,0 +1,19 @@
+EPPlus 8.7.3, .NET 10.0.9
+=MIN("a")
+    EPPlus:   Number 0
+    expected: #VALUE! (OpenFormula case of.stats.0781)
+=MAX("a",1)
+    EPPlus:   Number 1
+    expected: #VALUE!
+=MAXA("a")
+    EPPlus:   Number 0
+    expected: #VALUE! (OpenFormula case of.stats.0772)
+=SUM("a",1)
+    EPPlus:   Number 1
+    expected: #VALUE!
+=AVERAGE("a",1)
+    EPPlus:   Error #VALUE!
+    expected: #VALUE! (works)
+=SUM("3",1)
+    EPPlus:   Number 4
+    expected: 4 (numeric text is converted; works)

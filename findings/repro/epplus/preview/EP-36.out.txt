@@ -1,0 +1,13 @@
+EPPlus 9.0.0-preview2, .NET 10.0.9
+=DURATION(DATE(2018,7,1),DATE(2048,1,1),0.08,0.09,2,1)
+    EPPlus:   Number 10.921573966569406
+    expected: 10.9191453 (Microsoft DURATION example; exact 10.919145281591932)
+=MDURATION(DATE(2008,1,1),DATE(2016,1,1),0.08,0.09,2,1)
+    EPPlus:   Number 5.733923577059269
+    expected: 5.73567 (Microsoft MDURATION example; exact 5.735669813918838)
+=YEARFRAC(DATE(2018,7,1),DATE(2048,1,1),1)*2-COUPNUM(DATE(2018,7,1),DATE(2048,1,1),2,1)
+    EPPlus:   Number 0.00485736995496211
+    expected: 0 for a settlement on a coupon date (the offset EPPlus adds to every coupon time)
+=DURATION(DATE(2018,7,1),DATE(2048,1,1),0.08,0.09,2,0)
+    EPPlus:   Number 10.919145281591925
+    expected: 10.919145281591932 (basis 0: same cash flows, works)

@@ -1,0 +1,16 @@
+EPPlus 9.0.0-preview2, .NET 10.0.9
+=WORKDAY(DATE(2006,12,31),-5)
+    EPPlus:   Number 39075
+    expected: 39076 (2006-12-25, a Monday; OpenFormula case of.date.0080)
+=WORKDAY(DATE(2024,3,9),5)
+    EPPlus:   Number 45367
+    expected: 45366 (2024-03-15, a Friday)
+=WORKDAY(DATE(2024,3,10),10)
+    EPPlus:   Number 45375
+    expected: 45373 (2024-03-22, a Friday)
+=WEEKDAY(WORKDAY(DATE(2024,3,9),5),2)
+    EPPlus:   Int32 6
+    expected: 5 (Friday); 6 or 7 is a weekend day
+=WORKDAY(DATE(2024,3,8),5)
+    EPPlus:   Number 45366
+    expected: 45366 (from a Friday; works)

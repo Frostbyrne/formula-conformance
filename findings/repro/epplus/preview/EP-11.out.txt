@@ -1,0 +1,22 @@
+EPPlus 9.0.0-preview2, .NET 10.0.9
+=SEARCH("m?r","Profit Margin")
+    EPPlus:   Error #VALUE!
+    expected: 8 (excel-documented case xl.text.0069)
+=SEARCH("p*t","Profit Margin")
+    EPPlus:   Error #VALUE!
+    expected: 1 (excel-documented case xl.text.0070)
+=SEARCH("b?d","abcd")
+    EPPlus:   Error #VALUE!
+    expected: 2 (excel-documented case xl.text.0073)
+=SEARCH("~?","a?b")
+    EPPlus:   Error #VALUE!
+    expected: 2 (excel-documented case xl.text.0071)
+=SEARCH("~*","a*b")
+    EPPlus:   Error #VALUE!
+    expected: 2 (excel-documented case xl.text.0072)
+=SEARCH("?","abc")
+    EPPlus:   Error #VALUE!
+    expected: 1 (excel-documented case xl.text.0075)
+=SEARCH("margin","Profit Margin")
+    EPPlus:   Int32 8
+    expected: 8 (Microsoft SEARCH example; works)

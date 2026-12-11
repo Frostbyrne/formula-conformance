@@ -1,0 +1,10 @@
+EPPlus 9.0.0-preview2, .NET 10.0.9
+=YEARFRAC(DATE(2024,2,29),DATE(2025,2,28),1)
+    EPPlus:   Error #VALUE!
+    expected: 0.9972677595628415 (exact case ex.date.0272)
+=YEARFRAC(DATE(2024,2,29),DATE(2024,12,31),1)
+    EPPlus:   Error #VALUE!
+    expected: 0.8360655737704918 (306/366)
+=YEARFRAC(DATE(2024,2,28),DATE(2025,2,28),1)
+    EPPlus:   Number 1
+    expected: 1 (works)

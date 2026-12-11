@@ -1,0 +1,13 @@
+EPPlus 9.0.0-preview2, .NET 10.0.9
+=FDIST(15.2068649,6,4)
+    EPPlus:   Error #VALUE!
+    expected: 0.01 (Microsoft FDIST example)
+=FDIST(1,4,5)
+    EPPlus:   Error #VALUE!
+    expected: 0.4856571967592136 (right tail; excelize, formulas, hyperformula, ironcalc and univer return it for OpenFormula case of.stats.0658)
+=FDIST(1,4,5,TRUE)
+    EPPlus:   Number 0.5143428024218354
+    expected: Excel: FDIST takes exactly 3 arguments; EPPlus returns the left tail F.DIST(1,4,5,TRUE)
+=F.DIST(1,4,5,TRUE)
+    EPPlus:   Number 0.5143428024218354
+    expected: 0.5143428032407864 (left tail, for comparison: the value FDIST returns with 4 arguments)

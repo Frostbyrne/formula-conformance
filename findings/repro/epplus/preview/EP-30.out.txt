@@ -1,0 +1,10 @@
+EPPlus 9.0.0-preview2, .NET 10.0.9
+=TBILLPRICE(DATE(1995,12,31),DATE(1996,12,31),5%)
+    EPPlus:   Error #NUM!
+    expected: 94.91666666666667 (OpenFormula case of.financial.0420)
+=TBILLYIELD(DATE(1995,12,31),DATE(1996,12,31),94.92)
+    EPPlus:   Error #NUM!
+    expected: 0.052641396033242825 (OpenFormula case of.financial.0429)
+=TBILLPRICE(DATE(2008,3,31),DATE(2008,6,1),0.09)
+    EPPlus:   Number 98.45
+    expected: 98.45 (Microsoft example; works)

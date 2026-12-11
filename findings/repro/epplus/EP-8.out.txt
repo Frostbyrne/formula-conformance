@@ -1,0 +1,19 @@
+EPPlus 8.7.3, .NET 10.0.9
+=DATE(108,1,2)
+    EPPlus:   Number -654512
+    expected: 39449 (Microsoft DATE example; excel-documented case xl.date.0001)
+=DATE(1899,12,31)
+    EPPlus:   Number 0
+    expected: 693962 (year 3799; excel-documented case xl.date.0014)
+=DATE(0,1,1)
+    EPPlus:   Error #VALUE!
+    expected: 1 (year 1900)
+=DATE(1900,1,1)
+    EPPlus:   Number 1
+    expected: 1
+=DATE(-1,1,1)
+    EPPlus:   Error #VALUE!
+    expected: #NUM! (excel-documented case xl.date.0017)
+=DATE(10000,1,1)
+    EPPlus:   Error #VALUE!
+    expected: #NUM! (excel-documented case xl.date.0018)
