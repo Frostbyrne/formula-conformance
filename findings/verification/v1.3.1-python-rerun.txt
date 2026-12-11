@@ -1,0 +1,11 @@
+2026-12-11: live re-run of the four Python-harness engines after the v1.3.1 oracle correction.
+v1.3.1 had re-judged these four from their recorded answers because harness/py-rust was not built at the time.
+Rebuilt harness/py-rust (build.sh), ran `driver/run.py --impls harness/py-rust/impls.json --all` into a scratch directory,
+and compared every row (status and engine answer) with results/<impl>.jsonl:
+
+formulas-1.3.4      2156 rows, 0 differences  (of.stats.0593 PASS 0.20307968, of.stats.0697 PASS 0.0746806025517959)
+pycel-1.0b30        2156 rows, 0 differences  (both #NAME?, UNSUPPORTED)
+xlcalculator-0.5.0  2156 rows, 0 differences  (both #NAME?, UNSUPPORTED)
+ironcalc-0.9.1-py   2156 rows, 0 differences  (both PASS)
+
+So the published v1.3.1/v1.4.0 numbers for these engines match a live run.
