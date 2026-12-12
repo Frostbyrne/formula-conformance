@@ -65,6 +65,14 @@ its shipped code was read to tell which 3.5.0 defects it fixes.
 * pycel: ERF(lower, upper) and TEXT() rounding .5 ties away from zero (PC-5, PC-6), [dgorissen/pycel#199](https://github.com/dgorissen/pycel/pull/199). Merged 2026-12-10 and verified on master.
 * Apache POI: NORMSDIST for negative z, NORM.S.DIST(z,cumulative), CODE returning a number, NETWORKDAYS with reversed dates, WEEKNUM(…,21) (POI-1, 2, 4, 6, 7), [apache/poi#1651](https://github.com/apache/poi/pull/1651). Merged 2026-12-10.
 * Apache POI: IPMT/PPMT fv and type, single-value STDEVP/VARP family, FREQUENCY with unsorted bins (POI-9, 10, 18), [apache/poi#1652](https://github.com/apache/poi/pull/1652). Merged 2026-12-11. All eight reproducers return the expected values on a trunk build.
+* Apache POI: dotted function names in the parser (VAR.P, VAR.S, T.INV ...), MAXA/MINA text in references, NETWORKDAYS duplicate holidays, FIXED fractional decimals, DOLLARDE/DOLLARFR power-of-ten fractions, TREND numeric const (POI-3, 8, 14, 15, 17, 19), [apache/poi#1654](https://github.com/apache/poi/pull/1654). Merged 2026-12-11.
+  **Correction:** the maintainer checked the PR in Excel and fixed three of our results himself in [2030888](https://github.com/apache/poi/commit/2030888280393529e3f3b5662a172df135dee86f):
+  * Our MAXA/MINA change also counted text inside array constants as 0 (Excel ignores it: `MAXA({"a",-1})` = -1). That was a regression we introduced.
+  * Our duplicate-holiday fix missed the same day given at two times of day.
+  * We left `TREND(y,x,new_x,)` with an empty const as #VALUE! (Excel: TRUE).
+  The lab's expected values were not wrong: its MAXA/MINA cases use only references. But it had no cases for these three situations, so it could not catch the slips. Cases for them are listed under "Coverage gaps" in findings/CLASSIFICATION.md.
+* pycel: arithmetic results that are not finite numbers return #NUM! (PC-8), [dgorissen/pycel#200](https://github.com/dgorissen/pycel/pull/200). Merged 2026-12-11 and verified on master 2c9713a.
+* EPPlus: the maintainers report that most items in [#2643](https://github.com/EPPlusSoftware/EPPlus/issues/2643) are verified against Excel and fixed for the next EPPlus 8 release. They will be re-tested when it ships.
 
 Open upstream threads are listed in [OUTREACH.md](OUTREACH.md).
 
