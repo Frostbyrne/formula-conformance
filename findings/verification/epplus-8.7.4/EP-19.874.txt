@@ -1,0 +1,25 @@
+EPPlus 8.7.4, .NET 10.0.9
+=UNICHAR(40000)
+    EPPlus:   Text "鱀" (code points U+9C40)
+    expected: "\u9C40" (a CJK ideograph)
+=UNICHAR(128512)
+    EPPlus:   Text "😀" (code points U+1F600)
+    expected: U+1F600 (exact case ex.text.0109)
+=ISERROR(UNICHAR(1114112))
+    EPPlus:   Boolean TRUE
+    expected: TRUE (UNICHAR(1114112) is #VALUE!; excel-documented case xl.text.0082)
+=ISTEXT(UNICHAR(1114112))
+    EPPlus:   Boolean FALSE
+    expected: FALSE
+=ISERROR(UNICODE(""))
+    EPPlus:   Boolean TRUE
+    expected: TRUE (exact case ex.text.0104)
+=UNICODE(UNICHAR(128512))
+    EPPlus:   Int32 128512
+    expected: 128512 (exact case ex.text.0113)
+=UNICHAR(0)
+    EPPlus:   Error #VALUE!
+    expected: #VALUE! (excel-documented case xl.text.0080)
+=UNICHAR(66)
+    EPPlus:   Text "B"
+    expected: "B" (Microsoft example; works)

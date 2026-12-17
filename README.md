@@ -72,7 +72,11 @@ its shipped code was read to tell which 3.5.0 defects it fixes.
   * We left `TREND(y,x,new_x,)` with an empty const as #VALUE! (Excel: TRUE).
   The lab's expected values were not wrong: its MAXA/MINA cases use only references. But it had no cases for these three situations, so it could not catch the slips. Cases for them are listed under "Coverage gaps" in findings/CLASSIFICATION.md.
 * pycel: arithmetic results that are not finite numbers return #NUM! (PC-8), [dgorissen/pycel#200](https://github.com/dgorissen/pycel/pull/200). Merged 2026-12-11 and verified on master 2c9713a.
-* EPPlus: the maintainers report that most items in [#2643](https://github.com/EPPlusSoftware/EPPlus/issues/2643) are verified against Excel and fixed for the next EPPlus 8 release. They will be re-tested when it ships.
+* EPPlus 8.7.4 ([#2643](https://github.com/EPPlusSoftware/EPPlus/issues/2643), closed as completed): re-tested 2026-12-17.
+  * 31 of the 35 NEW items are fully fixed. The suite pass rate went from 1555/2156 (72%) on 8.7.3 to 1722/2156 (80%), with 171 cases newly passing.
+  * Still differing: EP-2 (4-argument FDIST accepted), EP-7 (BINOM.DIST overflows for large n), EP-14 (`VALUE("1 1/2")` is read as a date), EP-35 (`MAXA("a")` is 0) and EP-10 (`CEILING(1E-300,1)` is 0).
+  * New in 8.7.4: `T.DIST.2T`/`T.DIST.RT` near 0 lose the small-x term (`T.DIST.2T(1E-8,4)` = 1).
+  * Reported in one follow-up comment. Data: `findings/verification/epplus-8.7.4/`. The matrix row stays at 8.7.3, the release that was triaged.
 
 Open upstream threads are listed in [OUTREACH.md](OUTREACH.md).
 
