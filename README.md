@@ -71,6 +71,8 @@ its shipped code was read to tell which 3.5.0 defects it fixes.
   * Our duplicate-holiday fix missed the same day given at two times of day.
   * We left `TREND(y,x,new_x,)` with an empty const as #VALUE! (Excel: TRUE).
   The lab's expected values were not wrong: its MAXA/MINA cases use only references. But it had no cases for these three situations, so it could not catch the slips. Cases for them are listed under "Coverage gaps" in findings/CLASSIFICATION.md.
+* Apache POI: IPMT/PPMT period check and NETWORKDAYS sign for times on the same day (follow-ups to our own earlier changes), [apache/poi#1698](https://github.com/apache/poi/pull/1698). Merged 2026-12-18.
+  **Correction:** our IPMT/PPMT period check truncated per and nper, so it rejected valid fractional periods. The maintainer fixed it in [9f630a6](https://github.com/apache/poi/commit/9f630a62d7). Excel accepts 1 <= per < nper + 1 and doesn't truncate.
 * pycel: arithmetic results that are not finite numbers return #NUM! (PC-8), [dgorissen/pycel#200](https://github.com/dgorissen/pycel/pull/200). Merged 2026-12-11 and verified on master 2c9713a.
 * EPPlus 8.7.4 ([#2643](https://github.com/EPPlusSoftware/EPPlus/issues/2643), closed as completed): re-tested 2026-12-17.
   * 31 of the 35 NEW items are fully fixed. The suite pass rate went from 1555/2156 (72%) on 8.7.3 to 1722/2156 (80%), with 171 cases newly passing.
