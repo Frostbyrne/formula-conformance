@@ -7,11 +7,11 @@
  "unique_formulas": 2156,
  "seconds": 4.5,
  "counts": {
-  "PASS": 1555,
+  "PASS": 1556,
   "DIALECT_DIFF": 4,
   "CONTESTED": 75,
   "WRONG_VALUE": 230,
-  "WRONG_ERROR": 196,
+  "WRONG_ERROR": 195,
   "UNSUPPORTED": 96
  },
  "by_family": {
@@ -23,9 +23,9 @@
    "WRONG_ERROR": 28
   },
   "financial": {
-   "PASS": 261,
+   "PASS": 262,
    "WRONG_VALUE": 92,
-   "WRONG_ERROR": 70,
+   "WRONG_ERROR": 69,
    "CONTESTED": 6,
    "DIALECT_DIFF": 1,
    "UNSUPPORTED": 9
@@ -67,10 +67,10 @@
    "WRONG_ERROR": 13
   },
   "exact": {
-   "PASS": 845,
+   "PASS": 846,
    "CONTESTED": 50,
    "WRONG_VALUE": 108,
-   "WRONG_ERROR": 47,
+   "WRONG_ERROR": 46,
    "UNSUPPORTED": 6
   },
   "openformula": {

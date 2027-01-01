@@ -1,6 +1,6 @@
 # formula-conformance
 
-**Spreadsheet formula engine conformance, v1.4.0 (2026-12-10).**  How closely do open-source
+**Spreadsheet formula engine conformance, v1.4.1 (2027-01-01).**  How closely do open-source
 spreadsheet engines reproduce spreadsheet semantics, and where they differ, is it a missing function,
 a deliberate dialect choice, a contested point of the specification, or a bug?
 
@@ -27,15 +27,15 @@ a deliberate dialect choice, a contested point of the specification, or a bug?
 |---|---|---|---|---|---|---|
 | IronCalc 0.9.1 | 74% | 81% | 77% | 96% | 83% | 82% |
 | formulas 1.3.4 | 85% | 64% | 74% | 93% | 75% | 80% |
-| Univer 1.6.3 | 70% | 74% | 76% | 94% | 84% | 78% |
+| Univer 1.6.3 | 70% | 75% | 76% | 94% | 84% | 78% |
 | excelize 2.11.1 | 67% | 64% | 74% | 94% | 73% | 74% |
-| EPPlus 8.7.3 | 70% | 59% | 75% | 87% | 69% | 72% |
+| EPPlus 8.7.3 | 70% | 60% | 75% | 87% | 69% | 72% |
 | HyperFormula 3.5.0 (full precision) | 60% | 43% | 74% | 89% | 75% | 66% |
 | Formula.js 4.6.1 | 52% | 41% | 80% | 80% | 67% | 60% |
 | Apache POI 6.0.0 | 34% | 18% | 77% | 90% | 68% | 51% |
 | NPOI 2.8.1 | 27% | 18% | 75% | 90% | 61% | 48% |
 | ClosedXML 0.105.1 | 21% | 11% | 74% | 93% | 75% | 46% |
-| fast-formula-parser 1.0.19 | 35% | 7% | 72% | 79% | 65% | 46% |
+| fast-formula-parser 1.0.19 | 35% | 6% | 72% | 79% | 65% | 46% |
 | SocialCalc 3.2.0 | 13% | 31% | 66% | 77% | 60% | 41% |
 | xlcalculator 0.5.0 | 8% | 22% | 71% | 49% | 35% | 29% |
 | pycel 1.0b30 | 12% | 11% | 70% | 41% | 46% | 27% |

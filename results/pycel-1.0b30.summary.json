@@ -7,11 +7,11 @@
  "unique_formulas": 2156,
  "seconds": 22.1,
  "counts": {
-  "PASS": 584,
+  "PASS": 583,
   "CONTESTED": 67,
   "ERROR": 118,
   "WRONG_VALUE": 21,
-  "UNSUPPORTED": 1352,
+  "UNSUPPORTED": 1353,
   "DIALECT_DIFF": 2,
   "WRONG_ERROR": 12
  },
@@ -24,9 +24,9 @@
    "UNSUPPORTED": 215
   },
   "financial": {
-   "PASS": 48,
+   "PASS": 47,
    "WRONG_VALUE": 1,
-   "UNSUPPORTED": 352,
+   "UNSUPPORTED": 353,
    "ERROR": 35,
    "CONTESTED": 3
   },
@@ -71,11 +71,11 @@
    "CONTESTED": 4
   },
   "exact": {
-   "PASS": 281,
+   "PASS": 280,
    "CONTESTED": 50,
    "ERROR": 58,
    "WRONG_VALUE": 10,
-   "UNSUPPORTED": 651,
+   "UNSUPPORTED": 652,
    "WRONG_ERROR": 6
   },
   "openformula": {
@@ -308,6 +308,12 @@
    "n": 12
   },
   {
+   "family": "financial",
+   "function": "NPER",
+   "status": "UNSUPPORTED",
+   "n": 11
+  },
+  {
    "family": "stats",
    "function": "BETADIST",
    "status": "UNSUPPORTED",
@@ -330,12 +336,6 @@
    "function": "LOGINV",
    "status": "UNSUPPORTED",
    "n": 11
-  },
-  {
-   "family": "financial",
-   "function": "FV",
-   "status": "UNSUPPORTED",
-   "n": 10
   }
  ],
  "rows_written": 2156,

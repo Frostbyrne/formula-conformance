@@ -121,7 +121,7 @@
    "over_1e-12": 0
   },
   "NPER | bisection on the TVM equation": {
-   "rows": 5,
+   "rows": 6,
    "max_rel": 0.0,
    "over_1e-12": 0
   },

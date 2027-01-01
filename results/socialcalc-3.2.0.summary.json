@@ -7,11 +7,11 @@
  "unique_formulas": 2156,
  "seconds": 44.1,
  "counts": {
-  "PASS": 891,
+  "PASS": 892,
   "WRONG_VALUE": 47,
   "CONTESTED": 95,
   "UNSUPPORTED": 1048,
-  "WRONG_ERROR": 68,
+  "WRONG_ERROR": 67,
   "DIALECT_DIFF": 4,
   "ERROR": 3
  },
@@ -24,9 +24,9 @@
    "WRONG_ERROR": 40
   },
   "financial": {
-   "PASS": 135,
+   "PASS": 136,
    "WRONG_VALUE": 12,
-   "WRONG_ERROR": 9,
+   "WRONG_ERROR": 8,
    "CONTESTED": 6,
    "UNSUPPORTED": 277
   },
@@ -58,11 +58,11 @@
  },
  "by_basis": {
   "exact": {
-   "PASS": 508,
+   "PASS": 509,
    "WRONG_VALUE": 24,
    "CONTESTED": 73,
    "UNSUPPORTED": 466,
-   "WRONG_ERROR": 43,
+   "WRONG_ERROR": 42,
    "DIALECT_DIFF": 4,
    "ERROR": 1
   },

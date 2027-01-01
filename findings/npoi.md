@@ -14,10 +14,10 @@ cases end in `NotImplementedFunctionException` (status ERROR, 108 functions); of
 
 | run | order | stats | financial | rounding | date | text | numeric | all |
 |---|---|---|---|---|---|---|---|---|
-| npoi-2.8.1 | claimed (excel) | 212/793 (27%) | 79/439 (18%) | 123/164 (75%) | 457/506 (90%) | 151/248 (61%) | 4/6 (67%) | 1026/2156 (48%) |
-| poi-6.0.0 (for comparison) | claimed (excel) | 266/793 (34%) | 80/439 (18%) | 126/164 (77%) | 456/506 (90%) | 169/248 (68%) | 5/6 (83%) | 1102/2156 (51%) |
+| npoi-2.8.1 | claimed (excel) | 212/793 (27%) | 80/439 (18%) | 123/164 (75%) | 457/506 (90%) | 151/248 (61%) | 4/6 (67%) | 1027/2156 (48%) |
+| poi-6.0.0 (for comparison) | claimed (excel) | 266/793 (34%) | 81/439 (18%) | 126/164 (77%) | 456/506 (90%) | 169/248 (68%) | 5/6 (83%) | 1103/2156 (51%) |
 
-Non-PASS counts: ERROR 924 (834 not implemented, 83 parse errors, 7 escaped exceptions), WRONG_ERROR 93, CONTESTED 61, WRONG_VALUE 50,
+Non-PASS counts: ERROR 924 (834 not implemented, 83 parse errors, 7 escaped exceptions), WRONG_ERROR 92, CONTESTED 61, WRONG_VALUE 50,
 DIALECT_DIFF 1, UNSUPPORTED 1.
 
 Where NPOI and POI differ (142 rows).  Worse in NPOI (116): 76 PASS -> ERROR (71 rows of 13 functions POI implements and NPOI does not -
@@ -834,7 +834,7 @@ appear with a space before '(' are OpenFormula spec typos, not engine gaps.
 
 * Same as Apache POI (see poi.md (b)): arity is checked at parse time, so OpenFormula-only call forms are `FormulaParseException`s (60 rows);
   8 more parse errors are OpenFormula rows with a space before '(' or '.' as array separator; FLOOR/CEILING follow Excel's sign rules;
-  WEEKDAY(DATE(1900,1,1)) = 2 (DIALECT_DIFF); NPER with sign-inconsistent inputs; NETWORKDAYS with a weekend mask; the DOLLARFR(-1.33333,3)
+  WEEKDAY(DATE(1900,1,1)) = 2 (DIALECT_DIFF); NETWORKDAYS with a weekend mask; the DOLLARFR(-1.33333,3)
   and RATE spec typos.  The 15 dotted-name parse errors are NP-14.
 * FLOOR(-4.3,-0.1) = -4.2 (`Math.Floor(n / s) * s` on 42.99999999999999): binary noise on an exact-decimal multiple; classed (b) as for
   ClosedXML.  POI 6.0.0 and IronCalc return -4.3.

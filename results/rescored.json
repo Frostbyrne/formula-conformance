@@ -12,17 +12,17 @@
     "ERROR": 6
    },
    "all": {
-    "PASS": 991,
+    "PASS": 990,
     "CONTESTED": 66,
     "WRONG_ERROR": 20,
-    "WRONG_VALUE": 32,
-    "UNSUPPORTED": 995,
-    "DIALECT_DIFF": 3,
+    "WRONG_VALUE": 31,
+    "UNSUPPORTED": 996,
+    "DIALECT_DIFF": 4,
     "ERROR": 49
    },
    "financial": {
-    "UNSUPPORTED": 363,
-    "PASS": 48,
+    "UNSUPPORTED": 364,
+    "PASS": 47,
     "WRONG_VALUE": 6,
     "CONTESTED": 3,
     "ERROR": 19
@@ -37,9 +37,10 @@
    "text": {
     "CONTESTED": 33,
     "PASS": 185,
-    "WRONG_VALUE": 3,
+    "DIALECT_DIFF": 1,
     "WRONG_ERROR": 6,
-    "UNSUPPORTED": 21
+    "UNSUPPORTED": 21,
+    "WRONG_VALUE": 2
    },
    "rounding": {
     "PASS": 122,
@@ -67,17 +68,17 @@
     "ERROR": 6
    },
    "all": {
-    "PASS": 974,
+    "PASS": 973,
     "CONTESTED": 86,
     "WRONG_ERROR": 19,
-    "WRONG_VALUE": 31,
-    "UNSUPPORTED": 993,
-    "DIALECT_DIFF": 4,
+    "WRONG_VALUE": 30,
+    "UNSUPPORTED": 994,
+    "DIALECT_DIFF": 5,
     "ERROR": 49
    },
    "financial": {
-    "UNSUPPORTED": 362,
-    "PASS": 49,
+    "UNSUPPORTED": 363,
+    "PASS": 48,
     "WRONG_VALUE": 6,
     "CONTESTED": 3,
     "ERROR": 19
@@ -106,8 +107,9 @@
    "text": {
     "PASS": 181,
     "CONTESTED": 38,
-    "WRONG_VALUE": 3,
+    "DIALECT_DIFF": 1,
     "UNSUPPORTED": 20,
+    "WRONG_VALUE": 2,
     "WRONG_ERROR": 5
    }
   },
@@ -120,17 +122,17 @@
     "ERROR": 6
    },
    "all": {
-    "PASS": 974,
+    "PASS": 973,
     "CONTESTED": 86,
     "WRONG_ERROR": 19,
-    "WRONG_VALUE": 31,
-    "UNSUPPORTED": 993,
-    "DIALECT_DIFF": 4,
+    "WRONG_VALUE": 30,
+    "UNSUPPORTED": 994,
+    "DIALECT_DIFF": 5,
     "ERROR": 49
    },
    "financial": {
-    "UNSUPPORTED": 362,
-    "PASS": 49,
+    "UNSUPPORTED": 363,
+    "PASS": 48,
     "WRONG_VALUE": 6,
     "CONTESTED": 3,
     "ERROR": 19
@@ -159,8 +161,9 @@
    "text": {
     "PASS": 181,
     "CONTESTED": 38,
-    "WRONG_VALUE": 3,
+    "DIALECT_DIFF": 1,
     "UNSUPPORTED": 20,
+    "WRONG_VALUE": 2,
     "WRONG_ERROR": 5
    }
   },
@@ -524,7 +527,7 @@
    "LOWER": {
     "PASS": 7,
     "CONTESTED": 3,
-    "WRONG_VALUE": 1
+    "DIALECT_DIFF": 1
    },
    "MAX": {
     "PASS": 5
@@ -609,8 +612,7 @@
     "PASS": 2
    },
    "NPER": {
-    "UNSUPPORTED": 10,
-    "PASS": 1
+    "UNSUPPORTED": 11
    },
    "NPV": {
     "UNSUPPORTED": 10,
@@ -989,6 +991,7 @@
    "NORMINV",
    "NORMSDIST",
    "NORMSINV",
+   "NPER",
    "ODDFPRICE",
    "ODDFYIELD",
    "ODDLPRICE",
@@ -1038,17 +1041,17 @@
     "WRONG_ERROR": 28
    },
    "all": {
-    "PASS": 1555,
+    "PASS": 1556,
     "DIALECT_DIFF": 4,
     "CONTESTED": 75,
     "WRONG_VALUE": 230,
-    "WRONG_ERROR": 196,
+    "WRONG_ERROR": 195,
     "UNSUPPORTED": 96
    },
    "financial": {
-    "PASS": 261,
+    "PASS": 262,
     "WRONG_VALUE": 92,
-    "WRONG_ERROR": 70,
+    "WRONG_ERROR": 69,
     "CONTESTED": 6,
     "DIALECT_DIFF": 1,
     "UNSUPPORTED": 9
@@ -1089,17 +1092,17 @@
     "WRONG_ERROR": 28
    },
    "all": {
-    "PASS": 1543,
+    "PASS": 1544,
     "CONTESTED": 95,
     "WRONG_VALUE": 229,
-    "WRONG_ERROR": 189,
+    "WRONG_ERROR": 188,
     "DIALECT_DIFF": 4,
     "UNSUPPORTED": 96
    },
    "financial": {
-    "PASS": 262,
+    "PASS": 263,
     "WRONG_VALUE": 92,
-    "WRONG_ERROR": 70,
+    "WRONG_ERROR": 69,
     "CONTESTED": 6,
     "UNSUPPORTED": 9
    },
@@ -1138,17 +1141,17 @@
     "WRONG_ERROR": 28
    },
    "all": {
-    "PASS": 1543,
+    "PASS": 1544,
     "CONTESTED": 95,
     "WRONG_VALUE": 229,
-    "WRONG_ERROR": 189,
+    "WRONG_ERROR": 188,
     "DIALECT_DIFF": 4,
     "UNSUPPORTED": 96
    },
    "financial": {
-    "PASS": 262,
+    "PASS": 263,
     "WRONG_VALUE": 92,
-    "WRONG_ERROR": 70,
+    "WRONG_ERROR": 69,
     "CONTESTED": 6,
     "UNSUPPORTED": 9
    },
@@ -1646,8 +1649,7 @@
     "PASS": 2
    },
    "NPER": {
-    "PASS": 10,
-    "WRONG_ERROR": 1
+    "PASS": 11
    },
    "NPV": {
     "PASS": 11
@@ -2026,19 +2028,19 @@
     "UNSUPPORTED": 1
    },
    "all": {
-    "PASS": 1596,
+    "PASS": 1597,
     "DIALECT_DIFF": 2,
     "CONTESTED": 72,
     "WRONG_VALUE": 243,
-    "WRONG_ERROR": 159,
     "ERROR": 61,
+    "WRONG_ERROR": 158,
     "UNSUPPORTED": 23
    },
    "financial": {
-    "PASS": 282,
+    "PASS": 283,
     "WRONG_VALUE": 89,
-    "WRONG_ERROR": 45,
     "ERROR": 2,
+    "WRONG_ERROR": 44,
     "CONTESTED": 5,
     "UNSUPPORTED": 16
    },
@@ -2080,19 +2082,19 @@
     "UNSUPPORTED": 1
    },
    "all": {
-    "PASS": 1574,
+    "PASS": 1575,
     "CONTESTED": 92,
     "WRONG_VALUE": 243,
-    "WRONG_ERROR": 157,
     "ERROR": 61,
+    "WRONG_ERROR": 156,
     "DIALECT_DIFF": 6,
     "UNSUPPORTED": 23
    },
    "financial": {
-    "PASS": 282,
+    "PASS": 283,
     "WRONG_VALUE": 89,
-    "WRONG_ERROR": 45,
     "ERROR": 2,
+    "WRONG_ERROR": 44,
     "CONTESTED": 5,
     "UNSUPPORTED": 16
    },
@@ -2134,19 +2136,19 @@
     "UNSUPPORTED": 1
    },
    "all": {
-    "PASS": 1574,
+    "PASS": 1575,
     "CONTESTED": 92,
     "WRONG_VALUE": 243,
-    "WRONG_ERROR": 157,
     "ERROR": 61,
+    "WRONG_ERROR": 156,
     "DIALECT_DIFF": 6,
     "UNSUPPORTED": 23
    },
    "financial": {
-    "PASS": 282,
+    "PASS": 283,
     "WRONG_VALUE": 89,
-    "WRONG_ERROR": 45,
     "ERROR": 2,
+    "WRONG_ERROR": 44,
     "CONTESTED": 5,
     "UNSUPPORTED": 16
    },
@@ -2648,8 +2650,7 @@
     "PASS": 2
    },
    "NPER": {
-    "PASS": 10,
-    "WRONG_ERROR": 1
+    "PASS": 11
    },
    "NPV": {
     "PASS": 9,
@@ -3012,16 +3013,16 @@
     "DIALECT_DIFF": 1
    },
    "all": {
-    "PASS": 988,
+    "PASS": 987,
     "WRONG_VALUE": 195,
     "CONTESTED": 75,
     "WRONG_ERROR": 38,
     "DIALECT_DIFF": 5,
-    "UNSUPPORTED": 855
+    "UNSUPPORTED": 856
    },
    "financial": {
-    "UNSUPPORTED": 404,
-    "PASS": 29,
+    "UNSUPPORTED": 405,
+    "PASS": 28,
     "CONTESTED": 6
    },
    "numeric": {
@@ -3061,16 +3062,16 @@
     "WRONG_VALUE": 86
    },
    "all": {
-    "PASS": 972,
+    "PASS": 971,
     "CONTESTED": 95,
     "WRONG_ERROR": 36,
     "WRONG_VALUE": 193,
-    "UNSUPPORTED": 856,
+    "UNSUPPORTED": 857,
     "DIALECT_DIFF": 4
    },
    "financial": {
-    "UNSUPPORTED": 403,
-    "PASS": 30,
+    "UNSUPPORTED": 404,
+    "PASS": 29,
     "CONTESTED": 6
    },
    "numeric": {
@@ -3108,16 +3109,16 @@
     "WRONG_VALUE": 86
    },
    "all": {
-    "PASS": 971,
+    "PASS": 970,
     "CONTESTED": 95,
     "WRONG_ERROR": 36,
     "WRONG_VALUE": 193,
-    "UNSUPPORTED": 856,
+    "UNSUPPORTED": 857,
     "DIALECT_DIFF": 5
    },
    "financial": {
-    "UNSUPPORTED": 403,
-    "PASS": 30,
+    "UNSUPPORTED": 404,
+    "PASS": 29,
     "CONTESTED": 6
    },
    "numeric": {
@@ -3608,8 +3609,7 @@
     "PASS": 2
    },
    "NPER": {
-    "UNSUPPORTED": 10,
-    "PASS": 1
+    "UNSUPPORTED": 11
    },
    "NPV": {
     "UNSUPPORTED": 10,
@@ -3992,6 +3992,7 @@
    "NORMINV",
    "NORMSDIST",
    "NORMSINV",
+   "NPER",
    "ODDFPRICE",
    "ODDFYIELD",
    "ODDLPRICE",
@@ -4044,18 +4045,18 @@
     "ERROR": 3
    },
    "all": {
-    "PASS": 1295,
+    "PASS": 1296,
     "DIALECT_DIFF": 4,
     "CONTESTED": 70,
     "WRONG_VALUE": 342,
-    "WRONG_ERROR": 142,
+    "WRONG_ERROR": 141,
     "UNSUPPORTED": 290,
     "ERROR": 13
    },
    "financial": {
-    "PASS": 180,
+    "PASS": 181,
     "WRONG_VALUE": 44,
-    "WRONG_ERROR": 16,
+    "WRONG_ERROR": 15,
     "CONTESTED": 3,
     "UNSUPPORTED": 193,
     "ERROR": 3
@@ -4099,18 +4100,18 @@
     "ERROR": 3
    },
    "all": {
-    "PASS": 1283,
+    "PASS": 1284,
     "CONTESTED": 90,
     "WRONG_VALUE": 341,
-    "WRONG_ERROR": 135,
+    "WRONG_ERROR": 134,
     "DIALECT_DIFF": 4,
     "UNSUPPORTED": 290,
     "ERROR": 13
    },
    "financial": {
-    "PASS": 180,
+    "PASS": 181,
     "WRONG_VALUE": 44,
-    "WRONG_ERROR": 16,
+    "WRONG_ERROR": 15,
     "CONTESTED": 3,
     "UNSUPPORTED": 193,
     "ERROR": 3
@@ -4152,18 +4153,18 @@
     "ERROR": 3
    },
    "all": {
-    "PASS": 1282,
+    "PASS": 1283,
     "CONTESTED": 90,
     "WRONG_VALUE": 341,
-    "WRONG_ERROR": 135,
+    "WRONG_ERROR": 134,
     "DIALECT_DIFF": 5,
     "UNSUPPORTED": 290,
     "ERROR": 13
    },
    "financial": {
-    "PASS": 180,
+    "PASS": 181,
     "WRONG_VALUE": 44,
-    "WRONG_ERROR": 16,
+    "WRONG_ERROR": 15,
     "CONTESTED": 3,
     "UNSUPPORTED": 193,
     "ERROR": 3
@@ -4681,8 +4682,7 @@
     "PASS": 2
    },
    "NPER": {
-    "PASS": 10,
-    "WRONG_ERROR": 1
+    "PASS": 11
    },
    "NPV": {
     "PASS": 10,
@@ -5082,9 +5082,9 @@
     "ERROR": 3
    },
    "all": {
-    "PASS": 1732,
+    "PASS": 1733,
     "CONTESTED": 70,
-    "WRONG_ERROR": 102,
+    "WRONG_ERROR": 101,
     "WRONG_VALUE": 154,
     "ERROR": 46,
     "DIALECT_DIFF": 5,
@@ -5092,11 +5092,11 @@
     "UNSUPPORTED": 46
    },
    "financial": {
-    "PASS": 280,
+    "PASS": 281,
     "WRONG_VALUE": 101,
-    "WRONG_ERROR": 22,
     "ERROR": 33,
-    "CONTESTED": 3
+    "CONTESTED": 3,
+    "WRONG_ERROR": 21
    },
    "numeric": {
     "WRONG_VALUE": 1,
@@ -5137,9 +5137,9 @@
     "ERROR": 3
    },
    "all": {
-    "PASS": 1722,
+    "PASS": 1723,
     "CONTESTED": 90,
-    "WRONG_ERROR": 95,
+    "WRONG_ERROR": 94,
     "WRONG_VALUE": 153,
     "ERROR": 46,
     "DIALECT_DIFF": 3,
@@ -5147,11 +5147,11 @@
     "UNSUPPORTED": 46
    },
    "financial": {
-    "PASS": 280,
+    "PASS": 281,
     "WRONG_VALUE": 101,
-    "WRONG_ERROR": 22,
     "ERROR": 33,
-    "CONTESTED": 3
+    "CONTESTED": 3,
+    "WRONG_ERROR": 21
    },
    "numeric": {
     "CONTESTED": 3,
@@ -5190,9 +5190,9 @@
     "ERROR": 3
    },
    "all": {
-    "PASS": 1722,
+    "PASS": 1723,
     "CONTESTED": 90,
-    "WRONG_ERROR": 95,
+    "WRONG_ERROR": 94,
     "WRONG_VALUE": 153,
     "ERROR": 46,
     "DIALECT_DIFF": 3,
@@ -5200,11 +5200,11 @@
     "UNSUPPORTED": 46
    },
    "financial": {
-    "PASS": 280,
+    "PASS": 281,
     "WRONG_VALUE": 101,
-    "WRONG_ERROR": 22,
     "ERROR": 33,
-    "CONTESTED": 3
+    "CONTESTED": 3,
+    "WRONG_ERROR": 21
    },
    "numeric": {
     "CONTESTED": 3,
@@ -5685,8 +5685,7 @@
     "PASS": 2
    },
    "NPER": {
-    "PASS": 10,
-    "WRONG_ERROR": 1
+    "PASS": 11
    },
    "NPV": {
     "PASS": 10,
@@ -6046,19 +6045,19 @@
     "WRONG_VALUE": 16
    },
    "all": {
-    "PASS": 1421,
+    "PASS": 1422,
     "DIALECT_DIFF": 9,
     "CONTESTED": 75,
-    "WRONG_ERROR": 152,
+    "WRONG_ERROR": 151,
     "WRONG_VALUE": 186,
     "UNSUPPORTED": 313
    },
    "financial": {
-    "PASS": 187,
+    "PASS": 188,
     "WRONG_VALUE": 13,
-    "WRONG_ERROR": 25,
     "CONTESTED": 6,
-    "UNSUPPORTED": 208
+    "UNSUPPORTED": 208,
+    "WRONG_ERROR": 24
    },
    "numeric": {
     "WRONG_VALUE": 1,
@@ -6097,19 +6096,19 @@
     "WRONG_VALUE": 16
    },
    "all": {
-    "PASS": 1407,
+    "PASS": 1408,
     "CONTESTED": 95,
-    "WRONG_ERROR": 152,
+    "WRONG_ERROR": 151,
     "WRONG_VALUE": 185,
     "DIALECT_DIFF": 4,
     "UNSUPPORTED": 313
    },
    "financial": {
-    "PASS": 187,
+    "PASS": 188,
     "WRONG_VALUE": 13,
-    "WRONG_ERROR": 25,
     "CONTESTED": 6,
-    "UNSUPPORTED": 208
+    "UNSUPPORTED": 208,
+    "WRONG_ERROR": 24
    },
    "numeric": {
     "CONTESTED": 3,
@@ -6145,19 +6144,19 @@
     "WRONG_VALUE": 16
    },
    "all": {
-    "PASS": 1406,
+    "PASS": 1407,
     "CONTESTED": 95,
-    "WRONG_ERROR": 152,
+    "WRONG_ERROR": 151,
     "WRONG_VALUE": 185,
     "DIALECT_DIFF": 5,
     "UNSUPPORTED": 313
    },
    "financial": {
-    "PASS": 187,
+    "PASS": 188,
     "WRONG_VALUE": 13,
-    "WRONG_ERROR": 25,
     "CONTESTED": 6,
-    "UNSUPPORTED": 208
+    "UNSUPPORTED": 208,
+    "WRONG_ERROR": 24
    },
    "numeric": {
     "CONTESTED": 3,
@@ -6655,8 +6654,7 @@
     "PASS": 2
    },
    "NPER": {
-    "PASS": 10,
-    "WRONG_ERROR": 1
+    "PASS": 11
    },
    "NPV": {
     "PASS": 11
@@ -7036,14 +7034,14 @@
     "PASS": 1088,
     "DIALECT_DIFF": 11,
     "CONTESTED": 75,
-    "WRONG_ERROR": 221,
-    "WRONG_VALUE": 295,
+    "WRONG_ERROR": 220,
+    "WRONG_VALUE": 296,
     "UNSUPPORTED": 466
    },
    "financial": {
-    "WRONG_VALUE": 42,
+    "WRONG_VALUE": 43,
     "PASS": 150,
-    "WRONG_ERROR": 33,
+    "WRONG_ERROR": 32,
     "CONTESTED": 6,
     "UNSUPPORTED": 208
    },
@@ -7087,15 +7085,15 @@
    "all": {
     "PASS": 1071,
     "CONTESTED": 95,
-    "WRONG_ERROR": 220,
-    "WRONG_VALUE": 298,
+    "WRONG_ERROR": 219,
+    "WRONG_VALUE": 299,
     "DIALECT_DIFF": 6,
     "UNSUPPORTED": 466
    },
    "financial": {
-    "WRONG_VALUE": 42,
+    "WRONG_VALUE": 43,
     "PASS": 150,
-    "WRONG_ERROR": 33,
+    "WRONG_ERROR": 32,
     "CONTESTED": 6,
     "UNSUPPORTED": 208
    },
@@ -7139,15 +7137,15 @@
    "all": {
     "PASS": 1067,
     "CONTESTED": 95,
-    "WRONG_ERROR": 220,
-    "WRONG_VALUE": 298,
+    "WRONG_ERROR": 219,
+    "WRONG_VALUE": 299,
     "DIALECT_DIFF": 10,
     "UNSUPPORTED": 466
    },
    "financial": {
-    "WRONG_VALUE": 42,
+    "WRONG_VALUE": 43,
     "PASS": 150,
-    "WRONG_ERROR": 33,
+    "WRONG_ERROR": 32,
     "CONTESTED": 6,
     "UNSUPPORTED": 208
    },
@@ -7658,9 +7656,8 @@
     "PASS": 2
    },
    "NPER": {
-    "WRONG_VALUE": 4,
-    "PASS": 6,
-    "WRONG_ERROR": 1
+    "WRONG_VALUE": 5,
+    "PASS": 6
    },
    "NPV": {
     "WRONG_VALUE": 4,
@@ -8050,18 +8047,18 @@
     "WRONG_ERROR": 3
    },
    "all": {
-    "PASS": 1761,
+    "PASS": 1762,
     "DIALECT_DIFF": 8,
     "CONTESTED": 75,
     "WRONG_VALUE": 166,
-    "WRONG_ERROR": 100,
+    "WRONG_ERROR": 99,
     "UNSUPPORTED": 46
    },
    "financial": {
-    "PASS": 356,
+    "PASS": 357,
     "WRONG_VALUE": 60,
-    "WRONG_ERROR": 17,
-    "CONTESTED": 6
+    "CONTESTED": 6,
+    "WRONG_ERROR": 16
    },
    "numeric": {
     "WRONG_VALUE": 1,
@@ -8099,18 +8096,18 @@
     "WRONG_ERROR": 3
    },
    "all": {
-    "PASS": 1746,
+    "PASS": 1747,
     "CONTESTED": 95,
     "WRONG_VALUE": 165,
-    "WRONG_ERROR": 100,
+    "WRONG_ERROR": 99,
     "DIALECT_DIFF": 4,
     "UNSUPPORTED": 46
    },
    "financial": {
-    "PASS": 356,
+    "PASS": 357,
     "WRONG_VALUE": 60,
-    "WRONG_ERROR": 17,
-    "CONTESTED": 6
+    "CONTESTED": 6,
+    "WRONG_ERROR": 16
    },
    "numeric": {
     "CONTESTED": 3,
@@ -8146,18 +8143,18 @@
     "WRONG_ERROR": 3
    },
    "all": {
-    "PASS": 1744,
+    "PASS": 1745,
     "CONTESTED": 95,
     "WRONG_VALUE": 165,
-    "WRONG_ERROR": 100,
+    "WRONG_ERROR": 99,
     "DIALECT_DIFF": 6,
     "UNSUPPORTED": 46
    },
    "financial": {
-    "PASS": 356,
+    "PASS": 357,
     "WRONG_VALUE": 60,
-    "WRONG_ERROR": 17,
-    "CONTESTED": 6
+    "CONTESTED": 6,
+    "WRONG_ERROR": 16
    },
    "numeric": {
     "CONTESTED": 3,
@@ -8636,8 +8633,7 @@
     "PASS": 2
    },
    "NPER": {
-    "PASS": 10,
-    "WRONG_ERROR": 1
+    "PASS": 11
    },
    "NPV": {
     "PASS": 11
@@ -8993,18 +8989,18 @@
     "WRONG_ERROR": 3
    },
    "all": {
-    "PASS": 1761,
+    "PASS": 1762,
     "DIALECT_DIFF": 8,
     "CONTESTED": 75,
     "WRONG_VALUE": 166,
-    "WRONG_ERROR": 100,
+    "WRONG_ERROR": 99,
     "UNSUPPORTED": 46
    },
    "financial": {
-    "PASS": 356,
+    "PASS": 357,
     "WRONG_VALUE": 60,
-    "WRONG_ERROR": 17,
-    "CONTESTED": 6
+    "CONTESTED": 6,
+    "WRONG_ERROR": 16
    },
    "numeric": {
     "WRONG_VALUE": 1,
@@ -9042,18 +9038,18 @@
     "WRONG_ERROR": 3
    },
    "all": {
-    "PASS": 1746,
+    "PASS": 1747,
     "CONTESTED": 95,
     "WRONG_VALUE": 165,
-    "WRONG_ERROR": 100,
+    "WRONG_ERROR": 99,
     "DIALECT_DIFF": 4,
     "UNSUPPORTED": 46
    },
    "financial": {
-    "PASS": 356,
+    "PASS": 357,
     "WRONG_VALUE": 60,
-    "WRONG_ERROR": 17,
-    "CONTESTED": 6
+    "CONTESTED": 6,
+    "WRONG_ERROR": 16
    },
    "numeric": {
     "CONTESTED": 3,
@@ -9089,18 +9085,18 @@
     "WRONG_ERROR": 3
    },
    "all": {
-    "PASS": 1744,
+    "PASS": 1745,
     "CONTESTED": 95,
     "WRONG_VALUE": 165,
-    "WRONG_ERROR": 100,
+    "WRONG_ERROR": 99,
     "DIALECT_DIFF": 6,
     "UNSUPPORTED": 46
    },
    "financial": {
-    "PASS": 356,
+    "PASS": 357,
     "WRONG_VALUE": 60,
-    "WRONG_ERROR": 17,
-    "CONTESTED": 6
+    "CONTESTED": 6,
+    "WRONG_ERROR": 16
    },
    "numeric": {
     "CONTESTED": 3,
@@ -9579,8 +9575,7 @@
     "PASS": 2
    },
    "NPER": {
-    "PASS": 10,
-    "WRONG_ERROR": 1
+    "PASS": 11
    },
    "NPV": {
     "PASS": 11
@@ -9938,18 +9933,18 @@
     "UNSUPPORTED": 1
    },
    "all": {
-    "PASS": 1026,
+    "PASS": 1027,
     "CONTESTED": 61,
-    "WRONG_ERROR": 93,
+    "WRONG_ERROR": 92,
     "ERROR": 924,
     "DIALECT_DIFF": 1,
     "WRONG_VALUE": 50,
     "UNSUPPORTED": 1
    },
    "financial": {
-    "PASS": 79,
+    "PASS": 80,
     "WRONG_VALUE": 19,
-    "WRONG_ERROR": 6,
+    "WRONG_ERROR": 5,
     "CONTESTED": 2,
     "ERROR": 333
    },
@@ -9989,18 +9984,18 @@
     "UNSUPPORTED": 1
    },
    "all": {
-    "PASS": 1011,
+    "PASS": 1012,
     "CONTESTED": 80,
-    "WRONG_ERROR": 86,
+    "WRONG_ERROR": 85,
     "ERROR": 924,
     "WRONG_VALUE": 50,
     "UNSUPPORTED": 1,
     "DIALECT_DIFF": 4
    },
    "financial": {
-    "PASS": 79,
+    "PASS": 80,
     "WRONG_VALUE": 19,
-    "WRONG_ERROR": 6,
+    "WRONG_ERROR": 5,
     "CONTESTED": 2,
     "ERROR": 333
    },
@@ -10041,18 +10036,18 @@
     "UNSUPPORTED": 1
    },
    "all": {
-    "PASS": 1011,
+    "PASS": 1012,
     "CONTESTED": 80,
-    "WRONG_ERROR": 86,
+    "WRONG_ERROR": 85,
     "ERROR": 924,
     "WRONG_VALUE": 50,
     "UNSUPPORTED": 1,
     "DIALECT_DIFF": 4
    },
    "financial": {
-    "PASS": 79,
+    "PASS": 80,
     "WRONG_VALUE": 19,
-    "WRONG_ERROR": 6,
+    "WRONG_ERROR": 5,
     "CONTESTED": 2,
     "ERROR": 333
    },
@@ -10516,8 +10511,7 @@
     "PASS": 2
    },
    "NPER": {
-    "PASS": 10,
-    "WRONG_ERROR": 1
+    "PASS": 11
    },
    "NPV": {
     "PASS": 11
@@ -10837,20 +10831,20 @@
     "WRONG_ERROR": 4
    },
    "all": {
-    "PASS": 1102,
+    "PASS": 1103,
     "CONTESTED": 62,
     "DIALECT_DIFF": 1,
     "ERROR": 834,
     "WRONG_VALUE": 79,
     "UNSUPPORTED": 1,
-    "WRONG_ERROR": 77
+    "WRONG_ERROR": 76
    },
    "financial": {
-    "PASS": 80,
+    "PASS": 81,
     "WRONG_VALUE": 20,
-    "WRONG_ERROR": 4,
     "CONTESTED": 2,
-    "ERROR": 333
+    "ERROR": 333,
+    "WRONG_ERROR": 3
    },
    "numeric": {
     "PASS": 5,
@@ -10887,20 +10881,20 @@
     "WRONG_ERROR": 4
    },
    "all": {
-    "PASS": 1086,
+    "PASS": 1087,
     "CONTESTED": 82,
     "ERROR": 834,
     "WRONG_VALUE": 79,
     "UNSUPPORTED": 1,
-    "WRONG_ERROR": 70,
-    "DIALECT_DIFF": 4
+    "DIALECT_DIFF": 4,
+    "WRONG_ERROR": 69
    },
    "financial": {
-    "PASS": 80,
+    "PASS": 81,
     "WRONG_VALUE": 20,
-    "WRONG_ERROR": 4,
     "CONTESTED": 2,
-    "ERROR": 333
+    "ERROR": 333,
+    "WRONG_ERROR": 3
    },
    "numeric": {
     "CONTESTED": 3,
@@ -10938,20 +10932,20 @@
     "WRONG_ERROR": 4
    },
    "all": {
-    "PASS": 1086,
+    "PASS": 1087,
     "CONTESTED": 82,
     "ERROR": 834,
     "WRONG_VALUE": 79,
     "UNSUPPORTED": 1,
-    "WRONG_ERROR": 70,
-    "DIALECT_DIFF": 4
+    "DIALECT_DIFF": 4,
+    "WRONG_ERROR": 69
    },
    "financial": {
-    "PASS": 80,
+    "PASS": 81,
     "WRONG_VALUE": 20,
-    "WRONG_ERROR": 4,
     "CONTESTED": 2,
-    "ERROR": 333
+    "ERROR": 333,
+    "WRONG_ERROR": 3
    },
    "numeric": {
     "CONTESTED": 3,
@@ -11408,8 +11402,7 @@
     "PASS": 2
    },
    "NPER": {
-    "PASS": 10,
-    "WRONG_ERROR": 1
+    "PASS": 11
    },
    "NPV": {
     "PASS": 11
@@ -11730,18 +11723,18 @@
     "UNSUPPORTED": 215
    },
    "all": {
-    "PASS": 584,
+    "PASS": 583,
     "CONTESTED": 67,
     "ERROR": 118,
     "WRONG_VALUE": 21,
-    "UNSUPPORTED": 1352,
+    "UNSUPPORTED": 1353,
     "DIALECT_DIFF": 2,
     "WRONG_ERROR": 12
    },
    "financial": {
-    "PASS": 48,
+    "PASS": 47,
     "WRONG_VALUE": 1,
-    "UNSUPPORTED": 352,
+    "UNSUPPORTED": 353,
     "ERROR": 35,
     "CONTESTED": 3
    },
@@ -11785,18 +11778,18 @@
     "UNSUPPORTED": 215
    },
    "all": {
-    "PASS": 576,
+    "PASS": 575,
     "CONTESTED": 87,
     "ERROR": 118,
     "WRONG_VALUE": 20,
-    "UNSUPPORTED": 1342,
+    "UNSUPPORTED": 1343,
     "DIALECT_DIFF": 1,
     "WRONG_ERROR": 12
    },
    "financial": {
-    "PASS": 49,
+    "PASS": 48,
     "WRONG_VALUE": 1,
-    "UNSUPPORTED": 351,
+    "UNSUPPORTED": 352,
     "ERROR": 35,
     "CONTESTED": 3
    },
@@ -11839,18 +11832,18 @@
     "UNSUPPORTED": 215
    },
    "all": {
-    "PASS": 576,
+    "PASS": 575,
     "CONTESTED": 87,
     "ERROR": 118,
     "WRONG_VALUE": 20,
-    "UNSUPPORTED": 1342,
+    "UNSUPPORTED": 1343,
     "DIALECT_DIFF": 1,
     "WRONG_ERROR": 12
    },
    "financial": {
-    "PASS": 49,
+    "PASS": 48,
     "WRONG_VALUE": 1,
-    "UNSUPPORTED": 351,
+    "UNSUPPORTED": 352,
     "ERROR": 35,
     "CONTESTED": 3
    },
@@ -12337,8 +12330,7 @@
     "PASS": 2
    },
    "NPER": {
-    "UNSUPPORTED": 10,
-    "PASS": 1
+    "UNSUPPORTED": 11
    },
    "NPV": {
     "PASS": 10,
@@ -12732,6 +12724,7 @@
    "NORMINV",
    "NORMSDIST",
    "NORMSINV",
+   "NPER",
    "ODDFPRICE",
    "ODDFYIELD",
    "ODDLPRICE",
@@ -12790,18 +12783,18 @@
     "WRONG_ERROR": 40
    },
    "all": {
-    "PASS": 897,
+    "PASS": 898,
     "WRONG_VALUE": 48,
     "DIALECT_DIFF": 8,
     "CONTESTED": 75,
     "UNSUPPORTED": 1049,
-    "WRONG_ERROR": 76,
+    "WRONG_ERROR": 75,
     "ERROR": 3
    },
    "financial": {
-    "PASS": 135,
+    "PASS": 136,
     "WRONG_VALUE": 12,
-    "WRONG_ERROR": 9,
+    "WRONG_ERROR": 8,
     "CONTESTED": 6,
     "UNSUPPORTED": 277
    },
@@ -12842,18 +12835,18 @@
     "WRONG_ERROR": 40
    },
    "all": {
-    "PASS": 891,
+    "PASS": 892,
     "WRONG_VALUE": 47,
     "CONTESTED": 95,
     "UNSUPPORTED": 1048,
-    "WRONG_ERROR": 68,
+    "WRONG_ERROR": 67,
     "DIALECT_DIFF": 4,
     "ERROR": 3
    },
    "financial": {
-    "PASS": 135,
+    "PASS": 136,
     "WRONG_VALUE": 12,
-    "WRONG_ERROR": 9,
+    "WRONG_ERROR": 8,
     "CONTESTED": 6,
     "UNSUPPORTED": 277
    },
@@ -12892,18 +12885,18 @@
     "WRONG_ERROR": 40
    },
    "all": {
-    "PASS": 891,
+    "PASS": 892,
     "WRONG_VALUE": 47,
     "CONTESTED": 95,
     "UNSUPPORTED": 1048,
-    "WRONG_ERROR": 68,
+    "WRONG_ERROR": 67,
     "DIALECT_DIFF": 4,
     "ERROR": 3
    },
    "financial": {
-    "PASS": 135,
+    "PASS": 136,
     "WRONG_VALUE": 12,
-    "WRONG_ERROR": 9,
+    "WRONG_ERROR": 8,
     "CONTESTED": 6,
     "UNSUPPORTED": 277
    },
@@ -13382,8 +13375,7 @@
     "PASS": 2
    },
    "NPER": {
-    "PASS": 10,
-    "WRONG_ERROR": 1
+    "PASS": 11
    },
    "NPV": {
     "PASS": 11
@@ -13812,18 +13804,18 @@
     "WRONG_ERROR": 6
    },
    "all": {
-    "PASS": 1691,
+    "PASS": 1692,
     "CONTESTED": 75,
     "WRONG_VALUE": 249,
-    "WRONG_ERROR": 93,
     "DIALECT_DIFF": 2,
+    "WRONG_ERROR": 92,
     "UNSUPPORTED": 46
    },
    "financial": {
-    "PASS": 327,
+    "PASS": 328,
     "WRONG_VALUE": 94,
-    "WRONG_ERROR": 12,
-    "CONTESTED": 6
+    "CONTESTED": 6,
+    "WRONG_ERROR": 11
    },
    "numeric": {
     "WRONG_VALUE": 1,
@@ -13861,18 +13853,18 @@
     "WRONG_ERROR": 6
    },
    "all": {
-    "PASS": 1670,
+    "PASS": 1671,
     "CONTESTED": 95,
     "WRONG_VALUE": 248,
-    "WRONG_ERROR": 93,
     "DIALECT_DIFF": 4,
+    "WRONG_ERROR": 92,
     "UNSUPPORTED": 46
    },
    "financial": {
-    "PASS": 327,
+    "PASS": 328,
     "WRONG_VALUE": 94,
-    "WRONG_ERROR": 12,
-    "CONTESTED": 6
+    "CONTESTED": 6,
+    "WRONG_ERROR": 11
    },
    "numeric": {
     "CONTESTED": 3,
@@ -13908,18 +13900,18 @@
     "WRONG_ERROR": 6
    },
    "all": {
-    "PASS": 1669,
+    "PASS": 1670,
     "CONTESTED": 95,
     "WRONG_VALUE": 248,
-    "WRONG_ERROR": 93,
     "DIALECT_DIFF": 5,
+    "WRONG_ERROR": 92,
     "UNSUPPORTED": 46
    },
    "financial": {
-    "PASS": 327,
+    "PASS": 328,
     "WRONG_VALUE": 94,
-    "WRONG_ERROR": 12,
-    "CONTESTED": 6
+    "CONTESTED": 6,
+    "WRONG_ERROR": 11
    },
    "numeric": {
     "CONTESTED": 3,
@@ -14411,8 +14403,7 @@
     "PASS": 2
    },
    "NPER": {
-    "PASS": 10,
-    "WRONG_ERROR": 1
+    "PASS": 11
    },
    "NPV": {
     "PASS": 11
@@ -14766,18 +14757,18 @@
     "WRONG_VALUE": 24
    },
    "all": {
-    "PASS": 617,
+    "PASS": 616,
     "WRONG_ERROR": 15,
     "DIALECT_DIFF": 2,
     "CONTESTED": 71,
     "ERROR": 44,
-    "UNSUPPORTED": 1356,
+    "UNSUPPORTED": 1357,
     "WRONG_VALUE": 51
    },
    "financial": {
-    "PASS": 98,
+    "PASS": 97,
     "WRONG_VALUE": 18,
-    "UNSUPPORTED": 299,
+    "UNSUPPORTED": 300,
     "ERROR": 21,
     "CONTESTED": 3
    },
@@ -14821,18 +14812,18 @@
     "WRONG_VALUE": 24
    },
    "all": {
-    "PASS": 609,
+    "PASS": 608,
     "WRONG_ERROR": 12,
     "CONTESTED": 91,
     "ERROR": 44,
-    "UNSUPPORTED": 1349,
+    "UNSUPPORTED": 1350,
     "WRONG_VALUE": 50,
     "DIALECT_DIFF": 1
    },
    "financial": {
-    "PASS": 98,
+    "PASS": 97,
     "WRONG_VALUE": 18,
-    "UNSUPPORTED": 299,
+    "UNSUPPORTED": 300,
     "ERROR": 21,
     "CONTESTED": 3
    },
@@ -14876,18 +14867,18 @@
     "WRONG_VALUE": 24
    },
    "all": {
-    "PASS": 609,
+    "PASS": 608,
     "WRONG_ERROR": 12,
     "CONTESTED": 91,
     "ERROR": 44,
-    "UNSUPPORTED": 1349,
+    "UNSUPPORTED": 1350,
     "WRONG_VALUE": 50,
     "DIALECT_DIFF": 1
    },
    "financial": {
-    "PASS": 98,
+    "PASS": 97,
     "WRONG_VALUE": 18,
-    "UNSUPPORTED": 299,
+    "UNSUPPORTED": 300,
     "ERROR": 21,
     "CONTESTED": 3
    },
@@ -15377,8 +15368,7 @@
     "WRONG_VALUE": 1
    },
    "NPER": {
-    "UNSUPPORTED": 10,
-    "PASS": 1
+    "UNSUPPORTED": 11
    },
    "NPV": {
     "PASS": 10,
@@ -15777,6 +15767,7 @@
    "NORMINV",
    "NORMSDIST",
    "NORMSINV",
+   "NPER",
    "ODDFPRICE",
    "ODDFYIELD",
    "ODDLPRICE",

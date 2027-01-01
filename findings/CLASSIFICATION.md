@@ -247,13 +247,19 @@ Status counts: KNOWN 34, NEW 165, PARTLY KNOWN 12, UNCONFIRMED 11.  UNCONFIRMED 
 | formula | exact basis (ODF reading) | Excel / engines | note |
 |---|---|---|---|
 | `FLOOR(-2.5,-2)` | -4 | -2 (Microsoft FLOOR example) | no excel-documented row exists for it yet: oracle gap, reported below |
+| `LOWER("Σ")` (an isolated sigma) | σ (Unicode Final_Sigma needs a preceding letter) | ς in Excel 365, as reported in [#1](https://github.com/Frostbyrne/formula-conformance/issues/1); ClosedXML agrees (also Univer 1.7.0-alpha.1) | listed as an alternative of ex.text.0043 (DIALECT_DIFF) |
+| `T.DIST(1E-8,4,TRUE)` | 0.50000000375 | 0.5 in Excel 365, as reported in [#1](https://github.com/Frostbyrne/formula-conformance/issues/1) | the exact basis is the mathematical value, so this row measures precision, not agreement with Excel |
 | `XNPV(0,...)` | plain sum | #NUM! (IronCalc source comment; formulas agrees) | Excel-compatibility choice |
-| `NPER(0.05,-50,-1000,0,0)` | error | -14.2067 (five engines) | sign-inconsistent inputs; Excel returns the negative period count |
 | `DAYS360(DATE(2011,2,28),DATE(2011,3,31))`, YEARFRAC basis 0 with Feb 28/29 | NASD February rule | 31 / 33 / 0.997 across engines | Excel's February handling is undocumented; not judged |
 | `DB(0,500,4,2)`, `CUMIPMT(...,61,...)` with end > nper, `CEILING(7,0)` | error / 0 | engines differ | Microsoft does not document these edges |
 | `TBILLEQ` for maturities > 182 days | Excel's long-bill formula | IronCalc and formulas use the short-bill formula | Microsoft documents only the short formula |
 | `SECOND(1/(24*60*60*2))` | 1 (round) | 0 in five engines | Excel's rounding of half seconds is undocumented |
 | `ROUND(0.49999999999999994,0)` | 0 | 1 in all engines | Excel works on 15 significant digits; treated as binary/decimal CONTESTED |
+
+**Corrected in v1.4.1:** `NPER(0.05,-50,-1000,0,0)` (ex.financial.0034) was listed here with an expected error, on the claim that the
+formula takes the log of a negative number. It does not: n = ln(-50/(-50 - 1000*0.05))/ln(1.05) = ln(0.5)/ln(1.05) = -14.2067, which is
+also what Excel returns. The oracle now expects that value. Reported by @jafin in
+[#1](https://github.com/Frostbyrne/formula-conformance/issues/1).
 
 ## Remaining non-PASS rows not triaged as bugs
 

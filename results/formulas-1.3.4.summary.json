@@ -7,9 +7,9 @@
  "unique_formulas": 2156,
  "seconds": 13.6,
  "counts": {
-  "PASS": 1732,
+  "PASS": 1733,
   "CONTESTED": 70,
-  "WRONG_ERROR": 102,
+  "WRONG_ERROR": 101,
   "WRONG_VALUE": 154,
   "ERROR": 46,
   "DIALECT_DIFF": 5,
@@ -25,11 +25,11 @@
    "ERROR": 3
   },
   "financial": {
-   "PASS": 280,
+   "PASS": 281,
    "WRONG_VALUE": 101,
-   "WRONG_ERROR": 22,
    "ERROR": 33,
-   "CONTESTED": 3
+   "CONTESTED": 3,
+   "WRONG_ERROR": 21
   },
   "numeric": {
    "WRONG_VALUE": 1,
@@ -71,9 +71,9 @@
    "CRASH": 1
   },
   "exact": {
-   "PASS": 957,
+   "PASS": 958,
    "CONTESTED": 50,
-   "WRONG_ERROR": 12,
+   "WRONG_ERROR": 11,
    "WRONG_VALUE": 36,
    "ERROR": 1
   },

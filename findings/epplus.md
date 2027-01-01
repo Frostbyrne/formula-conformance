@@ -13,12 +13,12 @@ Each cell is PASS / judged ('claimed' = judged with the basis order of the engin
 
 | run | order | stats | financial | rounding | date | text | numeric | all |
 |---|---|---|---|---|---|---|---|---|
-| epplus-8.7.3 | claimed (excel) | 558/793 (70%) | 261/439 (59%) | 123/164 (75%) | 440/506 (87%) | 171/248 (69%) | 2/6 (33%) | 1555/2156 (72%) |
-| epplus-8.7.3 | exact-first (own) | 558/793 (70%) | 262/439 (60%) | 112/164 (68%) | 436/506 (86%) | 172/247 (70%) | 3/7 (43%) | 1543/2156 (72%) |
+| epplus-8.7.3 | claimed (excel) | 558/793 (70%) | 262/439 (60%) | 123/164 (75%) | 440/506 (87%) | 171/248 (69%) | 2/6 (33%) | 1556/2156 (72%) |
+| epplus-8.7.3 | exact-first (own) | 558/793 (70%) | 263/439 (60%) | 112/164 (68%) | 436/506 (86%) | 172/247 (70%) | 3/7 (43%) | 1544/2156 (72%) |
 | 9.0.0-preview2 pre-release (not registered; same harness) | claimed (excel) | | | | | | | 1555/2156 (72%) |
 
-Non-PASS counts (8.7.3): WRONG_VALUE 230, WRONG_ERROR 196, UNSUPPORTED 96, CONTESTED 75, DIALECT_DIFF 4, ERROR 0.  Of the 426 WRONG rows
-173 are on the exact or excel-documented basis and 253 on the OpenFormula basis (OpenFormula-only call forms, date text in financial
+Non-PASS counts (8.7.3): WRONG_VALUE 230, WRONG_ERROR 195, UNSUPPORTED 96, CONTESTED 75, DIALECT_DIFF 4, ERROR 0.  Of the 425 WRONG rows
+172 are on the exact or excel-documented basis and 253 on the OpenFormula basis (OpenFormula-only call forms, date text in financial
 functions and spec typos make up most of the latter, see (b)).  EPPlus never threw out of `Calculate()`: every failure inside a function
 comes back as an error value, so no row is ERROR.  For comparison, the two other .NET libraries in the lab score 46% (ClosedXML 0.105.1)
 and 48% (NPOI 2.8.1) on the same basis order, mostly because they implement fewer functions.
@@ -1161,7 +1161,7 @@ row calls them directly; see EP-2).
   class (c) here); it belongs to open issue #1375.  `DATE(1900,2,30)` = 62 (Excel 61) is the same boundary.
 * `=1.333+1.225-1.333-1.225` = -2.2E-16 (Excel 0, excel-documented case xl.numeric.0057): Excel's 15-digit cancellation rule; EPPlus's
   `PrecisionAndRoundingStrategy.Excel` option does not change it either.  Configuration/dialect choice, as for the other binary engines.
-* Rows already listed as (b) in CLASSIFICATION.md: DAYS360/YEARFRAC basis 0 February rules, NPER with sign-inconsistent inputs,
+* Rows already listed as (b) in CLASSIFICATION.md: DAYS360/YEARFRAC basis 0 February rules,
   ROUND(0.49999999999999994,0), FLOOR(-2.5,-2), CEILING(-2.5,1) (Excel 2010 rule), SECOND of half a second, TBILLEQ beyond 182 days.
 * CONTESTED cases answered: 75; candidates matched: decimal 15, exact 11, openformula 6, simple-case-mapping 6, utf16 6,
   no-feb29-365,openformula 2, no-feb29-365 1, none 28.

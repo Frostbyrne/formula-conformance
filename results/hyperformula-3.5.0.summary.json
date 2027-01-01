@@ -10,8 +10,8 @@
   "PASS": 1088,
   "DIALECT_DIFF": 11,
   "CONTESTED": 75,
-  "WRONG_ERROR": 221,
-  "WRONG_VALUE": 295,
+  "WRONG_ERROR": 220,
+  "WRONG_VALUE": 296,
   "UNSUPPORTED": 466
  },
  "by_family": {
@@ -24,9 +24,9 @@
    "UNSUPPORTED": 22
   },
   "financial": {
-   "WRONG_VALUE": 42,
+   "WRONG_VALUE": 43,
    "PASS": 150,
-   "WRONG_ERROR": 33,
+   "WRONG_ERROR": 32,
    "CONTESTED": 6,
    "UNSUPPORTED": 208
   },
@@ -69,8 +69,8 @@
   "exact": {
    "PASS": 447,
    "CONTESTED": 50,
-   "WRONG_ERROR": 114,
-   "WRONG_VALUE": 267,
+   "WRONG_ERROR": 113,
+   "WRONG_VALUE": 268,
    "UNSUPPORTED": 174,
    "DIALECT_DIFF": 4
   },

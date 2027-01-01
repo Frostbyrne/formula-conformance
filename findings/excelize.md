@@ -10,9 +10,9 @@ Each cell is PASS / judged, judged with the basis order of the engine's declared
 
 | run | order | stats | financial | rounding | date | text | numeric | all |
 |---|---|---|---|---|---|---|---|---|
-| excelize-2.11.1 | claimed (excel) | 534/793 (67%) | 282/439 (64%) | 121/164 (74%) | 475/506 (94%) | 182/248 (73%) | 2/6 (33%) | 1596/2156 (74%) |
+| excelize-2.11.1 | claimed (excel) | 534/793 (67%) | 283/439 (64%) | 121/164 (74%) | 475/506 (94%) | 182/248 (73%) | 2/6 (33%) | 1597/2156 (74%) |
 
-Status counts of the 560 non-PASS rows: WRONG_VALUE 243, WRONG_ERROR 159, CONTESTED 72, ERROR 61, UNSUPPORTED 23, DIALECT_DIFF 2.
+Status counts of the 559 non-PASS rows: WRONG_VALUE 243, WRONG_ERROR 158, CONTESTED 72, ERROR 61, UNSUPPORTED 23, DIALECT_DIFF 2.
 
 ## (a) Unsupported functions
 
@@ -30,7 +30,7 @@ excelize does not return #NAME? for a function it lacks: the cell value is #VALU
 * Excel 1900 date system: DATE(1900,1,0) = 1 where Excel documents 0 (DIALECT_DIFF); DATEVALUE("1900-02-29") gives #VALUE! (CONTESTED); SECOND of a half second = 0 as in five other engines.
 * FLOOR/CEILING follow the Excel signatures: FLOOR(-2.5,-2) = -2 as in Microsoft's example (exact basis: -4); 3-argument (mode) forms give #VALUE!; FLOOR(x,0)/CEILING(x,0) give #NUM! (Microsoft documents nothing for 0, see CLASSIFICATION (b) table).
 * OpenFormula-only call forms are rejected (#VALUE!): ROUND/ROUNDUP/ROUNDDOWN with one argument, LOGNORMDIST with 4 arguments and LOGINV with 1, BETADIST with 6, FDIST with 4, GAMMADIST with 3, HYPGEOMDIST with 5, NETWORKDAYS with a weekend array, PPMT with type 200. FDIST is Excel's right tail (ODF: left tail); EXPONDIST/GAMMADIST/BETADIST/FDIST with x < 0 give #NUM! as Microsoft documents (ODF: 0).
-* XNPV(0,...) gives #VALUE! (IronCalc and formulas give #NUM!; exact basis: the plain sum) - Excel-compatibility choice listed in CLASSIFICATION. NPER(0.05,-50,-1000,0,0) = -14.2067 like five other engines; CUMIPMT/CUMPRINC with end > nper and DB(0,...) return numbers where ODF expects an error (Microsoft silent).
+* XNPV(0,...) gives #VALUE! (IronCalc and formulas give #NUM!; exact basis: the plain sum) - Excel-compatibility choice listed in CLASSIFICATION. CUMIPMT/CUMPRINC with end > nper and DB(0,...) return numbers where ODF expects an error (Microsoft silent).
 * IRR: ten rows differ from the exact root by 1e-9 .. 6e-9 absolute (0.0999999940395355 for 0.1). Microsoft documents IRR as iterating until the result is accurate within 0.00001 percent, so these are within Excel's own tolerance. IRR(-70000,12000,15000) without a guess gives #NUM!; Microsoft's own example for this cash flow passes a guess of -10%. IRR of a double root ({-100,200,-100}) returns -0.99999999 (ill-conditioned; CONTESTED). Not bugs.
 * RATE(10,100,1000,0) returns -1.39 (a root with rate < -1; exact basis expects an error); XIRR of a 10-year -99.9% loss gives #NUM! with the default guess. Both are convergence/root-selection choices Microsoft does not document.
 * CONTESTED cases answered: 72; which candidate they matched: exact 23, none 20, decimal 7, simple-case-mapping 6, openformula 6, utf16 5, excel-documented 2, no-feb29-365,openformula 2, no-feb29-365 1. DIALECT_DIFF cases: 2.

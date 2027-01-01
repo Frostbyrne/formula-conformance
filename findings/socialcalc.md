@@ -10,8 +10,8 @@ Each cell is PASS / judged.  'claimed' = judged with the basis order of the engi
 
 | run | order | stats | financial | rounding | date | text | numeric | all |
 |---|---|---|---|---|---|---|---|---|
-| socialcalc-3.2.0 | claimed (own) | 106/793 (13%) | 135/439 (31%) | 109/164 (66%) | 390/506 (77%) | 147/247 (60%) | 4/7 (57%) | 891/2156 (41%) |
-| socialcalc-3.2.0 | excel-first | 106/793 (13%) | 135/439 (31%) | 117/164 (71%) | 391/506 (77%) | 145/248 (58%) | 3/6 (50%) | 897/2156 (42%) |
+| socialcalc-3.2.0 | claimed (own) | 106/793 (13%) | 136/439 (31%) | 109/164 (66%) | 390/506 (77%) | 147/247 (60%) | 4/7 (57%) | 892/2156 (41%) |
+| socialcalc-3.2.0 | excel-first | 106/793 (13%) | 136/439 (31%) | 117/164 (71%) | 391/506 (77%) | 145/248 (58%) | 3/6 (50%) | 898/2156 (42%) |
 
 ## (a) Unsupported functions
 

@@ -103,6 +103,10 @@ def gen(w):
             con = ("full/contextual case mapping (final sigma, U+0130 -> i + U+0307): ODF cites Unicode Default Case Algorithms; "
                    "engines using simple mapping differ")
             alt = [{"basis": "simple-case-mapping", "expected": s(simple), "why": "Unicode simple mapping, no Final_Sigma context"}]
+        if t == "Σ":
+            # Unicode Final_Sigma needs a preceding cased letter, so an isolated sigma stays U+03C3
+            alt = [{"basis": "excel-reported", "expected": s("ς"),
+                    "why": "Excel 365 result reported by a user (github.com/Frostbyrne/formula-conformance/issues/1); not documented by Microsoft"}]
         add("LOWER", "6.20.14", f"=LOWER({q(t)})", s(v), contested=con, alt=alt, method="Python str.lower (full mapping, Final_Sigma)")
     # FIND (case-sensitive, no wildcards) / SEARCH (case-insensitive)
     finds = [("b", "abc", None, 2), ("B", "abc", None, None), ("?", "a?b", None, 2), ("*", "a*b", None, 2), ("b*", "ab*c", None, 2),

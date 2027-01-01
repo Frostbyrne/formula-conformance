@@ -225,11 +225,19 @@ def load_impls(pattern):
 
 
 def run_impl(impl, cases, groups, args):
-    h = Harness(impl["cmd"], impl["cwd"], impl.get("timeout", args.timeout))
-    info = h.request({"op": "info"}, timeout=120)
-    if not isinstance(info, dict):
-        h.kill()
-        return {"name": impl["name"], "error": f"info failed: {info}"}
+    safe = "".join(ch if ch.isalnum() or ch in "-_." else "_" for ch in impl["name"])
+    recorded = None
+    if args.rejudge:
+        with open(os.path.join(args.out, f"{safe}.summary.json"), encoding="utf-8") as f:
+            info = json.load(f)
+        with open(os.path.join(args.out, f"{safe}.jsonl"), encoding="utf-8") as f:
+            recorded = {group_key(r): r["got"] for r in map(json.loads, f)}
+    else:
+        h = Harness(impl["cmd"], impl["cwd"], impl.get("timeout", args.timeout))
+        info = h.request({"op": "info"}, timeout=120)
+        if not isinstance(info, dict):
+            h.kill()
+            return {"name": impl["name"], "error": f"info failed: {info}"}
     dialect = info.get("dialect", "own")
     order = ORDER.get(dialect, ORDER["own"])
     # select judged cases
@@ -246,16 +254,24 @@ def run_impl(impl, cases, groups, args):
         ks = set(keys)
         judged = [(k, c) for k, c in judged if k in ks]
     results = {}
+    if recorded is not None:
+        missing = [k for k in keys if k not in recorded]
+        if missing:
+            return {"name": impl["name"], "error": f"rejudge: {len(missing)} formulas have no recorded answer; run the engine"}
+        results = recorded
     batch = min(int(impl.get("batch", args.batch)), 2000)
     t0 = time.time()
-    for i in range(0, len(keys), batch):
+    for i in range(0, len(keys) if recorded is None else 0, batch):
         chunk = keys[i:i + batch]
         items = [(groups[k][0]["formula"], groups[k][0].get("cells") or {}) for k in chunk]
         res = eval_batch(h, items, impl.get("timeout", args.timeout))
         for k, r in zip(chunk, res):
             results[k] = r
-    h.stop()
-    elapsed = time.time() - t0
+    if recorded is None:
+        h.stop()
+        elapsed = time.time() - t0
+    else:
+        elapsed = info["seconds"]
     # classify
     rows = []
     counts = collections.Counter()
@@ -290,7 +306,6 @@ def run_impl(impl, cases, groups, args):
             row["matched"] = hit
         rows.append(row)
     os.makedirs(args.out, exist_ok=True)
-    safe = "".join(ch if ch.isalnum() or ch in "-_." else "_" for ch in impl["name"])
     kept = [r for r in rows if r["status"] != "PASS" or args.all]
     with open(os.path.join(args.out, f"{safe}.jsonl"), "w", encoding="utf-8") as f:
         for r in kept[:args.cap]:
@@ -361,9 +376,15 @@ def main():
     ap.add_argument("--batch", type=int, default=500)
     ap.add_argument("--cap", type=int, default=5000, help="max rows per results/<impl>.jsonl")
     ap.add_argument("--all", action="store_true", help="also write PASS rows")
+    ap.add_argument("--rejudge", action="store_true",
+                    help="re-classify the answers recorded in --out (written with --all) against the current cases; runs no engine")
     ap.add_argument("--limit", type=int, default=0, help="only the first N unique formulas (smoke test)")
     ap.add_argument("--out", default=os.path.join(ROOT, "results"))
     args = ap.parse_args()
+    if args.rejudge:
+        if args.family or args.limit:
+            ap.error("--rejudge needs the full case set")
+        args.all = True
     cases = load_cases(args.cases)
     if args.family:
         cases = [c for c in cases if c["family"] in set(args.family)]

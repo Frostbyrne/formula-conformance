@@ -193,7 +193,8 @@ def gen(w):
             fv_sum(r, 360, -100, 0, 0), "explicit compounded sum (mpmath)", note=note0)
     # NPER
     for (r, pmt, pv, fv, t) in [(0.12 / 12, -100, -1000, 10000, 1), (0.12 / 12, -100, -1000, 10000, 0), (0.01, -100, 1000, 0, 0),
-                                (0, -100, 1000, 0, 0), (0.04, -50, 1000, 0, 0)]:
+                                (0, -100, 1000, 0, 0), (0.04, -50, 1000, 0, 0),
+                                (0.05, -50, -1000, 0, 0)]:  # pmt and pv same sign: the balance was 0 in the past, n < 0
         rs = {0.12 / 12: "0.12/12"}.get(r, lit(r))
         R, P, PV, FV, T = (mp.mpf(x) for x in (r, pmt, pv, fv, t))
         if R == 0:
@@ -206,9 +207,8 @@ def gen(w):
                 return PV + P * n + FV
             G = (1 + R) ** n
             return PV * G + P * (1 + R * T) * (G - 1) / R + FV
-        xc = bisect(g, 0.001, 1000)
+        xc = bisect(g, 0.001, 1000) if v > 0 else bisect(g, -1000, -0.001)
         add("NPER", f"=NPER({rs},{lit(pmt)},{lit(pv)},{lit(fv)},{t})", v, "closed form log (mpmath)", xc, "bisection on the TVM equation")
-    add("NPER", "=NPER(0.05,-50,-1000,0,0)", ANY_ERR, "no solution: log of negative (pmt and pv same sign, fv 0)")
 
     # NPV (exact rational vs Horner in mpmath)
     for (r, vals) in [(0.1, [-10000, 3000, 4200, 6800]), (0.08, [8000, 9200, 10000, 12000, 14500]), (0, [1, 2, 3]),

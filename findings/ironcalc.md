@@ -10,10 +10,10 @@ Each cell is PASS / judged.  'claimed' = judged with the basis order of the engi
 
 | run | order | stats | financial | rounding | date | text | numeric | all |
 |---|---|---|---|---|---|---|---|---|
-| ironcalc-0.9.1 | claimed (excel) | 586/793 (74%) | 356/439 (81%) | 126/164 (77%) | 484/506 (96%) | 206/248 (83%) | 3/6 (50%) | 1761/2156 (82%) |
-| ironcalc-0.9.1 | exact-first | 586/793 (74%) | 356/439 (81%) | 115/164 (70%) | 483/506 (95%) | 200/247 (81%) | 4/7 (57%) | 1744/2156 (81%) |
-| ironcalc-0.9.1-py | claimed (excel) | 586/793 (74%) | 356/439 (81%) | 126/164 (77%) | 484/506 (96%) | 206/248 (83%) | 3/6 (50%) | 1761/2156 (82%) |
-| ironcalc-0.9.1-py | exact-first | 586/793 (74%) | 356/439 (81%) | 115/164 (70%) | 483/506 (95%) | 200/247 (81%) | 4/7 (57%) | 1744/2156 (81%) |
+| ironcalc-0.9.1 | claimed (excel) | 586/793 (74%) | 357/439 (81%) | 126/164 (77%) | 484/506 (96%) | 206/248 (83%) | 3/6 (50%) | 1762/2156 (82%) |
+| ironcalc-0.9.1 | exact-first | 586/793 (74%) | 357/439 (81%) | 115/164 (70%) | 483/506 (95%) | 200/247 (81%) | 4/7 (57%) | 1745/2156 (81%) |
+| ironcalc-0.9.1-py | claimed (excel) | 586/793 (74%) | 357/439 (81%) | 126/164 (77%) | 484/506 (96%) | 206/248 (83%) | 3/6 (50%) | 1762/2156 (82%) |
+| ironcalc-0.9.1-py | exact-first | 586/793 (74%) | 357/439 (81%) | 115/164 (70%) | 483/506 (95%) | 200/247 (81%) | 4/7 (57%) | 1745/2156 (81%) |
 
 ## (a) Unsupported functions
 
@@ -25,7 +25,7 @@ Functions for which every judged case returned #NAME? (1, excluding the OpenForm
 * LEN/MID/LEFT count Unicode code points, not UTF-16 units (LEN("😀") = 1; Excel 2) - one side of a CONTESTED point.
 * XNPV returns #NUM! for rate <= 0 on purpose (source comment: 'It seems Excel returns #NUM! if rate < 0'); the exact basis gives the plain sum at rate 0. Excel-compatibility choice, not a bug.
 * OpenFormula-only call forms (ROUND(x) with one argument, FLOOR/CEILING with a mode argument, 4-argument LOGNORMDIST, 5-argument HYPGEOMDIST) are parse errors - the Excel signatures are honoured.
-* FLOOR(-2.5,-2) = -2 as in Microsoft's FLOOR example; the exact basis encodes the ODF rule (-4). Same for DAYS360/YEARFRAC February end-of-month handling and NPER with a sign-inconsistent pv/pmt (returns -14.2, exact basis expects an error).
+* FLOOR(-2.5,-2) = -2 as in Microsoft's FLOOR example; the exact basis encodes the ODF rule (-4). Same for DAYS360/YEARFRAC February end-of-month handling.
 * CONTESTED cases answered: 75; which candidate they matched: decimal 13, exact 36, excel-documented 1, no-feb29-365 1, no-feb29-365,openformula 2, none 16, openformula 6.
 * DIALECT_DIFF cases: 8.
 

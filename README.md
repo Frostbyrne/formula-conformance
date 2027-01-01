@@ -4,9 +4,9 @@ Cross-engine conformance lab for spreadsheet formula evaluation: an oracle of 2,
 with three separately-kept bases, a JSON-lines harness protocol, a driver that classifies every
 engine result, and verified reproducers for the defects found in fourteen engines (thirteen open source; EPPlus is source-available
 under PolyForm Noncommercial).
-LibreOffice is out of scope.  Version 1.4.0 (2026-12-10; 1.1.0 added Apache POI, excelize and ClosedXML; 1.2.0 added NPOI; 1.3.0 added Univer; 1.3.1 corrected two OpenFormula oracle values, of.stats.0593 and of.stats.0697, see `findings/CLASSIFICATION.md`; 1.4.0 adds EPPlus).  Overview page: `docs/index.md`.
+LibreOffice is out of scope.  Version 1.4.1 (2027-01-01; 1.1.0 added Apache POI, excelize and ClosedXML; 1.2.0 added NPOI; 1.3.0 added Univer; 1.3.1 corrected two OpenFormula oracle values, of.stats.0593 and of.stats.0697, see `findings/CLASSIFICATION.md`; 1.4.0 added EPPlus; 1.4.1 corrected the NPER oracle value ex.financial.0034 and added a reported Excel alternative for ex.text.0043).  Overview page: `docs/index.md`.
 
-## Results (v1.4.0)
+## Results (v1.4.1)
 
 Sixteen configurations of fourteen engines, each judged against the basis matching its declared dialect
 (PASS / judged; full matrix, per-status and per-family tables in `results/SUMMARY.md`; the same answers
@@ -16,16 +16,16 @@ re-judged under every basis order in `results/rescored.md`):
 |---|---|---|---|---|---|---|---|
 | IronCalc 0.9.1 (Node and Python bindings, identical) | excel | 74% | 81% | 77% | 96% | 83% | **82%** |
 | formulas 1.3.4 | excel | 85% | 64% | 74% | 93% | 75% | **80%** |
-| Univer 1.6.3 (`@univerjs/engine-formula`, headless Node) | excel | 70% | 74% | 76% | 94% | 84% | **78%** |
+| Univer 1.6.3 (`@univerjs/engine-formula`, headless Node) | excel | 70% | 75% | 76% | 94% | 84% | **78%** |
 | excelize 2.11.1 (Go) | excel | 67% | 64% | 74% | 94% | 73% | **74%** |
-| EPPlus 8.7.3 (.NET) | excel | 70% | 59% | 75% | 87% | 69% | **72%** |
+| EPPlus 8.7.3 (.NET) | excel | 70% | 60% | 75% | 87% | 69% | **72%** |
 | HyperFormula 3.5.0, smartRounding off | excel | 60% | 43% | 74% | 89% | 75% | **66%** |
 | Formula.js 4.6.1 | excel | 52% | 41% | 80% | 80% | 67% | **60%** |
 | Apache POI 6.0.0 (Java) | excel | 34% | 18% | 77% | 90% | 68% | **51%** |
 | HyperFormula 3.5.0, default config | excel | 32% | 34% | 70% | 76% | 74% | **50%** |
 | NPOI 2.8.1 (.NET port of POI) | excel | 27% | 18% | 75% | 90% | 61% | **48%** |
 | ClosedXML 0.105.1 (.NET) | excel | 21% | 11% | 74% | 93% | 75% | **46%** |
-| fast-formula-parser 1.0.19 | excel | 35% | 7% | 72% | 79% | 65% | **46%** |
+| fast-formula-parser 1.0.19 | excel | 35% | 6% | 72% | 79% | 65% | **46%** |
 | SocialCalc 3.2.0 | own | 13% | 31% | 66% | 77% | 60% | **41%** |
 | xlcalculator 0.5.0 | excel | 8% | 22% | 71% | 49% | 35% | **29%** |
 | pycel 1.0b30 | excel | 12% | 11% | 70% | 41% | 46% | **27%** |
@@ -136,10 +136,12 @@ nice -n 19 .venv/bin/python -I driver/run.py --impls 'harness/js/impls.json' --a
 nice -n 19 .venv/bin/python -I driver/run.py --impls 'harness/py-rust/impls.json' --all
 nice -n 19 .venv/bin/python -I driver/run.py --only poi-6.0.0 excelize-2.11.1 closedxml-0.105.1 npoi-2.8.1 univer-1.6.3 epplus-8.7.3 --all
 .venv/bin/python -I scripts/analyze.py && .venv/bin/python -I scripts/outliers.py
+# after an oracle change, re-classify the recorded answers without running any engine:
+.venv/bin/python -I driver/run.py --rejudge
 # bug re-verification (fresh installs of the latest releases in a scratch dir):
 MODDIR=<dir with node_modules> node findings/repro/verify_js.js <hyperformula|formulajs|ffp|socialcalc|ironcalc> --all --out findings/verification/<e>.latest.json
 <venv>/bin/python -I findings/repro/verify_py.py <formulas|pycel|xlcalculator> --all --out findings/verification/<e>.latest.json
-.venv/bin/python -I scripts/second_engine.py && .venv/bin/python -I scripts/make_findings.py
+.venv/bin/python -I scripts/second_engine.py && .venv/bin/python -I scripts/make_findings.py --overwrite
 .venv/bin/python -I scripts/make_outreach.py && .venv/bin/python -I scripts/finalize_summary.py
 # POI / excelize / ClosedXML / NPOI / Univer / EPPlus reproducers are standalone programs with the install and run lines at the top:
 #   findings/repro/poi/POI-n.java (fetch.sh), findings/repro/excelize/EX-n.go, findings/repro/closedxml/CX-n.cs,
@@ -148,6 +150,15 @@ MODDIR=<dir with node_modules> node findings/repro/verify_js.js <hyperformula|fo
 
 Engine time for all sixteen configurations: about 3 minutes (Univer 50 s, SocialCalc 44 s, pycel 22 s, the rest under 16 s each;
 POI, excelize, ClosedXML, NPOI and EPPlus take 1-7 s each).
+
+## What the `excel` dialect does and does not claim
+
+Nothing in this lab was run in Excel.  For an engine that declares the `excel` dialect, a case is judged against
+Microsoft's documentation where a documented row exists, and otherwise against the exact mathematical value or the
+OpenFormula text.  So a WRONG_VALUE row means "differs from the reference named in the row's `basis`", and it is not
+by itself evidence that the engine differs from Excel: Excel has its own precision limits and undocumented edge
+behaviour.  If you have Excel and see a row that disagrees with it, please open an issue with the value and the Excel
+version; it is recorded as an `excel-reported` alternative (DIALECT_DIFF), or the oracle is fixed if it is wrong.
 
 ## Bases
 

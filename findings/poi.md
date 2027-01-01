@@ -11,7 +11,7 @@ Each cell is PASS / judged, claimed dialect (excel).
 
 | run | order | stats | financial | rounding | date | text | numeric | all |
 |---|---|---|---|---|---|---|---|---|
-| poi-6.0.0 | claimed (excel) | 266/793 (34%) | 80/439 (18%) | 126/164 (77%) | 456/506 (90%) | 169/248 (68%) | 5/6 (83%) | 1102/2156 (51%) |
+| poi-6.0.0 | claimed (excel) | 266/793 (34%) | 81/439 (18%) | 126/164 (77%) | 456/506 (90%) | 169/248 (68%) | 5/6 (83%) | 1103/2156 (51%) |
 
 The low stats/financial rates are almost entirely class (a): 751 of the 834 ERROR rows are `NotImplementedFunctionException`.
 
@@ -40,7 +40,6 @@ T.INV and T.INV.2T (15 rows) are parse errors rather than "not implemented": the
 * FLOOR/CEILING follow Excel: FLOOR(-2.5,-2) = -2 (Microsoft example; exact basis encodes the ODF rule -4), CEILING(-2.5,1) = -2 and
   FLOOR(-2.5,1) = -3 (ODF expects an error), CEILING(-2.5,-1)/FLOOR(-2.5,-1) Excel sign rules, FLOOR(-2.5,0) = #DIV/0! (Excel; ODF 0).
 * WEEKDAY(DATE(1900,1,1)) = 2 (POI uses the real calendar for serials before 1900-03-01; Excel says 1): DIALECT_DIFF, matches the exact basis.
-* NPER(0.05,-50,-1000,0,0) = -14.2067 like Excel and four other engines (exact basis expects an error for sign-inconsistent inputs).
 * NETWORKDAYS with a 4th weekend-mask argument (of.date.0053/0054) is the OpenFormula signature; Excel's NETWORKDAYS has 3 arguments.
 * DOLLARFR(-1.33333,3): ODF table expects +1.099999, POI (and Excel) give -1.099999 - spec sign typo.
 * RATE(48,-50,2000,0,1,0) / RATE(48,-50,2000,50,0,0) with guess 0 return #NUM!: Newton iteration started at rate 0; the second row's

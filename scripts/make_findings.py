@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Generate findings/<engine>.md, findings/CLASSIFICATION.md and findings/repro/<engine>/<BUG>.{js,py}
-from findings/bugs.json, findings/verification/*.json and results/*.  Re-run after any change."""
-import collections, glob, json, os, re
+from findings/bugs.json, findings/verification/*.json and results/*.
+
+The generated pages have since been edited by hand (upstream "FIXED" statuses, added engines, corrections), and a
+re-run overwrites those edits.  It therefore refuses to run without --overwrite; check `git diff findings` afterwards."""
+import collections, glob, json, os, re, sys
+if "--overwrite" not in sys.argv:
+    sys.exit("make_findings.py would overwrite hand-edited findings/*.md; pass --overwrite and review `git diff findings`")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FD = os.path.join(ROOT, "findings")
 bugs = json.load(open(os.path.join(FD, "bugs.json")))
@@ -28,7 +33,7 @@ ENG = {
             "LEN/MID/LEFT count Unicode code points, not UTF-16 units (LEN(\"\U0001F600\") = 1; Excel 2) - one side of a CONTESTED point.",
             "XNPV returns #NUM! for rate <= 0 on purpose (source comment: 'It seems Excel returns #NUM! if rate < 0'); the exact basis gives the plain sum at rate 0. Excel-compatibility choice, not a bug.",
             "OpenFormula-only call forms (ROUND(x) with one argument, FLOOR/CEILING with a mode argument, 4-argument LOGNORMDIST, 5-argument HYPGEOMDIST) are parse errors - the Excel signatures are honoured.",
-            "FLOOR(-2.5,-2) = -2 as in Microsoft's FLOOR example; the exact basis encodes the ODF rule (-4). Same for DAYS360/YEARFRAC February end-of-month handling and NPER with a sign-inconsistent pv/pmt (returns -14.2, exact basis expects an error)."]),
+            "FLOOR(-2.5,-2) = -2 as in Microsoft's FLOOR example; the exact basis encodes the ODF rule (-4). Same for DAYS360/YEARFRAC February end-of-month handling."]),
  "hyperformula": dict(name="HyperFormula", runs=["hyperformula-3.5.0", "hyperformula-3.5.0-fullprec"], repo="handsontable/hyperformula", lang="js",
    latest="hyperformula 3.5.0 (npm), the last GPLv3 release. The latest release, 4.0.0 (2026-12-02), is proprietary and returns #LIC! for every function without a commercial key, so it was NOT executed; instead the shipped 4.0.0 JavaScript was read and diffed against 3.5.0 for each function involved (column 'in 4.0.0').",
    policy="Repository CONTRIBUTING.md: no AI clause (CLA required for code). AGENTS.md/CLAUDE.md are instructions for coding agents; dev-docs/SENSITIVE-INFORMATION.md binds 'the AI agents they run' and forbids client names, personal data, secrets and internal material in issues. Org level: handsontable/.github has only profile/README.md, which sends contributors to the handsontable and hyperformula CONTRIBUTING files; handsontable/handsontable CONTRIBUTING.md 'AI-assisted contributions': 'AI coding assistants are welcome ... the quality bar does not change' (CLA, tests, lint). No AI_POLICY.md / AI_USAGE_POLICY.md anywhere; no handsontable/organization repo. Bug template requires a description, a live demo link (StackBlitz/CodeSandbox) and the HyperFormula version. Note: reports against 3.5.0 concern the last GPL release; the maintainers now ship 4.x under a commercial licence.",
@@ -235,7 +240,6 @@ L += ["", "## (b) Rows where the exact basis and Excel legitimately differ (judg
       "| formula | exact basis (ODF reading) | Excel / engines | note |", "|---|---|---|---|",
       "| `FLOOR(-2.5,-2)` | -4 | -2 (Microsoft FLOOR example) | no excel-documented row exists for it yet: oracle gap, reported below |",
       "| `XNPV(0,...)` | plain sum | #NUM! (IronCalc source comment; formulas agrees) | Excel-compatibility choice |",
-      "| `NPER(0.05,-50,-1000,0,0)` | error | -14.2067 (five engines) | sign-inconsistent inputs; Excel returns the negative period count |",
       "| `DAYS360(DATE(2011,2,28),DATE(2011,3,31))`, YEARFRAC basis 0 with Feb 28/29 | NASD February rule | 31 / 33 / 0.997 across engines | Excel's February handling is undocumented; not judged |",
       "| `DB(0,500,4,2)`, `CUMIPMT(...,61,...)` with end > nper, `CEILING(7,0)` | error / 0 | engines differ | Microsoft does not document these edges |",
       "| `TBILLEQ` for maturities > 182 days | Excel's long-bill formula | IronCalc and formulas use the short-bill formula | Microsoft documents only the short formula |",

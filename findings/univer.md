@@ -12,12 +12,12 @@ Each cell is PASS / judged ('claimed' = judged with the basis order of the engin
 
 | run | order | stats | financial | rounding | date | text | numeric | all |
 |---|---|---|---|---|---|---|---|---|
-| univer-1.6.3 | claimed (excel) | 552/793 (70%) | 327/439 (74%) | 125/164 (76%) | 475/506 (94%) | 209/248 (84%) | 3/6 (50%) | 1691/2156 (78%) |
-| univer-1.6.3 | exact-first (own) | 552/793 (70%) | 327/439 (74%) | 114/164 (70%) | 469/506 (93%) | 203/247 (82%) | 4/7 (57%) | 1669/2156 (77%) |
+| univer-1.6.3 | claimed (excel) | 552/793 (70%) | 328/439 (75%) | 125/164 (76%) | 475/506 (94%) | 209/248 (84%) | 3/6 (50%) | 1692/2156 (78%) |
+| univer-1.6.3 | exact-first (own) | 552/793 (70%) | 328/439 (75%) | 114/164 (70%) | 469/506 (93%) | 203/247 (82%) | 4/7 (57%) | 1670/2156 (77%) |
 | 1.7.0-alpha.1 pre-release (not registered; same harness, `--root`; v1.3.0 oracle) | claimed (excel) | | | | | | | 1851/2156 (86%) |
 
-Non-PASS counts (1.6.3): WRONG_VALUE 249, WRONG_ERROR 93, CONTESTED 75, UNSUPPORTED 46, DIALECT_DIFF 2, ERROR 0.  Of the 342 WRONG rows
-145 are on the exact or excel-documented basis and 197 on the OpenFormula basis (mostly OpenFormula-only call forms and ODF semantics, see (b)).
+Non-PASS counts (1.6.3): WRONG_VALUE 249, WRONG_ERROR 92, CONTESTED 75, UNSUPPORTED 46, DIALECT_DIFF 2, ERROR 0.  Of the 341 WRONG rows
+144 are on the exact or excel-documented basis and 197 on the OpenFormula basis (mostly OpenFormula-only call forms and ODF semantics, see (b)).
 
 ### The unified engine on dev (1.7.0-alpha.1)
 
@@ -411,7 +411,7 @@ case; SKEWP (OpenFormula name of SKEW.P) is also unknown.  Univer 1.6.3 implemen
   5-argument HYPGEOMDIST, 4-argument FDIST, PPMT with 7 arguments, NETWORKDAYS with a weekend array.  Excel semantics where ODF differs:
   FDIST is the right tail, EXPONDIST/GAMMADIST/BETADIST/FDIST of x < 0 are #NUM! (Microsoft), ZTEST uses Excel's definition, CEILING/FLOOR
   sign rules (CEILING(-2.5,-1) = -3), BETADIST outside [A,B] is #NUM!.
-* Rows in the (b) table of CLASSIFICATION.md: FLOOR(-2.5,-2) = -2, NPER with sign-inconsistent inputs, CUMPRINC with end > nper,
+* Rows in the (b) table of CLASSIFICATION.md: FLOOR(-2.5,-2) = -2, CUMPRINC with end > nper,
   DAYS360/YEARFRAC basis 0 February rows, TBILLEQ beyond 182 days, SECOND of half a second, ROUND(0.49999999999999994,0) = 1.
 * OpenFormula financial rows that only the OpenFormula basis judges and no exact or Microsoft-documented value exists for: ODDFPRICE/
   ODDFYIELD/ODDLPRICE/ODDLYIELD with a long first coupon or basis 1-4 (Univer's odd-coupon functions return Microsoft's documented

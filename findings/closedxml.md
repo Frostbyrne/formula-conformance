@@ -12,9 +12,9 @@ cases are UNSUPPORTED (#NAME?), mostly statistical distributions and financial f
 
 | run | order | stats | financial | rounding | date | text | numeric | all |
 |---|---|---|---|---|---|---|---|---|
-| closedxml-0.105.1 | claimed (excel) | 163/793 (21%) | 48/439 (11%) | 122/164 (74%) | 471/506 (93%) | 185/248 (75%) | 2/6 (33%) | 991/2156 (46%) |
+| closedxml-0.105.1 | claimed (excel) | 163/793 (21%) | 47/439 (11%) | 122/164 (74%) | 471/506 (93%) | 185/248 (75%) | 2/6 (33%) | 990/2156 (46%) |
 
-Non-PASS counts: UNSUPPORTED 995, CONTESTED 66, ERROR 49, WRONG_VALUE 32, WRONG_ERROR 20, DIALECT_DIFF 3.
+Non-PASS counts: UNSUPPORTED 996, CONTESTED 66, ERROR 49, WRONG_VALUE 31, WRONG_ERROR 20, DIALECT_DIFF 4.
 
 ## (c) Candidate bugs
 
@@ -273,8 +273,8 @@ TBILLYIELD, TDIST, TINV, TREND, TRIMMEAN, TTEST, UNICHAR, UNICODE, VDB, WEIBULL,
   the escaped exceptions CX-9 and CX-10.
 * TIME with negative components (TIME(11,0,-117), TIME(11,-117,0)) = #NUM!: ClosedXML enforces Microsoft's documented 0..32767 range
   for each argument; the OpenFormula cases normalise the total.  Excel's behaviour for negative components is undocumented.
-* LOWER("Σ") = "ς": ClosedXML deliberately converts a word-final capital sigma to final sigma (source comment cites the spec); Excel
-  and the exact basis give "σ" for an isolated Σ.  Spec-reading choice on a CONTESTED point (LOWER("ΑΣ") is itself CONTESTED).
+* LOWER("Σ") = "ς": ClosedXML deliberately converts a word-final capital sigma to final sigma (source comment cites the spec); the
+  exact basis gives "σ" for an isolated Σ, while Excel 365 is reported to give "ς" ([#1](https://github.com/Frostbyrne/formula-conformance/issues/1)), so this row is DIALECT_DIFF.  Spec-reading choice on a CONTESTED point (LOWER("ΑΣ") is itself CONTESTED).
 * DAYS360 US method follows the ODF algorithm (source comment: 'only ODF is correct'); Excel's February end-of-month handling is
   undocumented - YEARFRAC basis 0 rows with Feb 28/29 crossing months (ex.date.0266/0271/0301/0326, of.date.0132) are class (b).
   The identical-dates case is CX-8.
